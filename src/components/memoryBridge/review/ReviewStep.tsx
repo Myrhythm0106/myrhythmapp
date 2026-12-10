@@ -22,7 +22,8 @@ import { format, parseISO, addDays } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { suggestSlots, savedPeakHours, type BusyItem } from '@/launch/scheduling/suggestSlots';
 import type { ActionOverride } from '@/components/memoryBridge/capture-brief/model/scheduleFromMeeting';
-import { ExecutiveSummaryPanel, type MeetingSummaryModel } from '@/components/memoryBridge/ExecutiveSummaryPanel';
+import { type MeetingSummaryModel } from '@/components/memoryBridge/ExecutiveSummaryPanel';
+import { ReviewBriefing } from './ReviewBriefing';
 import { buildExecutiveSummary, extractDecisions, extractOpenQuestions, extractThemes } from '@/components/memoryBridge/capture-brief/model/synthesize';
 import type { BriefAction } from '@/components/memoryBridge/capture-brief/model/types';
 
@@ -590,45 +591,18 @@ export function ReviewStep({
   return (
     <Dialog open={isOpen} onOpenChange={open => { if (!open && !saving) onClose(); }}>
       <DialogContent
-        className="max-w-5xl w-[calc(100vw-1rem)] h-[92vh] p-0 gap-0 flex flex-col bg-background"
+        className="launch-theme max-w-5xl w-[calc(100vw-1rem)] h-[92dvh] p-0 gap-0 flex flex-col bg-background"
         aria-describedby={undefined}
       >
         {/* Header */}
         <div className="shrink-0 border-b border-border px-4 md:px-6 py-4">
           <DialogTitle className="text-xl md:text-2xl font-semibold text-foreground">
-            Check my next steps
+            My conversation review
           </DialogTitle>
           <p className="text-sm md:text-base text-muted-foreground mt-1">
-            From “{meetingTitle}”. Nothing goes into my day until I approve it.
+            From “{meetingTitle}”. Choose what fits. You decide what enters your diary.
           </p>
-          <details className="mt-2">
-            <summary className="min-h-14 flex items-center cursor-pointer text-base text-muted-foreground">Transcript and table</summary>
-            <div className="flex flex-wrap items-center gap-2">
-            <div role="tablist" aria-label="Show my actions as" className="inline-flex rounded-lg border border-border p-1">
-              {(['table', 'list'] as const).map(v => (
-                <Button
-                  variant="ghost"
-                  key={v}
-                  type="button"
-                  role="tab"
-                  aria-selected={view === v}
-                  onClick={() => setView(v)}
-                  className={cn(
-                    'min-h-14 min-w-[80px] rounded-md px-4 text-base font-semibold',
-                    view === v ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {v === 'table' ? 'Table' : 'Simple list'}
-                </Button>
-              ))}
-            </div>
-            {meetingId && !sourceFilePath && (
-              <Button variant="outline" className="min-h-14" onClick={() => setShowTranscript(true)}>
-                Read full transcript
-              </Button>
-            )}
-            </div>
-          </details>
+
           {sourceFilePath && (
             <p className="text-xs text-primary mt-2">
               My document stays here until I confirm, then it is deleted.
@@ -645,13 +619,10 @@ export function ReviewStep({
             </div>
           ) : loadFailed ? (
             <div role="alert" className="py-8 space-y-4 text-base"><p>My saved next steps could not be opened. Nothing has been changed.</p><Button variant="outline" className="min-h-14" onClick={() => setReloadKey(key => key + 1)}>Try again</Button></div>
-          ) : rows.length === 0 ? (
-            <div className="py-16 text-center text-muted-foreground text-base">
-              No unscheduled next steps to check. I can add one below or return to my conversation.
-            </div>
           ) : (
             <>
-              <details className="mb-5"><summary className="min-h-14 flex items-center cursor-pointer text-base">Conversation overview</summary><ExecutiveSummaryPanel model={executiveSummary} /></details>
+              <ReviewBriefing model={executiveSummary} />
+              {rows.length === 0 && <p className="py-6 text-base text-muted-foreground">No unscheduled steps to check. Add a step below or return to your conversation.</p>}
 
               {/* ---------- Table view ---------- */}
               {view === 'table' && (
@@ -774,21 +745,21 @@ export function ReviewStep({
                           {groupRows.map(r => {
                             const open = expanded.has(r.id);
                             return (
-                              <article key={r.id} className={cn('rounded-lg border border-border bg-card/80 p-4', r.declined && 'bg-muted/40')}>
+                              <article key={r.id} className={cn('launch-card launch-accent-act rounded-xl border border-border bg-card p-4', r.include && 'border-launch-ink/30', r.declined && 'bg-muted/40')}>
                                 <p className="text-lg font-medium leading-relaxed break-words text-foreground">{r.text}</p>
-                                <p className="mt-1 text-base text-muted-foreground">{r.owner || 'Me'}{r.date && r.time ? ` · ${niceDate(r.date)} at ${r.time}` : ' · Day and time to choose'}</p>
+                                <p className="mt-1 text-base text-muted-foreground">{r.owner || 'Me'}</p>
+                                <p className="mt-1 text-base text-launch-teal">{r.date && r.time ? `${r.slotIsSuggestion ? 'Suggested: ' : ''}${niceDate(r.date)} at ${r.time}` : 'A time can be suggested when you schedule.'}</p>
                                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                                  <Button variant="ghost" className="min-h-14 border border-border text-foreground" aria-pressed={r.include} onClick={() => patch(r.id, { include: !r.include, declined: false })}>
-                                    <CalendarPlus className="h-4 w-4" />{r.include ? 'Selected' : 'Keep this step'}
+                                  <Button variant="ghost" className={cn('min-h-14 border border-border text-foreground', r.include && 'bg-launch-ink/10 border-launch-ink/30 text-launch-ink')} aria-pressed={r.include} onClick={() => patch(r.id, { include: !r.include, declined: false })}>
+                                    <CalendarPlus className="h-4 w-4" />{r.include ? 'Accepted' : 'Accept step'}
                                   </Button>
                                   <Button variant="ghost" className="min-h-14 text-muted-foreground" aria-pressed={Boolean(r.declined)} onClick={() => patch(r.id, { include: false, declined: !r.declined })}>
-                                    {r.declined ? 'Reconsider' : 'Not for me'}
+                                    {r.declined ? 'Reconsider' : 'Decline step'}
                                   </Button>
                                   <Button variant="ghost" className="min-h-14 text-foreground" aria-expanded={open} onClick={() => toggleExpanded(r.id)}>
                                     {open ? <ChevronUp /> : <ChevronDown />}{open ? 'Close details' : 'Details'}
                                   </Button>
                                 </div>
-                                {r.include && <div className="mt-2">{renderPeople(r)}</div>}
                                 {open && (
                                   <div className="mt-4 border-t border-border pt-4 space-y-4">
                                     <StepTextField value={r.text} onChange={v => patch(r.id, { text: v })} />
@@ -796,11 +767,12 @@ export function ReviewStep({
                                       <div className="min-w-0"><p className="mb-1 text-base text-muted-foreground">Day</p><DateField value={r.date} onChange={v => patch(r.id, { date: v, slotIsSuggestion: false })} placeholder="Pick a day" /></div>
                                       <div><p className="mb-1 text-base text-muted-foreground">Time</p><TimeField value={r.time} onChange={v => patch(r.id, { time: v, slotIsSuggestion: false })} /></div>
                                     </div>
-                                    {r.slotIsSuggestion && r.date && <p className="text-base text-muted-foreground">Suggested time. I can change it before scheduling.</p>}
+                                    {r.slotIsSuggestion && r.date && <p className="text-base text-muted-foreground">Suggested time. You can change it before scheduling.</p>}
                                     <label className="block text-base text-muted-foreground">Owner<Input value={r.owner} onChange={e => patch(r.id, { owner: e.target.value })} className="mt-1 min-h-14 text-base" /></label>
                                     <div><p className="mb-1 text-base text-muted-foreground">Due date, if needed</p><DateField value={r.dueDate} onChange={v => patch(r.id, { dueDate: v })} placeholder="No due date" allowClear /></div>
                                     <div><p className="mb-1 text-base text-muted-foreground">Priority</p><Select value={priorityValue(r.priority)} onValueChange={v => patch(r.id, { priority: Number(v) })}><SelectTrigger className="min-h-14 text-base"><SelectValue /></SelectTrigger><SelectContent>{PRIORITIES.map(p => <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>)}</SelectContent></Select></div>
                                     <ActionOrigin meetingId={meetingId} actionId={r.id} quote={r.sourceQuote} userAdded={r.userAdded} />
+                                    <div className="launch-accent-people">{renderPeople(r)}</div>
                                     <Button variant="ghost" className="min-h-14 text-destructive" onClick={() => requestRemove(r.id)}><Trash2 />Remove this step</Button>
                                   </div>
                                 )}
@@ -815,6 +787,35 @@ export function ReviewStep({
               )}
             </>
           )}
+
+          <details className="mt-2">
+            <summary className="min-h-14 flex items-center cursor-pointer text-base text-muted-foreground">Transcript and table</summary>
+            <div className="flex flex-wrap items-center gap-2">
+            <div role="tablist" aria-label="Show my actions as" className="inline-flex rounded-lg border border-border p-1">
+              {(['table', 'list'] as const).map(v => (
+                <Button
+                  variant="ghost"
+                  key={v}
+                  type="button"
+                  role="tab"
+                  aria-selected={view === v}
+                  onClick={() => setView(v)}
+                  className={cn(
+                    'min-h-14 min-w-[80px] rounded-md px-4 text-base font-semibold',
+                    view === v ? 'bg-launch-teal/10 text-launch-ink' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {v === 'table' ? 'Table' : 'Simple list'}
+                </Button>
+              ))}
+            </div>
+            {meetingId && !sourceFilePath && (
+              <Button variant="outline" className="min-h-14" onClick={() => setShowTranscript(true)}>
+                Read full transcript
+              </Button>
+            )}
+            </div>
+          </details>
 
           {/* Add a step the recording missed */}
           {!loading && meetingId && (
@@ -846,7 +847,7 @@ export function ReviewStep({
         </div>
 
         {/* Sticky footer */}
-        <div className="shrink-0 border-t border-border bg-muted/40 px-4 md:px-6 py-3 space-y-3">
+        <div className="shrink-0 border-t border-border bg-card px-4 md:px-6 py-3 space-y-3">
           {sourceFilePath && (
             <label className="flex items-start gap-2 text-sm text-foreground cursor-pointer">
               <Checkbox

@@ -1,5 +1,11 @@
 # MyRhythm — task roadmap
 
+## Summary-first meeting review (10 Dec 2026)
+- [x] Show a light conversation summary first, with context folded and accepted actions visually distinct.
+- [x] Keep date, owner, priority, source and Support Circle editing behind Details; preserve optional scheduling and selected-only commits.
+- [x] Actual review controls with sample records pass at 320px, 393px and 1280px: summary, folded details, accept/decline, editing, verified source and selected-only commit; no overflow or browser errors. Nine selection/scheduling tests and build pass.
+- [ ] Real signed-in recording → review → diary → reminder delivery: needs an available authenticated session and a real phone.
+
 ## Airy palette and six paths (10 Dec 2026)
 - [x] Diary and page banners use the dispersed four-colour balance (light banner, teal today, orange Add, no emerald gradients).
 - [x] Six separate starting paths, each with its own Quick start and Full picture focus on the questions gateway.
