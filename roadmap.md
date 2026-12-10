@@ -1,5 +1,10 @@
 # MyRhythm — task roadmap
 
+## Airy palette and six paths (10 Dec 2026)
+- [x] Diary and page banners use the dispersed four-colour balance (light banner, teal today, orange Add, no emerald gradients).
+- [x] Six separate starting paths, each with its own Quick start and Full picture focus on the questions gateway.
+- [ ] Signed-in visual check of the diary and gateway on a phone: needs a sign-in session the sandbox cannot create.
+
 ## Review then diary clarity (26 Nov 2026)
 - [x] Simplify review into grouped next-step cards with optional details, explicit suggestion acceptance and one scheduling button.
 - [x] Make conversation-origin diary actions clear, with visible Done and optional rescheduling; preserve the original-record closure flow.

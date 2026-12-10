@@ -186,7 +186,7 @@ export function LaunchCommitmentBanner({
   // Year vision surface
   if (scope === 'year') {
     return (
-      <div className={cn('rounded-2xl overflow-hidden shadow-lg bg-gradient-to-r from-brand-emerald-500 to-brand-teal-500', className)}>
+      <div className={cn('rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-launch-ink-deep to-launch-ink border-t-2 border-launch-gold', className)}>
         <div className="p-6 text-white">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">

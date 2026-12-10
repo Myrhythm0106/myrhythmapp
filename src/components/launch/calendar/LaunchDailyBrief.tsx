@@ -73,7 +73,7 @@ export function LaunchDailyBrief({ date, eventCount, focusTitle, className }: La
   return (
     <div
       className={cn(
-        'rounded-2xl border border-white/40 bg-gradient-to-br from-brand-emerald-50 via-white to-brand-teal-50 shadow-sm p-4 mb-3',
+        'rounded-2xl border border-white/40 bg-launch-ivory border-launch-gold/30 shadow-sm p-4 mb-3',
         className
       )}
     >

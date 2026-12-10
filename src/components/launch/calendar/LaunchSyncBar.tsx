@@ -50,7 +50,7 @@ export function LaunchSyncBar() {
         <button
           onClick={() => pushUpcoming()}
           disabled={isSyncing}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-emerald-600 text-white text-sm font-medium hover:bg-brand-emerald-700 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-launch-teal text-white text-sm font-medium hover:bg-launch-teal/90 disabled:opacity-50"
         >
           <Upload className="h-4 w-4" /> Push upcoming
         </button>

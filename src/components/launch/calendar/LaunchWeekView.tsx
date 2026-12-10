@@ -87,19 +87,19 @@ export function LaunchWeekView({
               className={cn(
                 "p-3 rounded-xl text-center transition-all min-h-[100px] flex flex-col",
                 isToday 
-                  ? "bg-gradient-to-br from-brand-emerald-500 to-brand-teal-500 text-white shadow-lg"
-                  : "bg-white border border-gray-100 hover:border-brand-emerald-300 hover:shadow-md"
+                  ? "bg-launch-ivory border-2 border-launch-teal shadow-[0_8px_24px_-14px_hsl(var(--launch-teal)/0.6)]"
+                  : "bg-launch-ivory border border-launch-gold/25 hover:border-launch-teal/50 hover:shadow-md"
               )}
             >
               <span className={cn(
                 "text-xs font-medium",
-                isToday ? "text-white/80" : "text-gray-400"
+                isToday ? "text-launch-teal" : "text-launch-ink-deep/60"
               )}>
                 {format(day, 'EEE')}
               </span>
               <span className={cn(
                 "text-lg font-bold mt-1",
-                isToday ? "text-white" : "text-gray-900"
+                "text-launch-ink"
               )}>
                 {format(day, 'd')}
               </span>
@@ -107,7 +107,7 @@ export function LaunchWeekView({
                 {dayEvents.length > 0 && (
                   <div className={cn(
                     "text-xs font-medium",
-                    isToday ? "text-white/90" : "text-brand-emerald-600"
+                    "text-launch-moss"
                   )}>
                     {dayEvents.length} event{dayEvents.length !== 1 && 's'}
                   </div>
@@ -115,7 +115,7 @@ export function LaunchWeekView({
                 {dayReminders.length > 0 && (
                   <div className={cn(
                     "text-xs font-medium inline-flex items-center gap-1",
-                    isToday ? "text-white/90" : "text-launch-ember"
+                    "text-brand-orange-600"
                   )}>
                     <Bell className="h-3 w-3" />
                     {dayReminders.length > 1 && dayReminders.length}

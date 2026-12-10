@@ -228,7 +228,7 @@ export function LaunchAddEventModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Doctor appointment"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-emerald-500 focus:border-transparent text-base"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-launch-teal focus:border-transparent text-base"
               autoFocus
             />
           </div>
@@ -242,7 +242,7 @@ export function LaunchAddEventModal({
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Add the details you might want to remember later, what, where, who, or why."
               rows={3}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-emerald-500 focus:border-transparent text-base resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-launch-teal focus:border-transparent text-base resize-none"
             />
           </div>
 
@@ -255,7 +255,7 @@ export function LaunchAddEventModal({
               type="time"
               value={time}
               onChange={(e) => setTime(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-emerald-500 focus:border-transparent text-base"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-launch-teal focus:border-transparent text-base"
             />
             {bestWindowNote && (
               <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5">
@@ -387,7 +387,7 @@ export function LaunchAddEventModal({
                           }
                         }}
                         placeholder="name@example.com"
-                        className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald-500"
+                        className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-launch-teal"
                       />
                     </div>
                     <button
@@ -604,7 +604,7 @@ export function LaunchAddEventModal({
           <button
             type="submit"
             disabled={!title.trim()}
-            className="w-full py-3 bg-gradient-to-r from-brand-emerald-500 to-brand-teal-500 text-white font-semibold rounded-xl hover:from-brand-emerald-600 hover:to-brand-teal-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3 bg-brand-orange-500 text-white font-semibold rounded-xl hover:bg-brand-orange-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Add Event
           </button>

@@ -11,7 +11,6 @@ interface LaunchHeroBandProps {
   align?: 'left' | 'center';
 }
 
-const INK = '#064e3b';
 const GOLD = '#c9a84c';
 
 export function LaunchHeroBand({
@@ -26,7 +25,7 @@ export function LaunchHeroBand({
   return (
     <div
       className={cn(
-        'relative overflow-hidden bg-launch-ink px-4 md:px-8 py-8 md:py-10',
+        'relative overflow-hidden border-b border-launch-gold/30 bg-launch-ivory bg-gradient-to-br from-launch-ink/[0.05] via-launch-ivory to-launch-teal/[0.05] px-4 md:px-8 py-6 md:py-8',
         // Break out of any constrained parent (LaunchLayout's max-w-7xl wrapper, etc.)
         'w-screen relative left-1/2 right-1/2 -translate-x-1/2',
         className
@@ -34,7 +33,7 @@ export function LaunchHeroBand({
     >
       {showContours && (
         <svg
-          className="absolute inset-0 w-full h-full opacity-10 pointer-events-none"
+          className="absolute inset-0 w-full h-full opacity-[0.18] pointer-events-none"
           viewBox="0 0 800 400"
           fill="none"
           aria-hidden="true"
@@ -55,21 +54,22 @@ export function LaunchHeroBand({
         )}
       >
         {eyebrow && (
-          <span className="text-[10px] md:text-xs font-bold tracking-[0.25em] uppercase text-launch-gold">
+          <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] uppercase text-launch-moss">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-orange-500" />
             {eyebrow}
           </span>
         )}
-        <h1 className="text-2xl md:text-3xl font-semibold text-white font-display tracking-tight">
+        <h1 className="text-2xl md:text-3xl font-semibold text-launch-ink font-display tracking-tight">
           {title}
         </h1>
         {subtitle && (
-          <p className="text-sm md:text-base text-white/80 max-w-2xl leading-relaxed">
+          <p className="text-base text-launch-ink-deep/75 max-w-2xl leading-relaxed">
             {subtitle}
           </p>
         )}
         <div
           className={cn(
-            'mt-3 h-px bg-launch-gold/60',
+            'mt-2 h-0.5 rounded-full bg-launch-gold/70',
             align === 'center' ? 'w-16' : 'w-12'
           )}
         />

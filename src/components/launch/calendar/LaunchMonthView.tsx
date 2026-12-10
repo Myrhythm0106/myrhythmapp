@@ -99,19 +99,19 @@ export function LaunchMonthView({
                 onClick={() => onDaySelect(calDay)}
                 className={cn(
                   "aspect-square rounded-lg text-sm relative transition-all",
-                  isCurrentMonth ? "text-gray-700" : "text-gray-300",
-                  isToday && "bg-brand-emerald-500 text-white font-bold",
-                  !isToday && isCurrentMonth && "hover:bg-gray-100"
+                  isCurrentMonth ? "text-launch-ink-deep" : "text-launch-ink-deep/30",
+                  isToday && "bg-launch-teal/10 text-launch-teal font-bold ring-2 ring-launch-teal/50",
+                  !isToday && isCurrentMonth && "hover:bg-launch-gold/10"
                 )}
               >
                 {format(calDay, 'd')}
                 {hasEvents && !isToday && (
-                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-brand-emerald-500 rounded-full" />
+                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-launch-ink rounded-full" />
                 )}
                 {hasReminders && (
                   <Bell className={cn(
                     "absolute top-1 right-1 h-2.5 w-2.5",
-                    isToday ? "text-white/90" : "text-launch-ember"
+                    "text-brand-orange-600"
                   )} />
                 )}
               </button>

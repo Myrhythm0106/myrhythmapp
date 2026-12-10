@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Compass, Anchor, Target, BookOpen, Waves, ArrowRight } from 'lucide-react';
+import { Compass, Anchor, Target, Briefcase, Zap, Waves, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { LaunchPageHeader } from '@/components/launch/LaunchPageHeader';
@@ -14,42 +14,50 @@ const userTypes = [
   {
     id: 'brain-injury',
     title: "I'm rebuilding after a brain injury or brain change",
-    definition: 'Brain injury, stroke, long COVID, MS or memory changes, getting back to home, family and work.',
+    definition: 'Brain injury, stroke, long COVID, MS or memory changes, getting back to home and family.',
     icon: Compass,
     color: 'bg-launch-ink',
-    iconColor: 'text-launch-gold',
-  },
-  {
-    id: 'caregiver',
-    title: 'I support someone I care about',
-    definition: 'Family carer, partner, adult child or friend, keeping track for them without losing my own day.',
-    icon: Anchor,
-    color: 'bg-launch-moss',
     iconColor: 'text-launch-cream',
   },
   {
-    id: 'everyday',
-    title: 'I have too much to hold in my head',
-    definition: 'Stress, overwhelm, burnout or ADHD, things slip, and I want to feel on top of them again.',
-    icon: Waves,
+    id: 'return-to-work',
+    title: "I'm returning to work",
+    definition: 'After injury, illness or time away, pacing my hours and protecting my energy.',
+    icon: Briefcase,
     color: 'bg-launch-teal',
     iconColor: 'text-launch-cream',
   },
   {
     id: 'executive',
-    title: 'I want to stay sharp at work',
-    definition: 'Meetings, promises and deadlines, including returning to work, kept and followed through.',
+    title: 'I lead a busy working life',
+    definition: 'Back-to-back meetings, promises to many people, and no room for dropped commitments.',
     icon: Target,
-    color: 'bg-launch-ember',
+    color: 'bg-brand-orange-500',
     iconColor: 'text-launch-cream',
   },
   {
-    id: 'student',
-    title: "I'm studying or learning",
-    definition: 'Lectures, revision and deadlines, paced for what I remember, not burnout.',
-    icon: BookOpen,
+    id: 'adhd',
+    title: 'I have ADHD or a busy mind',
+    definition: 'Out of sight, out of mind, and starting is the hardest part.',
+    icon: Zap,
     color: 'bg-launch-gold',
-    iconColor: 'text-launch-ink',
+    iconColor: 'text-launch-ink-deep',
+  },
+  {
+    id: 'everyday',
+    title: "I'm stressed or overwhelmed",
+    definition: 'Running on empty, small decisions feel big, and holding it all feels heavy.',
+    icon: Waves,
+    color: 'bg-launch-moss',
+    iconColor: 'text-launch-cream',
+  },
+  {
+    id: 'caregiver',
+    title: 'I support someone I care about',
+    definition: 'Family carer, partner, adult child or friend, helping without losing my own day.',
+    icon: Anchor,
+    color: 'bg-launch-ink-deep',
+    iconColor: 'text-launch-gold',
   },
 ];
 
@@ -80,10 +88,7 @@ export default function LaunchUserType() {
       finishPersonalisation();
       return;
     }
-    if (style === null) {
-      setPicked(true);
-      return;
-    }
+    // Straight on to the assessment gateway: Quick, Full or later.
     navigate('/launch/assessment?first=1');
   };
 
@@ -138,7 +143,7 @@ export default function LaunchUserType() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.06 }}
-                className={index === userTypes.length - 1 ? 'md:col-span-2 md:mx-auto md:w-1/2' : ''}
+                
               >
                 <Button
                   variant="outline"

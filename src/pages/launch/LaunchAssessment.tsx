@@ -19,6 +19,7 @@ import { clearResumePoint, setResumePoint } from '@/launch/onboarding/resumePoin
 import { deferAssessment } from '@/launch/onboarding/nextDestination';
 import { useDisplayName } from '@/launch/profile/useDisplayName';
 import { markLetterComplete } from '@/launch/framework/yes';
+import { pathFocus } from '@/launch/onboarding/assessmentPaths';
 import {
   getAssessmentBank,
   resolveHasSupport,
@@ -266,51 +267,44 @@ export default function LaunchAssessment() {
   }
 
   if (showWelcome) {
+    const focus = pathFocus(typeof window !== 'undefined' ? localStorage.getItem('myrhythm_user_type') : null);
     return (
       <LaunchLayout>
         <div className="max-w-md mx-auto w-full px-4 md:px-8 py-10 pb-24">
           <p className="text-base text-launch-ink/70 mb-2">Welcome, {displayName}.</p>
-          <p className="text-sm font-semibold text-launch-teal mb-1">Step 3 of 4 · My questions</p>
+          <p className="text-sm font-semibold text-launch-teal mb-1">Your questions · choose how much</p>
           <h1 className="text-3xl font-bold text-launch-ink font-display mb-3">
-            A few quick questions about my day
+            Help MyRhythm fit your day
           </h1>
-          <p className="text-base text-launch-ink-deep leading-relaxed mb-8">
-            I answer 11 simple questions. MyRhythm uses them to set up my reminders, my day and a free personal snapshot.
+          <p className="text-base text-launch-ink-deep leading-relaxed mb-6">
+            Your answers set your best hours, your reminders and your free snapshot. Pick the depth that suits you today. You can stop and come back at any time.
           </p>
 
-          <button
-            type="button"
-            onClick={() => { try { localStorage.removeItem(WANTS_FULL_KEY); } catch {/* noop */} setShowWelcome(false); }}
-            className="w-full min-h-[56px] rounded-2xl bg-brand-orange-500 px-5 text-lg font-semibold text-primary-foreground hover:bg-brand-orange-600"
-          >
-            Start my questions
-          </button>
-          <p className="text-sm text-launch-ink/70 text-center mt-3">About 6 minutes · You can stop and come back any time · No right or wrong answers</p>
-
-          <details className="mt-8 rounded-2xl border border-launch-gold/30 bg-launch-ivory p-4">
-            <summary className="min-h-[44px] cursor-pointer text-base font-semibold text-launch-ink">Why it helps</summary>
-            <ol className="mt-3 space-y-3">
-              {[
-                { word: 'Remembered.', when: 'When I forget what was said:', text: 'I record it, and MyRhythm keeps every word and pulls out every next step.' },
-                { word: 'Reliable.', when: 'When things slip:', text: "each step gets a time in my day and a reminder, and MyRhythm supports me in carrying it through to done." },
-                { word: 'Resilient.', when: 'When a day goes wrong:', text: 'nothing is lost. MyRhythm picks up where I left off, and I decide what happens next.' },
-              ].map((item) => (
-                <li key={item.word}>
-                  <p className="font-bold text-launch-ink">{item.word}</p>
-                  <p className="text-base text-launch-ink/80 leading-relaxed"><em className="text-launch-ink/65">{item.when}</em> {item.text}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-3 text-base font-semibold text-launch-teal">My snapshot and first 3 weeks are free and mine to keep.</p>
-          </details>
-
-          <button
-            type="button"
-            onClick={() => { try { localStorage.setItem(WANTS_FULL_KEY, '1'); } catch {/* noop */} setShowWelcome(false); }}
-            className="mt-4 w-full min-h-[56px] text-base text-launch-ink-deep underline underline-offset-4"
-          >
-            I'd like to answer more (about 20 minutes)
-          </button>
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => { try { localStorage.removeItem(WANTS_FULL_KEY); } catch {/* noop */} setShowWelcome(false); }}
+              className="w-full rounded-2xl border-2 border-brand-orange-500 bg-launch-ivory p-5 text-left hover:bg-brand-orange-500/5"
+            >
+              <span className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-xl font-semibold text-launch-ink">Quick start</span>
+                <span className="text-sm font-semibold text-brand-orange-600">About 6 minutes · Recommended</span>
+              </span>
+              <span className="mt-2 block text-base leading-relaxed text-launch-ink-deep/85">{focus.quick}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { try { localStorage.setItem(WANTS_FULL_KEY, '1'); } catch {/* noop */} setShowWelcome(false); }}
+              className="w-full rounded-2xl border border-launch-gold/40 bg-launch-ivory p-5 text-left hover:border-launch-teal/60"
+            >
+              <span className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-xl font-semibold text-launch-ink">Full picture</span>
+                <span className="text-sm font-semibold text-launch-teal">About 20 minutes</span>
+              </span>
+              <span className="mt-2 block text-base leading-relaxed text-launch-ink-deep/85">Quick start, then {focus.full.charAt(0).toLowerCase() + focus.full.slice(1)}</span>
+            </button>
+          </div>
+          <p className="text-sm text-launch-ink/70 text-center mt-3">No right or wrong answers. Your Quick start answers carry into the Full picture.</p>
           <button
             type="button"
             onClick={() => {

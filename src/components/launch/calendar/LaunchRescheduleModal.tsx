@@ -61,7 +61,7 @@ export function LaunchRescheduleModal({
                   type="button"
                   className={cn(
                     'w-full px-4 py-3 rounded-xl border border-gray-200 text-left text-base bg-white',
-                    'hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-emerald-500'
+                    'hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-launch-teal'
                   )}
                 >
                   {format(date, 'EEEE, MMMM d, yyyy')}
@@ -88,14 +88,14 @@ export function LaunchRescheduleModal({
               type="time"
               value={time}
               onChange={(e) => setTime(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-emerald-500 text-base"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-launch-teal text-base"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-3 bg-gradient-to-r from-brand-emerald-500 to-brand-teal-500 text-white font-semibold rounded-xl hover:from-brand-emerald-600 hover:to-brand-teal-600 disabled:opacity-50"
+            className="w-full py-3 bg-brand-orange-500 text-white font-semibold rounded-xl hover:bg-brand-orange-600 disabled:opacity-50"
           >
             {saving ? 'Saving…' : 'Reschedule'}
           </button>

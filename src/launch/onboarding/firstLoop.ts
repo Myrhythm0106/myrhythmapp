@@ -18,7 +18,7 @@ export function loopProgress(c: LoopCounts) {
   return { done, next: nextIndex === -1 ? null : LOOP_STEPS[nextIndex], nextIndex, coreComplete, allComplete: nextIndex === -1 };
 }
 
-type Role = 'brain-injury' | 'caregiver' | 'everyday' | 'executive' | 'student';
+type Role = 'brain-injury' | 'caregiver' | 'everyday' | 'executive' | 'student' | 'adhd' | 'return-to-work';
 interface StepCopy { label: string; next: string; to: string }
 const BASE: Record<LoopStep, StepCopy> = {
   capture: { label: 'Capture', next: 'Record my first conversation', to: '/launch/memory?record=1' },
@@ -31,6 +31,8 @@ const CAPTURE_BY_ROLE: Record<Role, string> = {
   'brain-injury': 'Record my first appointment',
   caregiver: 'Record an appointment or family conversation',
   everyday: 'Clear one thing from my head',
+  adhd: 'Capture one thing before it slips',
+  'return-to-work': 'Record my first work conversation',
   executive: 'Record my first meeting',
   student: 'Record a lecture or study conversation',
 };
@@ -49,6 +51,8 @@ const AFTER_DIARY: Record<Role, string> = {
   'brain-injury': 'I get a gentle get-ready prompt before each one, so I do not have to hold it in my head. Nothing else to do now.',
   caregiver: 'We both get a gentle prompt before each one, and I hear when it is done. Nothing else to do now.',
   everyday: 'One gentle prompt when it is time. Nothing else to do now.',
+  adhd: 'A prompt just before it starts, so it never drops out of sight. Nothing else to do now.',
+  'return-to-work': 'A prompt before each one, with breathing space kept around it. Nothing else to do now.',
   executive: 'A prompt before each one, and anything still open waits in my end-of-day list. Nothing else to do now.',
   student: 'A prompt before each study block, until it is done. Nothing else to do now.',
 };

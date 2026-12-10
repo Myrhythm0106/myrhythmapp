@@ -26,6 +26,16 @@ const COPY: Record<string, JourneyCopy> = {
     firstHint: 'Record a thought, call or conversation. MyRhythm helps you see what needs to happen next.',
     firstCta: 'Clear my head',
   },
+  adhd: {
+    firstTitle: 'Capture one thing before it slips',
+    firstHint: 'Say it out loud now. MyRhythm turns it into one small step with a time, so it stays in sight.',
+    firstCta: 'Capture it now',
+  },
+  'return-to-work': {
+    firstTitle: 'Record my first work conversation',
+    firstHint: 'A catch-up with your manager or a team meeting. Keep what was agreed and pace it into your hours.',
+    firstCta: 'Record a conversation',
+  },
   executive: {
     firstTitle: 'Record my first meeting',
     firstHint: 'Capture decisions, owners and deadlines, then choose what belongs in my diary.',

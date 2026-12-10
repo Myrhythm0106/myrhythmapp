@@ -107,17 +107,17 @@ export function CapabilityPage(props: CapabilityPageProps) {
       <LaunchHeroBand eyebrow={eyebrow} title={title} subtitle={lede}>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <div className="w-10 h-10 rounded-xl bg-launch-gold/15 flex items-center justify-center">
-            <HeroIcon className="h-5 w-5 text-launch-gold" />
+            <HeroIcon className="h-5 w-5 text-launch-ink" />
           </div>
           {metaPills?.map((pill) => (
             <span
               key={pill.label}
               className={cn(
                 'text-[10px] font-semibold tracking-wide uppercase px-2.5 py-1 rounded-full border',
-                pill.tone === 'success' && 'bg-launch-gold/10 text-launch-gold border-launch-gold/30',
-                pill.tone === 'info' && 'bg-launch-ivory/10 text-launch-ivory border-launch-ivory/30',
+                pill.tone === 'success' && 'bg-launch-ink/5 text-launch-ink border-launch-ink/25',
+                pill.tone === 'info' && 'bg-launch-teal/10 text-launch-teal border-launch-teal/30',
                 pill.tone === 'attention' && 'bg-launch-ember/10 text-launch-ember border-launch-ember/30',
-                (!pill.tone || pill.tone === 'neutral') && 'bg-white/10 text-white/80 border-white/20'
+                (!pill.tone || pill.tone === 'neutral') && 'bg-launch-gold/10 text-launch-ink-deep/80 border-launch-gold/30'
               )}
             >
               {pill.label}

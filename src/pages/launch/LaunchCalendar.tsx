@@ -215,7 +215,7 @@ export default function LaunchCalendar() {
       <LaunchHeroBand
         eyebrow="Commit"
         title="Calendar"
-        subtitle="My day, week, month and year, planned around my energy, not the clock."
+        subtitle="Your day, week, month and year, planned around your energy, not the clock."
       />
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-10 pb-24">
@@ -262,7 +262,7 @@ export default function LaunchCalendar() {
               </button>
               <button
                 onClick={() => setShowAddModal(true)}
-                className="min-h-14 min-w-14 px-3 rounded-xl text-base text-launch-ember font-semibold hover:bg-launch-gold/10"
+                className="min-h-14 min-w-14 px-4 rounded-xl text-base text-white font-semibold bg-brand-orange-500 hover:bg-brand-orange-600"
               >
                 + Add
               </button>
