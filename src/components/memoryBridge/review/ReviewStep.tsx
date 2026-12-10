@@ -591,11 +591,11 @@ export function ReviewStep({
   return (
     <Dialog open={isOpen} onOpenChange={open => { if (!open && !saving) onClose(); }}>
       <DialogContent
-        className="launch-theme max-w-5xl w-[calc(100vw-1rem)] h-[92dvh] p-0 gap-0 flex flex-col bg-background"
+        className="launch-theme max-w-5xl w-screen max-w-[100vw] h-[100dvh] rounded-none sm:w-[calc(100vw-1rem)] sm:h-[92dvh] sm:rounded-lg p-0 gap-0 flex flex-col bg-background"
         aria-describedby={undefined}
       >
         {/* Header */}
-        <div className="shrink-0 border-b border-border px-4 md:px-6 py-4">
+        <div className="shrink-0 border-b border-border px-4 md:px-6 pb-4 pt-[max(1rem,env(safe-area-inset-top))] pr-14">
           <DialogTitle className="text-xl md:text-2xl font-semibold text-foreground">
             My conversation review
           </DialogTitle>
@@ -791,7 +791,7 @@ export function ReviewStep({
           <details className="mt-2">
             <summary className="min-h-14 flex items-center cursor-pointer text-base text-muted-foreground">Transcript and table</summary>
             <div className="flex flex-wrap items-center gap-2">
-            <div role="tablist" aria-label="Show my actions as" className="inline-flex rounded-lg border border-border p-1">
+            <div role="tablist" aria-label="Show my actions as" className="hidden md:inline-flex rounded-lg border border-border p-1">
               {(['table', 'list'] as const).map(v => (
                 <Button
                   variant="ghost"
@@ -847,7 +847,7 @@ export function ReviewStep({
         </div>
 
         {/* Sticky footer */}
-        <div className="shrink-0 border-t border-border bg-card px-4 md:px-6 py-3 space-y-3">
+        <div className="shrink-0 border-t border-border bg-card px-4 md:px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-3">
           {sourceFilePath && (
             <label className="flex items-start gap-2 text-sm text-foreground cursor-pointer">
               <Checkbox
