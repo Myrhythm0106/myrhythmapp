@@ -43,7 +43,8 @@ export function LaunchInduction() {
     );
   }
   const s = STEPS[ind.stepId];
-  const emerald = ind.step % 2 === 1;
+  // Every welcome step stays light: no full green or teal panels.
+  const emerald = false;
   const nextId = INDUCTION_STEPS[ind.step + 1];
   const nextStep = nextId ? STEPS[nextId] : undefined;
   const primary = () => {
@@ -55,7 +56,7 @@ export function LaunchInduction() {
     emerald ? (on ? 'border-2 border-brand-orange-500 bg-launch-ivory/15 text-launch-ivory hover:bg-launch-ivory/20 hover:text-launch-ivory' : 'border-launch-ivory/40 text-launch-ivory hover:bg-launch-ivory/10 hover:text-launch-ivory')
       : (on ? 'border-2 border-brand-orange-500 bg-brand-orange-500/10 text-launch-ink-deep hover:bg-brand-orange-500/15 hover:text-launch-ink-deep' : 'border-launch-ink-deep/30 text-launch-ink-deep hover:bg-launch-ink-deep/10 hover:text-launch-ink-deep'));
   return (
-    <section aria-label="My welcome" className={cn('relative overflow-hidden rounded-3xl border border-launch-gold/40 p-6 shadow-[0_30px_60px_-30px_hsl(var(--launch-ink-deep)/0.7)] sm:p-8', emerald ? 'bg-launch-ink text-launch-ivory' : 'bg-launch-ivory text-launch-ink-deep')}>
+    <section aria-label="My welcome" className={cn('relative overflow-hidden rounded-3xl border border-launch-gold/40 p-6 shadow-[0_30px_60px_-30px_hsl(var(--launch-ink-deep)/0.7)] sm:p-8', emerald ? 'bg-launch-ink text-launch-ivory' : 'bg-launch-ivory text-launch-ink-deep launch-sunrise')}>
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] opacity-80">My welcome · {ind.step + 1} of {ind.total}</p>
         <Button variant="ghost" size="icon" type="button" onClick={ind.skip} aria-label="Close my welcome for now"

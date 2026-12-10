@@ -34,17 +34,17 @@ export function IChooseHeart() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="relative overflow-hidden rounded-3xl p-8 md:p-12 shadow-xl"
+        className="launch-card relative overflow-hidden rounded-3xl p-8 md:p-12"
         style={{
-          background: 'linear-gradient(135deg, hsl(var(--brand-teal-600, 174 72% 33%) / 0.95) 0%, hsl(var(--memory-emerald-500, 158 64% 42%) / 0.92) 50%, hsl(var(--brand-orange-500, 24 95% 53%) / 0.9) 100%)',
+          background: 'var(--gradient-sunrise)',
         }}
       >
         {/* Soft glow accents */}
-        <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-white/10 blur-3xl" />
-        <div className="absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-white/10 blur-3xl" />
+        <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-brand-orange-500/10 blur-3xl" />
+        <div className="absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-brand-orange-500/10 blur-3xl" />
 
         <div className="relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-white/90 text-xs font-medium mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-launch-ivory/80 text-launch-ink text-xs font-medium mb-5">
             <Heart className="h-3 w-3" />
             Today's choice
           </div>
@@ -52,7 +52,7 @@ export function IChooseHeart() {
             key={statement}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-serif text-3xl md:text-5xl leading-tight text-white drop-shadow-sm max-w-3xl mx-auto"
+            className="font-serif text-3xl md:text-5xl leading-tight text-launch-ink-deep max-w-3xl mx-auto"
           >
             {statement}
           </motion.h2>
@@ -62,7 +62,7 @@ export function IChooseHeart() {
               variant="ghost"
               size="sm"
               onClick={handleCycle}
-              className="text-white hover:bg-white/15 hover:text-white"
+              className="text-launch-ink hover:bg-launch-teal/10 hover:text-launch-ink"
               aria-label="Show me a different statement"
             >
               <RefreshCw className="h-4 w-4 mr-1.5" /> New one
@@ -71,7 +71,7 @@ export function IChooseHeart() {
               variant="ghost"
               size="sm"
               onClick={() => setPickerOpen(true)}
-              className="text-white hover:bg-white/15 hover:text-white"
+              className="text-launch-ink hover:bg-launch-teal/10 hover:text-launch-ink"
               aria-label="Choose my own statement"
             >
               Choose my own
@@ -79,7 +79,7 @@ export function IChooseHeart() {
             <Button
               size="sm"
               onClick={() => setShareOpen(true)}
-              className="bg-white text-brand-orange-700 hover:bg-white/90 min-h-[44px] px-4 font-semibold"
+              className="bg-brand-orange-500 text-primary-foreground hover:bg-brand-orange-600 min-h-[44px] px-4 font-semibold"
               aria-label="Share today's choice with someone"
             >
               <Send className="h-4 w-4 mr-1.5" /> Share with someone
