@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Compass, Anchor, Target, Briefcase, Zap, Waves, ArrowRight } from 'lucide-react';
+import { Compass, Anchor, Target, Briefcase, Zap, Waves, ArrowRight, GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 import { LaunchPageHeader } from '@/components/launch/LaunchPageHeader';
@@ -49,6 +49,14 @@ const userTypes = [
     definition: 'Running on empty, small decisions feel big, and holding it all feels heavy.',
     icon: Waves,
     color: 'bg-launch-moss',
+    iconColor: 'text-launch-cream',
+  },
+  {
+    id: 'student',
+    title: "I'm studying or learning",
+    definition: 'Lectures, seminars, deadlines and revision, keeping track of what matters and following through.',
+    icon: GraduationCap,
+    color: 'bg-launch-teal',
     iconColor: 'text-launch-cream',
   },
   {

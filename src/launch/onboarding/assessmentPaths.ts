@@ -1,8 +1,8 @@
 /**
- * The six starting paths and what the Quick and Full assessments focus on for each.
+ * The starting paths and what the Quick and Full assessments focus on for each.
  * One source for the path picker and the assessment gateway; wording speaks to "you".
  */
-export type PathId = 'brain-injury' | 'return-to-work' | 'executive' | 'adhd' | 'everyday' | 'caregiver';
+export type PathId = 'brain-injury' | 'return-to-work' | 'executive' | 'adhd' | 'everyday' | 'student' | 'caregiver';
 
 export interface PathFocus {
   quick: string;
@@ -29,6 +29,10 @@ export const PATH_FOCUS: Record<PathId, PathFocus> = {
   everyday: {
     quick: 'How much you can take on in one day, lighter days, and the breathing space you need.',
     full: 'Sleep and tiredness, how much you have left to give, and where to say no.',
+  },
+  student: {
+    quick: 'Your clearest hours for studying, the length of study blocks that suits you, and how you keep track of deadlines.',
+    full: 'Your study routine, rest between sessions, shared coursework and the support you want around exams.',
   },
   caregiver: {
     quick: 'Sharing the diary or helping with it, how you want to hear about things, and time kept for you.',
