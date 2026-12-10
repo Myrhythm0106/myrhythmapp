@@ -24,3 +24,16 @@ Layout, buttons, order, content and how things work stay as they are. Max 3 choi
 - Files: `src/components/launch/quiet/QuietHome.tsx` (the `card`/`label` constants become per-section accent variants), possibly `HomePriorities` for the tick animation.
 - Add a page-level `--launch-paper` token (near-white) and a `--gradient-sunrise` in `src/index.css`; use existing tokens `brand-orange`, `launch-teal`, `launch-ink`, `launch-gold`. No raw colour classes.
 - Check: signed-out view isn't possible, so verify with a temporary phone-sized harness at 390×844 and desktop at 1280, then remove it; build log check.
+
+## Carry it through the whole app
+So the screens feel like one connected app, the Home look turns into one shared set of styles that every main screen uses:
+- **One colour meaning everywhere:** orange = act (record, add, confirm); teal = time and conversations (dates, next up, recordings); emerald = done and follow-through; gold = people and Support Circle; deep emerald only for Vision.
+- **One card style:** white card, soft shadow, thin accent line on top in the colour that matches its job, normal-case heading with a small icon.
+- **Same near-white page background** on Home, Record (Memory Bridge), Diary, Circle, Vision, Settings and the conversation report.
+- **Same bottom tabs and You-Are-Here dial**, with each tab showing its own colour when active (Record orange, Diary teal, Circle gold, Vision emerald), so you always know where you are.
+- Then a check of every main screen at phone and desktop size for leftover beige slabs, heavy dark green blocks or mismatched colours.
+
+### Technical details (whole app)
+- New shared `LaunchCard` (accent: act | time | done | people | vision) and `LaunchSectionHeading` in `src/components/launch/`, replacing the local `card`/`label` strings in QuietHome, LaunchMemoryBridge, calendar, Support Circle and Settings.
+- `LaunchLayout` page background switches to `--launch-paper`; `LaunchNav` gets per-tab accent tokens.
+- AGENTS.md rule: colour carries meaning by job (act/time/done/people/vision) via `LaunchCard`.
