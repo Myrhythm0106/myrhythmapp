@@ -150,24 +150,24 @@ export function QuietHome() {
       {resumeStep && firstSession.recorded && !induction.visible && <ResumeSetupCard step={resumeStep} />}
 
       <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-        className="rounded-3xl bg-launch-ink-deep p-6 text-primary-foreground sm:p-8">
+        className="rounded-3xl border border-launch-gold/30 bg-launch-ivory p-6 text-launch-ink-deep shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1">
             <button type="button" aria-label="Yesterday" disabled={offset === -1} onClick={() => setOffset(offset === 1 ? 0 : -1)}
-              className="flex h-14 w-14 items-center justify-center rounded-full text-primary-foreground/75 hover:bg-primary-foreground/10 disabled:opacity-30"><ChevronLeft className="h-5 w-5" /></button>
-            <p className="min-w-[10rem] text-center text-base text-primary-foreground/80">
+              className="flex h-14 w-14 items-center justify-center rounded-full text-launch-ink-deep/75 hover:bg-launch-teal/10 disabled:opacity-30"><ChevronLeft className="h-5 w-5" /></button>
+            <p className="min-w-[10rem] text-center text-base text-launch-ink-deep/80">
               {offset === 0 ? format(today, 'EEEE d MMMM') : offset === -1 ? `Yesterday · ${format(focusDate, 'EEE d MMM')}` : `Tomorrow · ${format(focusDate, 'EEE d MMM')}`}
             </p>
             <button type="button" aria-label="Tomorrow" disabled={offset === 1} onClick={() => setOffset(offset === -1 ? 0 : 1)}
-              className="flex h-14 w-14 items-center justify-center rounded-full text-primary-foreground/75 hover:bg-primary-foreground/10 disabled:opacity-30"><ChevronRight className="h-5 w-5" /></button>
+              className="flex h-14 w-14 items-center justify-center rounded-full text-launch-ink-deep/75 hover:bg-launch-teal/10 disabled:opacity-30"><ChevronRight className="h-5 w-5" /></button>
           </div>
           {offset !== 0 ? (
-            <button type="button" onClick={() => setOffset(0)} className="min-h-[44px] rounded-full border border-primary-foreground/30 px-4 text-sm font-semibold">Back to today</button>
+            <button type="button" onClick={() => setOffset(0)} className="min-h-[44px] rounded-full border border-launch-gold/30 px-4 text-sm font-semibold">Back to today</button>
           ) : (
-            <div role="group" aria-label="How I see my priorities" className="flex rounded-full border border-primary-foreground/25 p-0.5">
+            <div role="group" aria-label="How I see my priorities" className="flex rounded-full border border-launch-gold/25 p-0.5">
               {(['dashboard', 'list'] as HomeMode[]).map(m => (
                 <button key={m} type="button" aria-pressed={mode === m} onClick={() => chooseMode(m)}
-                  className={cn('min-h-[40px] rounded-full px-4 text-sm capitalize transition', mode === m ? 'bg-primary-foreground text-launch-ink-deep' : 'text-primary-foreground/75')}>
+                  className={cn('min-h-[40px] rounded-full px-4 text-sm capitalize transition', mode === m ? 'bg-brand-orange-500 text-white' : 'text-launch-ink-deep/75')}>
                   {m}
                 </button>
               ))}
@@ -178,15 +178,15 @@ export function QuietHome() {
           {offset === 0 ? <>{greeting}{greetName ? `, ${greetName}` : ''}.</> : offset === -1 ? 'Looking back at yesterday.' : 'Getting ready for tomorrow.'}
         </h1>
         {offset === 0 && !(isCaregiver && subject === 'supporting') && (
-          <p className="mt-2 text-base italic text-primary-foreground/75">Today I choose: {entry.statement}</p>
+          <p className="mt-2 text-base italic text-launch-ink-deep/75">Today I choose: {entry.statement}</p>
         )}
         {offset === 0 && (
-          <dl aria-label="Today at a glance" className="mt-6 grid grid-cols-3 gap-3 border-t border-primary-foreground/15 pt-5">
+          <dl aria-label="Today at a glance" className="mt-6 grid grid-cols-3 gap-3 border-t border-launch-gold/15 pt-5">
             {figures.map(f => (
               <div key={f.l}>
                 <dt className="sr-only">{f.l}</dt>
                 <dd className="font-instrument text-4xl leading-none sm:text-5xl">{f.n}</dd>
-                <dd className="mt-1 text-sm leading-snug text-primary-foreground/70">{f.l}</dd>
+                <dd className="mt-1 text-sm leading-snug text-launch-ink-deep/70">{f.l}</dd>
               </div>
             ))}
           </dl>

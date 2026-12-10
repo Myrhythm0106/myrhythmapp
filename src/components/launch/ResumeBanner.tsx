@@ -31,7 +31,7 @@ export function ResumeBanner() {
     <div className="fixed bottom-4 inset-x-0 z-50 px-4 pb-safe">
       <Button
         onClick={() => navigate(path)}
-        className="mx-auto flex min-h-14 w-full max-w-md items-center justify-between gap-3 rounded-md bg-launch-ink-deep px-5 py-4 text-left text-primary-foreground shadow-2xl hover:bg-launch-ink"
+        className="mx-auto flex min-h-14 w-full max-w-md items-center justify-between gap-3 rounded-md border border-launch-gold/40 bg-launch-ivory px-5 py-4 text-left text-launch-ink-deep shadow-xl hover:bg-launch-cream-light"
       >
         <span className="text-sm font-semibold">
           Pick up where you left off, {LABELS[path]}

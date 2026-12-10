@@ -241,7 +241,7 @@ export default function LaunchWelcome() {
           </div>
 
           {/* Hero Snapshot, DARK */}
-          <div className="relative overflow-hidden p-8 md:p-12" style={{ backgroundColor: INK }}>
+          <div className="relative overflow-hidden p-8 md:p-12" style={{ backgroundColor: '#FBF8F1', borderBottom: `1px solid ${GOLD}4D` }}>
             {/* Topographic contour lines */}
             <svg
               className="absolute inset-0 w-full h-full opacity-10 pointer-events-none"
@@ -265,11 +265,11 @@ export default function LaunchWelcome() {
                 <div className="flex items-baseline gap-2">
                   <span
                     className="text-7xl md:text-8xl font-extrabold tracking-tighter leading-none"
-                    style={{ ...SORA, color: CREAM }}
+                    style={{ ...SORA, color: INK }}
                   >
                     {bhs ? displayTotal : '—'}
                   </span>
-                  <span className="text-2xl font-light" style={{ color: `${CREAM}66` }}>
+                  <span className="text-2xl font-light" style={{ color: `${INK}66` }}>
                     /100
                   </span>
                 </div>
@@ -278,7 +278,7 @@ export default function LaunchWelcome() {
                     {bandLabel(bhs.total)}
                   </p>
                 )}
-                <p className="mt-4 text-xs leading-relaxed" style={{ color: `${CREAM}99` }}>
+                <p className="mt-4 text-xs leading-relaxed" style={{ color: `${INK}99` }}>
                   Each letter is a facet of my rhythm.
                 </p>
                 {!bhs && <div className="mt-5">
@@ -316,7 +316,7 @@ export default function LaunchWelcome() {
                               id={l.id}
                               letter={l.letter}
                               score={score}
-                              tone="dark"
+                              tone="light"
                               height="h-full"
                               persona={persona}
                             />
@@ -347,7 +347,7 @@ export default function LaunchWelcome() {
 
             <p
               className="relative z-10 mt-10 text-[10px] uppercase tracking-widest pt-6 border-t italic"
-              style={{ color: `${CREAM}55`, borderColor: `${CREAM}1a` }}
+              style={{ color: `${INK}55`, borderColor: `${INK}1a` }}
             >
               A snapshot only, not a test or a diagnosis. We'll track how this shifts as I build my rhythm.
             </p>

@@ -138,7 +138,7 @@ export default function LaunchContinuityReport() {
             </div>
 
             {/* Hero Snapshot */}
-            <div className="relative overflow-hidden p-8 md:p-12" style={{ backgroundColor: INK }}>
+            <div className="relative overflow-hidden p-8 md:p-12" style={{ backgroundColor: '#FBF8F1', borderBottom: `1px solid ${GOLD}4D` }}>
               <TopographicLines />
 
               <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
@@ -149,18 +149,18 @@ export default function LaunchContinuityReport() {
                   <div className="flex items-baseline gap-2">
                     <span
                       className="text-7xl md:text-8xl font-extrabold tracking-tighter leading-none"
-                      style={{ ...SORA, color: CREAM }}
+                      style={{ ...SORA, color: INK }}
                     >
                       {Math.round(report.followThroughRate * 100)}
                     </span>
-                    <span className="text-2xl font-light" style={{ color: `${CREAM}66` }}>
+                    <span className="text-2xl font-light" style={{ color: `${INK}66` }}>
                       /100
                     </span>
                   </div>
-                  <p className="mt-4 text-xs leading-relaxed" style={{ color: `${CREAM}99` }}>
+                  <p className="mt-4 text-xs leading-relaxed" style={{ color: `${INK}99` }}>
                     {report.completedCount} of {report.committedTotal} commitments carried through.
                   </p>
-                  <p className="mt-2 text-[10px] uppercase tracking-widest" style={{ color: `${CREAM}55` }}>
+                  <p className="mt-2 text-[10px] uppercase tracking-widest" style={{ color: `${INK}55` }}>
                     {formatDate(startDate)} → {formatDate(endDate)}
                   </p>
                 </div>
@@ -189,7 +189,7 @@ export default function LaunchContinuityReport() {
 
               <p
                 className="relative z-10 mt-10 text-[10px] uppercase tracking-widest pt-6 border-t italic"
-                style={{ color: `${CREAM}55`, borderColor: `${CREAM}1a` }}
+                style={{ color: `${INK}55`, borderColor: `${INK}1a` }}
               >
                 A behaviour and quality-of-life snapshot, not a clinical score.
               </p>
