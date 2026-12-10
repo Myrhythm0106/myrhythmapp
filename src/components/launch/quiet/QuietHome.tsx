@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { addDays, format, isSameDay, startOfWeek, endOfWeek, min as minDate, max as maxDate } from 'date-fns';
-import { ChevronLeft, ChevronRight, Mic, CalendarDays, CalendarPlus, Users, Clock } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Mic, CalendarDays, CalendarPlus, Users, Clock, Sun, Moon, Sunset, ListChecks, TrendingUp, Leaf, Compass, Inbox } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDemoOrLive } from '@/contexts/DemoModeContext';
 import { useFirstSession } from '@/launch/onboarding/useFirstSession';
@@ -135,12 +135,14 @@ export function QuietHome() {
     .find(e => { const [h, m] = (e.time || '00:00').split(':').map(Number); return h * 60 + m >= now.getHours() * 60 + now.getMinutes(); });
   const weekDone = weekLive.filter(e => e.status === 'done').length;
   const followPct = weekLive.length ? Math.round((weekDone / weekLive.length) * 100) : 0;
-  const card = 'rounded-3xl border border-launch-gold/25 bg-launch-ivory/90 p-5 shadow-[0_20px_50px_-34px_hsl(var(--launch-ink-deep)/0.4)] sm:p-6';
-  const label = 'text-[11px] font-semibold uppercase tracking-[0.22em] text-launch-moss';
+  const card = 'launch-card rounded-3xl p-5 sm:p-6';
+  const label = 'launch-accent-text flex items-center gap-2 text-base font-semibold';
+  const hour = now.getHours();
+  const DayIcon = hour < 12 ? Sun : hour < 18 ? Sunset : Moon;
   const figures = [
-    { n: todayLive.length, l: todayLive.length === 1 ? 'item in my diary' : 'items in my diary' },
-    { n: top.filter(t => t.status !== 'done').length, l: 'priorities still to do' },
-    { n: waiting, l: waiting === 1 ? 'promise waiting for a time' : 'promises waiting for a time' },
+    { a: 'act', n: todayLive.length, l: todayLive.length === 1 ? 'item in my diary' : 'items in my diary' },
+    { a: 'time', n: top.filter(t => t.status !== 'done').length, l: 'priorities still to do' },
+    { a: 'people', n: waiting, l: waiting === 1 ? 'promise waiting for a time' : 'promises waiting for a time' },
   ];
 
   return (
@@ -150,7 +152,7 @@ export function QuietHome() {
       {resumeStep && firstSession.recorded && !induction.visible && <ResumeSetupCard step={resumeStep} />}
 
       <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-        className="rounded-3xl border border-launch-gold/30 bg-launch-ivory p-6 text-launch-ink-deep shadow-sm sm:p-8">
+        className="launch-card launch-sunrise rounded-3xl p-6 text-launch-ink-deep sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1">
             <button type="button" aria-label="Yesterday" disabled={offset === -1} onClick={() => setOffset(offset === 1 ? 0 : -1)}
@@ -174,18 +176,19 @@ export function QuietHome() {
             </div>
           )}
         </div>
-        <h1 className="mt-4 font-instrument text-4xl leading-tight sm:text-5xl">
+        <h1 className="mt-4 flex items-center gap-3 font-instrument text-4xl leading-tight sm:text-5xl">
+          {offset === 0 && <span className="launch-accent-act launch-accent-soft flex h-12 w-12 shrink-0 items-center justify-center rounded-full"><DayIcon className="h-6 w-6" aria-hidden /></span>}
           {offset === 0 ? <>{greeting}{greetName ? `, ${greetName}` : ''}.</> : offset === -1 ? 'Looking back at yesterday.' : 'Getting ready for tomorrow.'}
         </h1>
         {offset === 0 && !(isCaregiver && subject === 'supporting') && (
           <p className="mt-2 text-base italic text-launch-ink-deep/75">Today I choose: {entry.statement}</p>
         )}
         {offset === 0 && (
-          <dl aria-label="Today at a glance" className="mt-6 grid grid-cols-3 gap-3 border-t border-launch-gold/15 pt-5">
+          <dl aria-label="Today at a glance" className="mt-6 grid grid-cols-3 gap-3">
             {figures.map(f => (
-              <div key={f.l}>
+              <div key={f.l} className={cn(`launch-accent-${f.a}`, 'rounded-2xl bg-launch-ivory/80 p-3 sm:p-4')}>
                 <dt className="sr-only">{f.l}</dt>
-                <dd className="font-instrument text-4xl leading-none sm:text-5xl">{f.n}</dd>
+                <dd className="launch-accent-text font-instrument text-4xl leading-none sm:text-5xl">{f.n}</dd>
                 <dd className="mt-1 text-sm leading-snug text-launch-ink-deep/70">{f.l}</dd>
               </div>
             ))}
@@ -209,14 +212,14 @@ export function QuietHome() {
 
       {offset === 0 && (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <section aria-label="My priorities today" className={cn(card, 'space-y-5')}>
+          <section aria-label="My priorities today" className={cn(card, 'launch-accent-act space-y-5')}>
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className={label}>{dailySupport.gentle ? 'One step is enough today' : 'My priorities today'}</h2>
-              {top.length > 0 && <span className="text-sm text-launch-ink/60">{top.filter(t => t.status === 'done').length} of {top.length} done</span>}
+              <h2 className={label}><ListChecks className="h-5 w-5" aria-hidden />{dailySupport.gentle ? 'One step is enough today' : 'My priorities today'}</h2>
+              {top.length > 0 && <span className={cn('text-sm', top.some(t => t.status === 'done') ? 'font-semibold text-launch-ink' : 'text-launch-ink/60')}>{top.filter(t => t.status === 'done').length} of {top.length} done</span>}
             </div>
             {top.length === 0 ? (
               <div>
-                <p className="text-base text-launch-ink">Nothing in my diary yet today. A clear day to plan as I choose.</p>
+                <p className="flex items-center gap-2 text-base text-launch-ink"><Leaf className="h-5 w-5 shrink-0 text-launch-teal" aria-hidden />Nothing in my diary yet today. A clear day to plan as I choose.</p>
                 <button type="button" onClick={() => navigate('/launch/calendar?view=day')}
                   className="mt-3 inline-flex min-h-[56px] items-center gap-2 rounded-2xl border border-launch-gold/45 px-5 font-semibold text-launch-ink hover:bg-launch-cream">
                   <CalendarPlus className="h-5 w-5" /> Plan my day
@@ -240,35 +243,35 @@ export function QuietHome() {
           </section>
 
           <aside className="space-y-6">
-            <section aria-label="Next up" className={card}>
-              <h2 className={label}>Next up</h2>
+            <section aria-label="Next up" className={cn(card, 'launch-accent-time')}>
+              <h2 className={label}><Clock className="h-5 w-5" aria-hidden />Next up</h2>
               {nextMeeting ? (
                 <button type="button" onClick={() => setOpenItem(nextMeeting)} className="mt-3 block w-full text-left">
-                  <p className="flex items-center gap-2 text-sm text-launch-ink/65"><Clock className="h-4 w-4" />{nextMeeting.time?.slice(0, 5)}</p>
+                  <p className="launch-accent-soft inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold"><Clock className="h-4 w-4" />{nextMeeting.time?.slice(0, 5)}</p>
                   <p className="mt-1 text-lg font-semibold text-launch-ink-deep">{nextMeeting.title}</p>
                 </button>
-              ) : <p className="mt-3 text-base text-launch-ink/75">Nothing else booked today.</p>}
+              ) : <p className="mt-3 text-base text-launch-ink/75">Nothing else booked. Some space for me.</p>}
               <button type="button" onClick={() => navigate('/launch/memory?record=1')}
                 className="mt-4 inline-flex min-h-[56px] items-center gap-2 text-base font-semibold text-launch-ink hover:underline">
                 <Mic className="h-4 w-4" /> Record it when it starts
               </button>
             </section>
 
-            <section aria-label="My follow-through this week" className={card}>
+            <section aria-label="My follow-through this week" className={cn(card, 'launch-accent-done')}>
               <div className="flex items-baseline justify-between">
-                <h2 className={label}>Follow-through this week</h2>
-                <span className="font-instrument text-3xl text-launch-ink-deep">{followPct}%</span>
+                <h2 className={label}><TrendingUp className="h-5 w-5" aria-hidden />Follow-through this week</h2>
+                <span className={cn('font-instrument text-3xl', weekDone ? 'text-launch-ink' : 'text-launch-ink/50')}>{followPct}%</span>
               </div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-launch-gold/20" role="progressbar" aria-valuenow={followPct} aria-valuemin={0} aria-valuemax={100}>
-                <div className="h-full rounded-full bg-launch-ink" style={{ width: `${followPct}%` }} />
+                <div className="h-full rounded-full transition-all duration-700" style={{ width: `${followPct}%`, background: 'linear-gradient(90deg, hsl(var(--launch-teal)), hsl(var(--launch-ink)))' }} />
               </div>
               <p className="mt-2 text-sm text-launch-ink/65">{weekDone} of {weekLive.length} done{waiting ? ` · ${waiting} waiting for a time` : ''}</p>
             </section>
 
-            <section aria-label="My Support Circle" className={card}>
-              <h2 className={label}>No one walks alone</h2>
+            <section aria-label="My Support Circle" className={cn(card, 'launch-accent-people')}>
+              <h2 className={label}><Users className="h-5 w-5" aria-hidden />No one walks alone</h2>
               <button type="button" onClick={() => navigate('/launch/support')} className="mt-3 flex min-h-[56px] w-full items-center gap-3 text-left">
-                <Users className="h-6 w-6 shrink-0 text-launch-ink" />
+                <span className="launch-accent-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full"><Users className="h-5 w-5" /></span>
                 <span className="text-base text-launch-ink-deep">
                   {circleCount ? `${circleCount} ${circleCount === 1 ? 'person' : 'people'} in my Support Circle. They see only what I share.` : 'Invite someone I trust. I choose what they see, and can turn it off.'}
                 </span>
@@ -280,8 +283,8 @@ export function QuietHome() {
 
       {offset === 0 && (
         <div className="grid gap-6 lg:grid-cols-2">
-          <section aria-label="My Vision in ACTion" className={card}>
-            <h2 className={label}>My Vision in ACTion</h2>
+          <section aria-label="My Vision in ACTion" className={cn(card, 'launch-accent-vision')}>
+            <h2 className={label}><Compass className="h-5 w-5" aria-hidden />My Vision in ACTion</h2>
             {vision ? (
               <button type="button" onClick={() => navigate('/launch/vision-statement')} className="mt-3 block text-left text-base text-launch-ink-deep hover:underline">
                 {vision.length > 140 ? `${vision.slice(0, 140)}…` : vision}
@@ -294,15 +297,15 @@ export function QuietHome() {
               </button>
             )}
           </section>
-          <section aria-label="Still open" className={card}>
-            <h2 className={label}>Still open</h2>
+          <section aria-label="Still open" className={cn(card, 'launch-accent-time')}>
+            <h2 className={label}><Inbox className="h-5 w-5" aria-hidden />Still open</h2>
             <div className="mt-3"><StillOpenList /></div>
             <p className="mt-2 text-sm text-launch-ink/60">Anything that slipped waits here, calmly.</p>
           </section>
         </div>
       )}
 
-      <div className={card}>
+      <div className={cn(card, 'launch-accent-time')}>
         <HomeWeekStrip events={events} onOpen={setOpenItem} />
       </div>
 

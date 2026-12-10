@@ -618,9 +618,13 @@ html, body {
   --launch-ink-deep: 160 72% 14%; /* #0a3d2e — reserved for rare deep contrast */
   --launch-moss:  158 30% 42%;   /* #4b8b74 — mid sage, softens old moss blocks */
   --launch-gold:   43 55% 54%;   /* #c9a84c — hairlines and small marks */
-  --launch-cream:  40 33% 92%;   /* #F2EDE2 — linen cards and panels */
-  --launch-cream-light: 40 43% 97%; /* #FBF9F4 — warm off-white page background */
-  --launch-ivory: 40 50% 99%;     /* #fefdfa — elevated card surfaces */
+  --launch-cream:  40 38% 95%;   /* soft linen for hovers and small panels */
+  --launch-cream-light: 45 33% 98.5%; /* crisp near-white page background (paper) */
+  --launch-paper: 45 33% 98.5%;
+  --launch-ivory: 0 0% 100%;      /* white card surfaces */
+  --launch-orange: 18 81% 53%;   /* #E86328 act */
+  --gradient-sunrise: linear-gradient(135deg, hsl(18 90% 96%) 0%, hsl(40 60% 98%) 55%, hsl(168 45% 96%) 100%);
+  --shadow-launch-card: 0 1px 2px hsl(160 30% 20% / 0.04), 0 12px 32px -18px hsl(160 40% 20% / 0.18);
   --launch-ember:  17 63% 48%;   /* #c65a2e — recording / overdue only */
   --launch-teal:  168 57% 42%;   /* #2FA98F — primary actions */
 
@@ -896,3 +900,25 @@ html, body {
 .launch-theme .text-launch-gold { color: hsl(var(--launch-gold)); }
 .launch-theme .bg-launch-gold { background-color: hsl(var(--launch-gold)); }
 .launch-theme .bg-launch-ember { background-color: hsl(var(--launch-ember)); }
+
+/* Colour carries meaning by job, everywhere in /launch:
+   act = orange, time = teal, done = emerald, people = gold, vision = deep emerald */
+.launch-theme .launch-accent-act    { --accent-c: var(--launch-orange); }
+.launch-theme .launch-accent-time   { --accent-c: var(--launch-teal); }
+.launch-theme .launch-accent-done   { --accent-c: var(--launch-ink); }
+.launch-theme .launch-accent-people { --accent-c: var(--launch-gold); }
+.launch-theme .launch-accent-vision { --accent-c: var(--launch-ink-deep); }
+.launch-theme .launch-card {
+  background: hsl(var(--launch-ivory));
+  border: 1px solid hsl(var(--launch-gold) / 0.18);
+  box-shadow: var(--shadow-launch-card);
+  position: relative; overflow: hidden;
+}
+.launch-theme .launch-card[class*="launch-accent-"]::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+  background: hsl(var(--accent-c));
+}
+.launch-theme .launch-accent-text { color: hsl(var(--accent-c)); }
+.launch-theme .launch-accent-soft { background-color: hsl(var(--accent-c) / 0.10); color: hsl(var(--accent-c)); }
+.launch-theme .launch-sunrise { background: var(--gradient-sunrise); }
+.launch-theme .bg-launch-paper { background-color: hsl(var(--launch-paper)); }
