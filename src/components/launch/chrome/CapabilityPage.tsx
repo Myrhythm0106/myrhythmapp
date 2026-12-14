@@ -82,7 +82,7 @@ export function CapabilityPage(props: CapabilityPageProps) {
     kpis,
     relatedTitle = 'Where it lives',
     related,
-    primaryCta = { label: 'Begin 7-day trial', to: '/launch/register' },
+    primaryCta = { label: 'Begin 14-day trial', to: '/launch/register' },
     secondaryCta = { label: 'Return overview', to: '/launch' },
     capabilityKey,
     topSlot,
@@ -243,7 +243,7 @@ export function CapabilityPage(props: CapabilityPageProps) {
                 Ready when you are
               </p>
               <p className="mt-2 text-lg font-semibold text-launch-ink font-display">
-                Begin a structured 7-day trial. No commitment, cancel anytime.
+                Begin a structured 14-day trial. No commitment, cancel anytime.
               </p>
               <p className="mt-2 inline-flex items-center gap-2 text-xs text-launch-ink/60">
                 <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} />

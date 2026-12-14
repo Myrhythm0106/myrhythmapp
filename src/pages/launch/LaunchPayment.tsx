@@ -195,16 +195,16 @@ export default function LaunchPayment() {
           <header className="space-y-3">
             <h1 className="font-display text-3xl text-launch-ink-deep">Add my card</h1>
             <p className="text-base leading-relaxed text-launch-ink-deep/80">
-              {isTrial ? 'My first 7 days are free. Nothing is charged today.' : 'My Founding Membership starts today.'}
+              {isTrial ? 'My first 14 days are free. Nothing is charged today.' : 'My Founding Membership starts today.'}
             </p>
           </header>
           <div className="border-y border-launch-gold/30 py-5 space-y-2">
             <p className="text-lg font-semibold text-launch-ink-deep">
               {selectedPlan === 'yearly' ? '£84 a year' : '£10 a month'}
-              {isTrial && <span className="block text-base font-normal">After my free 7 days.</span>}
+              {isTrial && <span className="block text-base font-normal">After my free 14 days.</span>}
             </p>
             <p className="text-base leading-relaxed text-launch-ink-deep/80">
-              {isTrial ? 'You can cancel before the 7 days end and pay nothing.' : 'You can cancel any time from your account.'}
+              {isTrial ? 'You can cancel before the 14 days end and pay nothing.' : 'You can cancel any time from your account.'}
             </p>
           </div>
           {IS_TEST_MODE && <p role="status" className="text-base text-launch-ember">Test payments only. I use a Stripe test card, not a real card.</p>}
@@ -218,7 +218,7 @@ export default function LaunchPayment() {
               <Button variant="ghost" className="min-h-11 h-auto w-full whitespace-normal justify-between text-launch-ink-deep">Other options or an access code<ChevronDown className="h-5 w-5" /></Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="space-y-4 pt-4">
-              <Button variant="outline" onClick={switchStart} className="min-h-14 h-auto w-full whitespace-normal border-launch-gold/50 text-launch-ink-deep">{isTrial ? 'Join today instead' : 'Start free for 7 days instead'}</Button>
+              <Button variant="outline" onClick={switchStart} className="min-h-14 h-auto w-full whitespace-normal border-launch-gold/50 text-launch-ink-deep">{isTrial ? 'Join today instead' : 'Start free for 14 days instead'}</Button>
               <div className="grid grid-cols-2 gap-2">
                 {plans.map(option => <Button key={option.id} variant="outline" aria-pressed={selectedPlan === option.id} onClick={() => setSelectedPlan(option.id)} className="min-h-14 h-auto whitespace-normal border-launch-gold/50 text-launch-ink-deep">{option.price} / {option.interval}</Button>)}
               </div>
@@ -254,15 +254,15 @@ export default function LaunchPayment() {
           {fromSetup && (
             <div className="mb-6 rounded-2xl border border-launch-gold/40 bg-launch-ivory px-5 py-4" role="status">
               <p className="font-semibold text-launch-ink-deep">
-                {isTrial ? 'My account is ready. Next: add my card for my free 7 days.' : 'My account is ready. Next: secure my membership.'}
+                {isTrial ? 'My account is ready. Next: add my card for my free 14 days.' : 'My account is ready. Next: secure my membership.'}
               </p>
               <p className="mt-1 text-sm leading-6 text-launch-ink-deep/80">
                 {isTrial
-                  ? 'Nothing is charged for 7 days. After this I tell MyRhythm about me and answer a few questions.'
+                  ? 'Nothing is charged for 14 days. After this I tell MyRhythm about me and answer a few questions.'
                   : 'My membership starts today. After this I tell MyRhythm about me and answer a few questions.'}
               </p>
               <Button variant="outline" className="mt-3 min-h-14 w-full sm:w-auto border-launch-gold/50" onClick={switchStart}>
-                {isTrial ? 'Join now instead' : 'Start free for 7 days instead'}
+                {isTrial ? 'Join now instead' : 'Start free for 14 days instead'}
               </Button>
             </div>
           )}
@@ -365,7 +365,7 @@ export default function LaunchPayment() {
             </h1>
             <p className="mt-5 max-w-2xl font-worksans text-lg leading-8 text-launch-ink-deep/75">
               {isTrial
-                ? '£10 a month, for as long as you stay a member. Your first 7 days are free, a card is needed to start, nothing is charged for 7 days, and you can cancel any time from your account.'
+                ? '£10 a month, for as long as you stay a member. Your first 14 days are free, a card is needed to start, nothing is charged for 14 days, and you can cancel any time from your account.'
                 : '£10 a month, for as long as you stay a member. Your membership starts today, and you can cancel any time from your account.'}
             </p>
           </motion.div>
@@ -480,7 +480,7 @@ export default function LaunchPayment() {
               <CardContent className="p-6">
                 <h3 className="font-semibold text-launch-ink mb-4 flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-launch-moss" />
-                  {isTrial ? 'Everything included in my free 7 days:' : 'Everything included:'}
+                  {isTrial ? 'Everything included in my free 14 days:' : 'Everything included:'}
                 </h3>
                 <div className="grid md:grid-cols-2 gap-3">
                   {features.map((f, i) => (
@@ -569,7 +569,7 @@ export default function LaunchPayment() {
             </div>
             <div className="flex items-center gap-1">
               <Check className="h-4 w-4 text-launch-moss" />
-              <span>{isTrial ? 'No charge for 7 days' : 'Cancel any time'}</span>
+              <span>{isTrial ? 'No charge for 14 days' : 'Cancel any time'}</span>
             </div>
             <div className="flex items-center gap-1">
               <Check className="h-4 w-4 text-launch-moss" />

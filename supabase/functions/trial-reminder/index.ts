@@ -34,7 +34,7 @@ serve(async (req) => {
       throw new Error("RESEND_API_KEY not configured");
     }
 
-    // Find trials that are ending in 2 days (day 5 of 7-day trial) and haven't been reminded
+    // Find trials that are ending in 2 days (day 12 of 14-day trial) and haven't been reminded
     const targetDate = new Date();
     targetDate.setDate(targetDate.getDate() + 2); // 2 days from now
     const targetDateStr = targetDate.toISOString().split('T')[0]; // YYYY-MM-DD format
@@ -93,7 +93,7 @@ serve(async (req) => {
               
               <p>Hi ${userProfile.name || 'there'},</p>
               
-              <p>We hope you're enjoying your MyRhythm ${trial.plan_type} plan trial! This is a friendly reminder that your 7-day free trial will end in <strong>2 days</strong> on ${trial.trial_end_date}.</p>
+              <p>We hope you're enjoying your MyRhythm ${trial.plan_type} plan trial! This is a friendly reminder that your 14-day free trial will end in <strong>2 days</strong> on ${trial.trial_end_date}.</p>
               
               <p>After your trial ends, you'll be automatically charged for your ${trial.plan_type} subscription. If you'd like to make any changes to your subscription or cancel, you can do so anytime from your account settings.</p>
               

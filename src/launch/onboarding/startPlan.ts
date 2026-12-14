@@ -1,7 +1,7 @@
 /**
  * How someone chose to begin at Get Started. Both choices add a card straight
  * after the account is created, then carry on with the same set-up:
- *  - 'trial'  : free for 7 days, card at the start, nothing charged for 7 days,
+ *  - 'trial'  : free for 14 days, card at the start, nothing charged for 14 days,
  *               cancel before then and nothing is paid.
  *  - 'member' : register fully, membership starts today, first payment today.
  * Device-local; the account itself never depends on it.
@@ -9,7 +9,7 @@
 export type StartPlan = 'trial' | 'member';
 
 const KEY = 'myrhythm_start_plan';
-export const FREE_TRIAL_DAYS = 7;
+export const FREE_TRIAL_DAYS = 14;
 
 export function readStartPlan(): StartPlan | null {
   try {

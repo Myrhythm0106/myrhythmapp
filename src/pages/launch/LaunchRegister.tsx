@@ -154,7 +154,7 @@ export default function LaunchRegister() {
         }
       }
 
-      toast.success(plan === 'member' ? "You're in, next, my membership." : "You're in, next, add my card for my free 7 days.");
+      toast.success(plan === 'member' ? "You're in, next, my membership." : "You're in, next, add my card for my free 14 days.");
       navigate(afterAccount(), { replace: true });
     } catch (err: any) {
       console.error('[register] unexpected error', err);
@@ -328,7 +328,7 @@ export default function LaunchRegister() {
             <legend className="mb-2 text-base font-semibold text-launch-ink-deep">How I'd like to start</legend>
             <div className="grid grid-cols-2 gap-2" role="radiogroup">
               {([
-                { id: 'trial' as const, title: 'Free for 7 days', body: 'Card needed, nothing charged for 7 days.', tag: null },
+                { id: 'trial' as const, title: 'Free for 14 days', body: 'Card needed, nothing charged for 14 days.', tag: null },
                 { id: 'member' as const, title: 'Join today', body: 'Founding Member, £10 a month for life.', tag: null },
               ]).map((o) => {
                 const on = plan === o.id;
@@ -488,7 +488,7 @@ export default function LaunchRegister() {
                   </div>
                   <div className="flex items-center gap-1">
                     <CheckCircle className="h-4 w-4 text-launch-teal" />
-                    <span>{plan === 'member' ? 'Payment is on the next step' : 'Card next · nothing charged for 7 days'}</span>
+                    <span>{plan === 'member' ? 'Payment is on the next step' : 'Card next · nothing charged for 14 days'}</span>
                   </div>
                 </div>
               </div>

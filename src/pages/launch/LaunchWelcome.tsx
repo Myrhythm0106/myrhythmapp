@@ -168,7 +168,7 @@ export default function LaunchWelcome() {
       };
   const postCheckout = new URLSearchParams(window.location.search).get('postCheckout') === '1';
   const startedToday = new URLSearchParams(window.location.search).get('trial') === '0';
-  const startedLine = startedToday ? 'My membership has started.' : 'My free 7 days have started, nothing is charged until they end.';
+  const startedLine = startedToday ? 'My membership has started.' : 'My free 14 days have started, nothing is charged until they end.';
 
 
   const letterScores = bhs ? LETTER_ORDER.map((l) => bhs.letters[l.id] ?? 0) : [];

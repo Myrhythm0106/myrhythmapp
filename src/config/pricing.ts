@@ -28,7 +28,7 @@ export const basePricing: PlanPricing[] = [
     monthlyPricePence: 0,
     yearlyPricePence: 0,
     features: [
-      '7-day free trial',
+      '14-day free trial',
       'Full access to all features',
       'Memory Bridge recordings',
       'LEAP Assessment',

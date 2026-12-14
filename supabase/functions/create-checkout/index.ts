@@ -62,7 +62,7 @@ serve(async (req) => {
 
     // Parse request body
     const { plan, interval, startTrial: startTrialRaw } = await req.json();
-    // Free 7 days (default): card at the start, nothing charged for 7 days.
+    // Free 14 days (default): card at the start, nothing charged for 14 days.
     // Registering fully: membership and first payment start today.
     const startTrial = startTrialRaw !== false;
     if (!plan || !interval) throw new Error("Plan and interval are required");
@@ -140,8 +140,8 @@ serve(async (req) => {
         },
       ],
       mode: "subscription",
-      // Card always collected. Free 7 days auto-convert unless cancelled.
-      ...(startTrial ? { subscription_data: { trial_period_days: 7 } } : {}),
+      // Card always collected. Free 14 days auto-convert unless cancelled.
+      ...(startTrial ? { subscription_data: { trial_period_days: 14 } } : {}),
       payment_method_collection: 'always',
       success_url: `${origin}/launch/home?first=1&postCheckout=1&trial=${startTrial ? '1' : '0'}`,
       cancel_url: `${origin}/launch/payment?from=setup&start=${startTrial ? "trial" : "member"}`,
@@ -150,7 +150,7 @@ serve(async (req) => {
 
     logStep("Checkout session created", { sessionId: session.id, url: session.url });
 
-    // Save trial information to database for reminders (free 7 days only).
+    // Save trial information to database for reminders (free 14 days only).
     if (startTrial) {
       const supabaseService = createClient(
         Deno.env.get("SUPABASE_URL") ?? "",
@@ -164,7 +164,7 @@ serve(async (req) => {
           stripe_customer_id: customerId,
           plan_type: plan,
           trial_start_date: new Date().toISOString().split('T')[0],
-          trial_end_date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+          trial_end_date: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
         });
         logStep("Trial subscription record created");
       } catch (dbError) {
