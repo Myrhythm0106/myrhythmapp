@@ -259,7 +259,7 @@ export function MVPCore4C() {
   };
 
   const handlePrimary = () => {
-    navigate('/launch/register');
+    navigate('/launch/discover');
   };
 
   // Landing offers only Get Started or Log In. Signed-in people tapping Log In go straight in.
@@ -320,7 +320,7 @@ export function MVPCore4C() {
                   Log In
                 </Button>
                 <Button
-                  onClick={() => navigate('/launch/register')}
+                  onClick={() => navigate('/launch/discover')}
                   variant="action"
                   className="min-h-14 rounded-md px-3 font-worksans text-base font-bold md:px-5"
                 >
@@ -405,7 +405,7 @@ export function MVPCore4C() {
                 {entryState === 'returning' && (
                   <p className="mt-4 font-worksans text-sm text-launch-ink-deep/75">
                     New here?{' '}
-                    <button onClick={() => navigate('/launch/register')} className="min-h-11 font-bold text-launch-teal underline underline-offset-4">Get Started</button>
+                    <button onClick={() => navigate('/launch/discover')} className="min-h-11 font-bold text-launch-teal underline underline-offset-4">Get Started</button>
                   </p>
                 )}
                 {user && (

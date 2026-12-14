@@ -1,3 +1,5 @@
+import { readDiscovery } from '@/launch/onboarding/discovery';
+import { saveFocus } from '@/launch/onboarding/welcomeSettings';
 import React, { useState } from 'react';
 import { JourneySteps } from '@/components/launch/JourneySteps';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -99,9 +101,9 @@ export default function LaunchRegister() {
 
     setIsLoading(true);
     try {
-      if (prefilledUserType) {
-        localStorage.setItem('myrhythm_user_type', prefilledUserType);
-      }
+      const discovery = readDiscovery();
+      const userType = prefilledUserType || discovery?.path;
+      if (userType) localStorage.setItem('myrhythm_user_type', userType);
       saveStartPlan(plan);
 
       const { data, error } = await supabase.auth.signUp({
@@ -154,6 +156,7 @@ export default function LaunchRegister() {
         }
       }
 
+      if (discovery && session?.user?.id) saveFocus(session.user.id, discovery.focus);
       toast.success(plan === 'member' ? "You're in, next, my membership." : "You're in, next, add my card for my free 14 days.");
       navigate(afterAccount(), { replace: true });
     } catch (err: any) {

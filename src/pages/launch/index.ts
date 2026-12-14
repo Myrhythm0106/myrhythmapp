@@ -32,3 +32,4 @@ export { default as LaunchContinuityReport } from './LaunchContinuityReport';
 export { default as LaunchScience } from './LaunchScience';
 export { default as LaunchDischargeBridge } from './LaunchDischargeBridge';
 export { default as LaunchDischargeBridgeHandout } from './LaunchDischargeBridgeHandout';
+export { default as LaunchDiscover } from './LaunchDiscover';

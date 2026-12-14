@@ -9,6 +9,8 @@ const PUBLIC_EXACT = new Set<string>([
   '/launch/landingpage',
   // Getting an account / getting back in
   '/launch/register',
+  // Three quick questions before an account: value first
+  '/launch/discover',
   '/launch/signin',
   '/auth',
   '/email-verification',

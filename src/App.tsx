@@ -106,6 +106,7 @@ import MSCognitiveWelcomePage from "./pages/MSCognitiveWelcomePage";
 import {
   LaunchLanding,
   LaunchRegister,
+  LaunchDiscover,
   LaunchSignIn,
   LaunchUserType,
   LaunchPayment,
@@ -342,6 +343,7 @@ function App() {
                        {/* V1 Launch Mode Routes */}
                        <Route path="/launch" element={<ToLanding />} />
                        <Route path="/launch/landingpage" element={<LaunchModeProvider><LaunchLanding /></LaunchModeProvider>} />
+                        <Route path="/launch/discover" element={<LaunchModeProvider><LaunchDiscover /></LaunchModeProvider>} />
                         <Route path="/launch/register" element={<LaunchModeProvider><LaunchLayout showFooter={false}><LaunchRegister /></LaunchLayout></LaunchModeProvider>} />
                         <Route path="/launch/signin" element={<LaunchModeProvider><LaunchLayout showFooter={false}><LaunchSignIn /></LaunchLayout></LaunchModeProvider>} />
                         <Route path="/launch/user-type" element={<LaunchModeProvider><LaunchLayout showFooter={false}><LaunchUserType /></LaunchLayout></LaunchModeProvider>} />
