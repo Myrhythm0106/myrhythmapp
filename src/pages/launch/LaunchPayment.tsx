@@ -204,7 +204,7 @@ export default function LaunchPayment() {
               {isTrial && <span className="block text-base font-normal">After my free 14 days.</span>}
             </p>
             <p className="text-base leading-relaxed text-launch-ink-deep/80">
-              {isTrial ? 'Charged automatically after 14 days, then each billing period until you cancel. There is no charge on day seven.' : 'Your first payment is today, then each billing period until you cancel.'}
+              {isTrial ? 'Charged automatically after 14 days, then each billing period until you cancel.' : 'Your first payment is today, then each billing period until you cancel.'}
             </p>
             <p className="text-base leading-relaxed text-launch-ink-deep/80">To cancel, open Profile → My membership → Manage payment, then cancel in Stripe. Cancel before your trial ends to pay nothing.</p>
           </div>

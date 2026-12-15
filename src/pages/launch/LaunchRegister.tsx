@@ -1,4 +1,4 @@
-import { readDiscovery } from '@/launch/onboarding/discovery';
+import { readDiscovery, FOCUS_LABEL } from '@/launch/onboarding/discovery';
 import { saveFocus } from '@/launch/onboarding/welcomeSettings';
 import React, { useState } from 'react';
 import { JourneySteps } from '@/components/launch/JourneySteps';
@@ -47,6 +47,7 @@ export default function LaunchRegister() {
   const [isResending, setIsResending] = useState(false);
   const [existingAccount, setExistingAccount] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const fromDiscover = searchParams.get('from') === 'discover' && !!readDiscovery();
   const nextParam = searchParams.get('next');
   const safeNext = nextParam && nextParam.startsWith('/launch/') ? nextParam : null;
   const cameToPay = !!safeNext?.startsWith('/launch/payment');
@@ -308,7 +309,7 @@ export default function LaunchRegister() {
     <div className="h-full min-h-0 bg-launch-cream-light flex flex-col overflow-hidden pt-safe pb-safe px-safe">
       {/* Back Button */}
       <div className="flex-shrink-0 p-4">
-        <BackButton onClick={() => navigate('/launch/landingpage')} />
+        <BackButton onClick={() => navigate(fromDiscover ? `/launch/discover?plan=${plan}` : '/launch/landingpage')} />
       </div>
       
       {/* Scrollable Content Area */}
@@ -326,7 +327,13 @@ export default function LaunchRegister() {
           <p className="text-launch-ink/70 mb-5 text-center max-w-sm">
             My details, then my card. Next, my first conversation.
           </p>
+          {fromDiscover && (() => { const d = readDiscovery()!; return (
+            <p role="status" className="launch-card launch-accent-time mb-5 w-full max-w-md p-4 text-base text-launch-ink-deep">
+              Your rhythm is saved: best time {FOCUS_LABEL[d.focus]}. {plan === 'member' ? 'Founding Member selected.' : 'Free for 14 days selected.'}
+            </p>
+          ); })()}
 
+          {!fromDiscover && (<>
           <fieldset className="w-full max-w-md mb-5">
             <legend className="mb-2 text-base font-semibold text-launch-ink-deep">How I'd like to start</legend>
             <div className="grid grid-cols-2 gap-2" role="radiogroup">
@@ -367,9 +374,10 @@ export default function LaunchRegister() {
           </fieldset>
 
           <div className="launch-card launch-accent-time mb-5 w-full max-w-md p-4 text-base text-launch-ink-deep" role="note">
-            <p>{plan === 'trial' ? '£0 today. After 14 days, £10 a month, charged monthly until you cancel. There is no charge on day seven.' : 'Founding Member: £10 a month for life while you remain a member. Your first payment is today, at the card step.'}</p>
+            <p>{plan === 'trial' ? '£0 today. After 14 days, £10 a month, charged monthly until you cancel.' : 'Founding Member: £10 a month for life while you remain a member. Your first payment is today, at the card step.'}</p>
             <p className="mt-2">To cancel, open Profile → My membership → Manage payment, then cancel in Stripe. Cancel before the trial ends to pay nothing.</p>
           </div>
+          </>)}
 
           <Card className="w-full max-w-md bg-launch-ivory border border-launch-gold/30 shadow-xl">
             <CardContent className="p-6">
