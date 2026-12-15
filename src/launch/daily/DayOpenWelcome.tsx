@@ -170,15 +170,16 @@ export function DayOpenWelcome({ name }: DayOpenWelcomeProps) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="launch-theme day-open fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto px-6 pt-12 pb-32 md:pb-28"
+          className="launch-theme day-open fixed inset-0 z-[80] flex flex-col"
           role="dialog"
           aria-modal="true"
           aria-label="Welcome to a new day"
         >
           <div className="day-open-wash pointer-events-none absolute inset-0" />
 
-          <div className="relative my-auto w-full max-w-xl">
-            <div className="text-left">
+          <div className="relative flex-1 overflow-y-auto px-6 pt-12">
+            <div className="mx-auto flex min-h-full w-full max-w-xl items-center">
+              <div className="w-full text-left py-6">
               <motion.div {...rise(0.1)}>
                 <p className="font-hind text-[11px] font-semibold uppercase tracking-[0.32em] day-open-ivory-60">
                   {dateLine} · {bucket()}
@@ -239,16 +240,23 @@ export function DayOpenWelcome({ name }: DayOpenWelcomeProps) {
                 <div className="border-t day-open-hair" />
               </motion.div>
 
+              </div>
+            </div>
+          </div>
+
+          {/* The way into the day stays on screen at every screen height. */}
+          <div className="day-open-foot relative shrink-0 border-t day-open-hair px-6 pb-safe pt-4">
+            <div className="mx-auto w-full max-w-xl pb-4">
               <motion.button
                 {...rise(0.4)}
                 onClick={dismiss}
-                className="font-hind day-open-cta mt-8 inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl px-6 text-base font-semibold shadow-lg transition"
+                className="font-hind day-open-cta inline-flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl px-6 text-base font-semibold shadow-lg transition"
               >
                 Start my day
                 <ArrowRight className="h-5 w-5" />
               </motion.button>
 
-              <motion.p {...rise(0.46)} className="font-hind mt-4 text-xs day-open-ivory-45">
+              <motion.p {...rise(0.46)} className="font-hind mt-3 text-center text-xs day-open-ivory-45">
                 This is a daily welcome, not medical advice.
               </motion.p>
             </div>

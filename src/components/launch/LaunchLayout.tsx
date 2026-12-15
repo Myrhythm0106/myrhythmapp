@@ -162,8 +162,10 @@ export function LaunchLayout({
         {showNav && !isSelfContained && !isOnboardingPath && <LaunchNav />}
 
       </div>
-      {/* Capture stays available while the daily welcome hides the page. */}
-      {!isOnboardingPath && <div className="launch-theme"><CaptureDock /></div>}
+      {/* Capture stays available on every in-app page. While the daily
+          welcome is open it steps aside, so the one way into the day,
+          "Start my day", is never covered. */}
+      {!isOnboardingPath && !dayWelcomeOpen && <div className="launch-theme"><CaptureDock /></div>}
     </SubjectProvider>
   );
 }

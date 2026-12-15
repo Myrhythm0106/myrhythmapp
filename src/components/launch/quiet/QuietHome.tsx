@@ -135,10 +135,6 @@ export function QuietHome() {
 
   return (
     <div className="mx-auto max-w-[1420px] space-y-6 px-0 py-2 sm:px-2 sm:py-4">
-      {offset === 0 && <LaunchInduction />}
-      {offset === 0 && (induction.finished || !induction.visible) && <FirstLoopCard />}
-      {resumeStep && firstSession.recorded && !induction.visible && <ResumeSetupCard step={resumeStep} />}
-
       <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-launch-gold/35 pb-4">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-launch-ink-deep">My daily rhythm</p>
@@ -186,6 +182,12 @@ export function QuietHome() {
           </div>
         )}
       </motion.header>
+
+      {/* The briefing always comes first. Setup guidance follows it, never
+          above it, so the day is never pushed off screen. */}
+      {offset === 0 && <LaunchInduction />}
+      {offset === 0 && (induction.finished || !induction.visible) && <FirstLoopCard />}
+      {resumeStep && firstSession.recorded && !induction.visible && <ResumeSetupCard step={resumeStep} />}
 
       {offset !== 0 && (
         <div className={card}>

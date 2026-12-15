@@ -707,6 +707,9 @@ html, body {
 .day-open-card    { background-color: hsl(0 0% 100% / 0.85); border: 1px solid hsl(var(--launch-gold) / 0.30); }
 .day-open-cta     { background-color: hsl(var(--brand-orange-500)); color: hsl(0 0% 100%); }
 .day-open-cta:hover { filter: brightness(1.08); }
+/* The welcome's way into the day sits in an opaque foot, so it is always
+   on screen and never floats over the briefing behind it. */
+.day-open-foot    { background-color: hsl(var(--launch-cream-light, 45 33% 98.5%)); }
 
 
 
