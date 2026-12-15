@@ -240,3 +240,8 @@
 - [x] Light daily welcome (no solid green)
 - [x] Home standing line + Today/Follow-through/Circle tiles
 - [x] Microphone visible on every page, phones included
+
+## Home daily pace (15 Dec 2026)
+- [x] Add Full, Lighter and Just one thing with reversible daily presentation choices.
+- [x] 21 daily-support/priority tests passed; actual isolated controls checked at 320/393/837/1280px for selection, Undo, reload, folded details, storage failure, no overflow and 56px targets. Build OK.
+- [ ] Signed-in Home check: user-managed authentication cannot provide a sandbox session.

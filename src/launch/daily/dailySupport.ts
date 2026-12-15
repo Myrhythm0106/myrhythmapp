@@ -3,6 +3,7 @@ import { addDays, differenceInCalendarDays, format } from 'date-fns';
 export const CHECK_IN_DAYS = [30, 60, 90] as const;
 export type CheckInDay = typeof CHECK_IN_DAYS[number];
 export type ReflectionAnswer = 'easier' | 'same' | 'harder';
+export type DailyPace = 'full' | 'lighter' | 'one';
 export interface Reflection {
   day: CheckInDay;
   savedAt: string;
@@ -11,6 +12,8 @@ export interface Reflection {
 }
 export interface DailySupportState {
   gentleDate: string | null;
+  pace?: DailyPace;
+  paceDate?: string | null;
   startedOn: string | null;
   snoozedUntil: string | null;
   skipped: CheckInDay[];
@@ -20,6 +23,17 @@ export const emptyDailySupport = (): DailySupportState => ({ gentleDate: null, s
 export const supportKey = (userId: string) => `myrhythm_daily_support_v1:${userId}`;
 export const localDay = (date: Date) => format(date, 'yyyy-MM-dd');
 export const isGentleDay = (state: DailySupportState, now: Date) => state.gentleDate === localDay(now);
+
+export function dailyPace(state: DailySupportState, now: Date): DailyPace {
+  if (state.paceDate === localDay(now) && state.pace) return state.pace;
+  return isGentleDay(state, now) ? 'one' : 'full';
+}
+export function withDailyPace(state: DailySupportState, pace: DailyPace, now: Date): DailySupportState {
+  return { ...state, pace, paceDate: localDay(now), gentleDate: pace === 'one' ? localDay(now) : null };
+}
+export function pacePriorities<T>(items: T[], pace: DailyPace): T[] {
+  return items.slice(0, pace === 'one' ? 1 : pace === 'lighter' ? 2 : 3);
+}
 
 export function dueCheckIn(state: DailySupportState, now: Date): CheckInDay | null {
   if (!state.startedOn || (state.snoozedUntil && localDay(now) < state.snoozedUntil)) return null;
@@ -38,6 +52,7 @@ export function readDailySupport(userId: string, storage: Pick<Storage, 'getItem
     if (!raw || typeof raw !== 'object') return emptyDailySupport();
     return {
       gentleDate: validDate(raw.gentleDate) ? raw.gentleDate : null,
+      ...(['full', 'lighter', 'one'].includes(raw.pace) && validDate(raw.paceDate) ? { pace: raw.pace, paceDate: raw.paceDate } : {}),
       startedOn: validDate(raw.startedOn) ? raw.startedOn : null,
       snoozedUntil: validDate(raw.snoozedUntil) ? raw.snoozedUntil : null,
       skipped: Array.isArray(raw.skipped) ? raw.skipped.filter((d: CheckInDay) => CHECK_IN_DAYS.includes(d)) : [],

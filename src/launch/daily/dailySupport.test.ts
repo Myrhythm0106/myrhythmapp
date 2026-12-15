@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dueCheckIn, emptyDailySupport, isGentleDay, readDailySupport, snoozeCheckIn, supportKey, writeDailySupport } from './dailySupport';
+import { dailyPace, dueCheckIn, emptyDailySupport, isGentleDay, pacePriorities, readDailySupport, snoozeCheckIn, supportKey, withDailyPace, writeDailySupport } from './dailySupport';
 
 const day = (n: number) => new Date(2026, 5, 3 + n, 12);
 describe('ongoing daily support', () => {
@@ -35,5 +35,49 @@ describe('ongoing daily support', () => {
     expect(readDailySupport('a', storage)).toEqual(state);
     expect(readDailySupport('b', storage)).toEqual(emptyDailySupport());
     expect(supportKey('a')).not.toBe(supportKey('b'));
+  });
+});
+
+describe('Home daily pace', () => {
+  it('defaults to Full and resets each choice on the next local day', () => {
+    expect(dailyPace(emptyDailySupport(), day(0))).toBe('full');
+    for (const pace of ['full', 'lighter', 'one'] as const) {
+      const state = withDailyPace(emptyDailySupport(), pace, day(0));
+      expect(dailyPace(state, day(0))).toBe(pace);
+      expect(dailyPace(state, day(1))).toBe('full');
+    }
+  });
+  it.each([['full', 3], ['lighter', 2], ['one', 1]] as const)('%s limits visible priorities to %i without changing the originals', (pace, count) => {
+    const items = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+    expect(pacePriorities(items, pace)).toEqual(items.slice(0, count));
+    expect(items).toHaveLength(3);
+  });
+  it('switches and undoes a choice without losing check-ins', () => {
+    const original = { ...emptyDailySupport(), startedOn: '2026-06-03', skipped: [30 as const] };
+    const lighter = withDailyPace(original, 'lighter', day(0));
+    const one = withDailyPace(lighter, 'one', day(0));
+    const restored = withDailyPace(one, dailyPace(lighter, day(0)), day(0));
+    expect(restored).toEqual(lighter);
+    expect(restored.startedOn).toBe(original.startedOn);
+    expect(restored.skipped).toEqual([30]);
+  });
+  it('keeps an existing gentler choice and allows returning to Full', () => {
+    const legacy = { ...emptyDailySupport(), gentleDate: '2026-06-03' };
+    expect(dailyPace(legacy, day(0))).toBe('one');
+    expect(dailyPace(withDailyPace(legacy, 'full', day(0)), day(0))).toBe('full');
+  });
+  it('saves each pace for only the chosen person and ignores invalid saved choices', () => {
+    const values = new Map<string, string>();
+    const storage = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => { values.set(key, value); } };
+    for (const pace of ['full', 'lighter', 'one'] as const) {
+      expect(writeDailySupport('a', withDailyPace(emptyDailySupport(), pace, day(0)), storage)).toBe(true);
+      expect(dailyPace(readDailySupport('a', storage), day(0))).toBe(pace);
+      expect(dailyPace(readDailySupport('b', storage), day(0))).toBe('full');
+    }
+    values.set(supportKey('a'), JSON.stringify({ pace: 'invalid', paceDate: '2026-06-03' }));
+    expect(dailyPace(readDailySupport('a', storage), day(0))).toBe('full');
+  });
+  it('reports failed storage instead of claiming the choice was saved', () => {
+    expect(writeDailySupport('a', withDailyPace(emptyDailySupport(), 'one', day(0)), { setItem: () => { throw new Error('Storage unavailable'); } })).toBe(false);
   });
 });

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Check, ChevronDown, Leaf, RotateCcw } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { CHECK_IN_DAYS, dueCheckIn, emptyDailySupport, isGentleDay, localDay, readDailySupport, snoozeCheckIn, writeDailySupport, type DailySupportState, type ReflectionAnswer } from '@/launch/daily/dailySupport';
+import { CHECK_IN_DAYS, dailyPace, dueCheckIn, emptyDailySupport, localDay, readDailySupport, snoozeCheckIn, writeDailySupport, type DailySupportState, type ReflectionAnswer } from '@/launch/daily/dailySupport';
 
 export function useLaunchDailySupport(userId?: string) {
   const [state, setState] = useState<DailySupportState>(emptyDailySupport);
@@ -17,19 +17,20 @@ export function useLaunchDailySupport(userId?: string) {
     return () => window.clearInterval(timer);
   }, []);
   const update = (next: DailySupportState) => {
-    if (!userId) return;
-    if (!writeDailySupport(userId, next)) { setError(true); return; }
+    if (!userId) return false;
+    if (!writeDailySupport(userId, next)) { setError(true); return false; }
     setError(false);
     setState(next);
+    return true;
   };
-  return { state, update, now, error, gentle: isGentleDay(state, now) };
+  return { state, update, now, error, pace: dailyPace(state, now) };
 }
 
 type Props = ReturnType<typeof useLaunchDailySupport>;
 const choices: { value: ReflectionAnswer; label: string }[] = [{ value: 'easier', label: 'Easier' }, { value: 'same', label: 'About the same' }, { value: 'harder', label: 'Harder' }];
 const secondary = 'min-h-[56px] h-auto whitespace-normal text-launch-ink hover:bg-launch-teal/10 hover:text-launch-ink';
 
-export function LaunchDailySupport({ state, update, now, error, gentle }: Props) {
+export function LaunchDailySupport({ state, update, now, error }: Props) {
   const [open, setOpen] = useState(false);
   const [remembering, setRemembering] = useState<ReflectionAnswer | null>(null);
   const [followingThrough, setFollowingThrough] = useState<ReflectionAnswer | null>(null);
@@ -37,12 +38,6 @@ export function LaunchDailySupport({ state, update, now, error, gentle }: Props)
   const due = dueCheckIn(state, now);
   const latest = state.reflections.at(-1);
   return <section aria-label="My pace and check-ins" className="space-y-3 border-y border-launch-gold/30 py-4">
-    <Button variant="ghost" className={cn(secondary, 'justify-start px-0')} aria-pressed={gentle}
-      onClick={() => update({ ...state, gentleDate: gentle ? null : localDay(now) })}>
-      {gentle ? <RotateCcw className="text-launch-teal" /> : <Leaf className="text-launch-teal" />}
-      {gentle ? 'Show my usual Home' : 'I need a gentler day'}
-    </Button>
-    {gentle && <p role="status" className="text-base text-launch-ink">Just my next step for now. My appointments and reminders stay as they are. My usual Home returns tomorrow.</p>}
     <Button variant="ghost" className={cn(secondary, 'w-full justify-between px-0')} aria-expanded={open} aria-controls="ongoing-check-ins" onClick={() => setOpen(!open)}>
       {due ? `My ${due}-day check-in is ready` : 'My ongoing check-ins'}
       <ChevronDown className={cn('text-launch-teal', open && 'rotate-180')} />

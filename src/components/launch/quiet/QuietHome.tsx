@@ -17,6 +17,8 @@ import { useDisplayName } from '@/launch/profile/useDisplayName';
 import { useLaunchStartingStyle } from '@/launch/onboarding/useLaunchStartingStyle';
 import { useAuth } from '@/hooks/useAuth';
 import { LaunchDailySupport, useLaunchDailySupport } from './LaunchDailySupport';
+import { HomePaceControls, HomePaceDetails } from './HomePaceControls';
+import { pacePriorities } from '@/launch/daily/dailySupport';
 import { useLaunchCalendarEvents, type LaunchCalendarEvent } from '@/hooks/useLaunchCalendarEvents';
 import { useLaunchPriorityHighlights, useLaunchSavedVision } from '@/hooks/useLaunchFocusDisplay';
 import { pickTopThree, MAX_TOP } from '@/launch/today/topThree';
@@ -105,7 +107,8 @@ export function QuietHome() {
     const ticked = todays.filter(e => justDone.includes(e.id) && e.status === 'done');
     return [...ticked, ...picked].slice(0, MAX_TOP);
   }, [todays, starred.ids, justDone]);
-  const topIds = top.map(e => e.id);
+  const visibleTop = pacePriorities(top, dailySupport.pace);
+  const topIds = visibleTop.map(e => e.id);
   const live = (list: LaunchCalendarEvent[]) => list.filter(e => e.status !== 'cancelled' && !e.requiresAcceptance);
   const todayLive = live(todays);
   const weekLive = live(events.filter(e => e.date >= startOfWeek(today, { weekStartsOn: 1 }) && e.date <= endOfWeek(today, { weekStartsOn: 1 })));
@@ -208,6 +211,8 @@ export function QuietHome() {
         )}
       </motion.header>
 
+      {offset === 0 && user?.id && <div className={card}><HomePaceControls key={user.id} {...dailySupport} /></div>}
+
       {offset !== 0 && (
         <div className={card}>
           <HomeDayReview which={offset === -1 ? 'yesterday' : 'tomorrow'} date={focusDate}
@@ -226,8 +231,8 @@ export function QuietHome() {
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <section aria-label="My priorities today" className={cn(card, 'launch-accent-act space-y-5')}>
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className={label}><ListChecks className="h-5 w-5" aria-hidden />{dailySupport.gentle ? 'One step is enough today' : 'My priorities today'}</h2>
-              {top.length > 0 && <span className={cn('text-sm', top.some(t => t.status === 'done') ? 'font-semibold text-launch-ink' : 'text-launch-ink/60')}>{top.filter(t => t.status === 'done').length} of {top.length} done</span>}
+              <h2 className={label}><ListChecks className="h-5 w-5" aria-hidden />{dailySupport.pace === 'one' ? 'One step is enough today' : 'My priorities today'}</h2>
+              {visibleTop.length > 0 && <span className={cn('text-sm', visibleTop.some(t => t.status === 'done') ? 'font-semibold text-launch-ink' : 'text-launch-ink/60')}>{visibleTop.filter(t => t.status === 'done').length} of {visibleTop.length} done</span>}
             </div>
             {top.length === 0 ? (
               <div>
@@ -238,9 +243,9 @@ export function QuietHome() {
                 </button>
               </div>
             ) : (
-              <HomePriorities items={dailySupport.gentle ? top.slice(0, 1) : top} mode={mode} onToggle={e => void toggle(e)} onOpen={setOpenItem} />
+              <HomePriorities items={visibleTop} mode={mode} onToggle={e => void toggle(e)} onOpen={setOpenItem} />
             )}
-            <HomeNextLine events={todays} excludeIds={topIds} onOpen={setOpenItem} />
+            {dailySupport.pace !== 'one' && <HomeNextLine events={todays} excludeIds={topIds} onOpen={setOpenItem} />}
             <div className="grid grid-cols-1 gap-3 border-t border-launch-gold/20 pt-5 sm:flex sm:flex-wrap">
               <button type="button" onClick={() => navigate('/launch/memory?record=1')}
                 className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-2xl bg-brand-orange-500 px-6 font-semibold text-primary-foreground hover:bg-brand-orange-600">
@@ -254,6 +259,7 @@ export function QuietHome() {
             <HomeMoreToday uid={user?.id} items={moreItems} />
           </section>
 
+          <HomePaceDetails pace={dailySupport.pace} label="Next, follow-through and Circle">
           <aside className="space-y-6">
             <section aria-label="Next up" className={cn(card, 'launch-accent-time')}>
               <h2 className={label}><Clock className="h-5 w-5" aria-hidden />Next up</h2>
@@ -290,10 +296,12 @@ export function QuietHome() {
               </button>
             </section>
           </aside>
+          </HomePaceDetails>
         </div>
       )}
 
       {offset === 0 && (
+        <HomePaceDetails pace={dailySupport.pace} label="Vision and still open">
         <div className="grid gap-6 lg:grid-cols-2">
           <section aria-label="My Vision in ACTion" className={cn(card, 'launch-accent-vision')}>
             <h2 className={label}><Compass className="h-5 w-5" aria-hidden />My Vision in ACTion</h2>
@@ -315,11 +323,14 @@ export function QuietHome() {
             <p className="mt-2 text-sm text-launch-ink/60">Anything that slipped waits here, calmly.</p>
           </section>
         </div>
+        </HomePaceDetails>
       )}
 
+      <HomePaceDetails pace={offset === 0 ? dailySupport.pace : 'full'} label="See my week">
       <div className={cn(card, 'launch-accent-time')}>
         <HomeWeekStrip events={events} onOpen={setOpenItem} />
       </div>
+      </HomePaceDetails>
 
       {user?.id && !(isCaregiver && subject === 'supporting') && <LaunchDailySupport {...dailySupport} />}
 
