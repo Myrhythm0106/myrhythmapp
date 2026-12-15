@@ -686,7 +686,7 @@ html, body {
 .day-open {
   --day-open-ink: 163 62% 18%;
   --day-open-signal: 168 57% 38%;
-  background-color: hsl(var(--launch-cream-light));
+  background-color: hsl(var(--launch-cream-light, 45 33% 98.5%));
   color: hsl(var(--day-open-ink));
 }
 .day-open-wash {

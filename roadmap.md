@@ -237,6 +237,7 @@
 - [x] Landing hero and onboarding photo: slightly younger Black professional, same composition and setting
 
 ## Daily page (15 Dec 2026)
+- [x] Fix welcome/Home overlap: opaque themed welcome, hidden underlying layout, capture sheet above both. Actual welcome/layout/capture controls checked together in an isolated browser at 393×844, 837×595 and 1280×1800: dismissal, reload and microphone passed; signed-in account check remains unavailable.
 - [x] Light daily welcome (no solid green)
 - [x] Home standing line + Today/Follow-through/Circle tiles
 - [x] Microphone visible on every page, phones included

@@ -17,6 +17,7 @@ import { useAppReady } from '@/hooks/useAppReady';
 import { FirstLoopStrip } from '@/components/launch/firstLoop/FirstLoopCard';
 import { LOOP_PATHS } from '@/launch/onboarding/firstLoop';
 import { DayOpenWelcome } from '@/launch/daily/DayOpenWelcome';
+import { useDayOpenWelcomeOpen } from '@/launch/daily/DayOpenWelcomeContext';
 import { useInduction } from '@/launch/onboarding/useInduction';
 import { useDisplayName } from '@/launch/profile/useDisplayName';
 import { useAuth } from '@/hooks/useAuth';
@@ -68,6 +69,7 @@ export function LaunchLayout({
   const induction = useInduction();
   const greetName = useDisplayName('');
   const isSelfContained = SELF_CONTAINED_PATHS.has(location.pathname);
+  const { isOpen: dayWelcomeOpen } = useDayOpenWelcomeOpen();
 
   const showBack =
     location.pathname !== '/launch/home' && location.pathname !== '/launch';
@@ -85,11 +87,12 @@ export function LaunchLayout({
       {user && !isOnboardingPath && induction.finished && <DayOpenWelcome name={greetName} />}
       <div className={cn(
         "launch-theme flex flex-col pb-safe px-safe",
+        dayWelcomeOpen && "invisible pointer-events-none",
         isSelfContained
           ? "h-[100svh] overflow-hidden"
           : "min-h-[100svh]",
         isWelcomePage ? "bg-[hsl(var(--launch-cream))]" : "bg-[hsl(var(--launch-cream-light))]"
-      )}>
+      )} aria-hidden={dayWelcomeOpen || undefined}>
 
         {/* Progress strip, mounted inside the fixed-height column on
             self-contained screens so it never pushes the page past the
@@ -155,13 +158,12 @@ export function LaunchLayout({
         {/* Growth Footer */}
         {showFooter && <GrowthFooter />}
 
-        {/* Persistent capture, one tap from anywhere */}
-        {!isOnboardingPath && <CaptureDock />}
-
         {/* Bottom Navigation (Mobile) */}
         {showNav && !isSelfContained && !isOnboardingPath && <LaunchNav />}
 
       </div>
+      {/* Capture stays available while the daily welcome hides the page. */}
+      {!isOnboardingPath && <div className="launch-theme"><CaptureDock /></div>}
     </SubjectProvider>
   );
 }

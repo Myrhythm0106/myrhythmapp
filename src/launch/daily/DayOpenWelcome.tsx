@@ -100,7 +100,7 @@ function RevealRow({
 }
 
 /**
- * The first screen of the day. Ink ground, words only, one teal signal, one decision.
+ * The first screen of the day. Opaque ivory ground, one clear decision.
  * Everything beyond the opening beat stays folded away until asked for.
  */
 export function DayOpenWelcome({ name }: DayOpenWelcomeProps) {
@@ -131,6 +131,13 @@ export function DayOpenWelcome({ name }: DayOpenWelcomeProps) {
     setIsOpen(open);
     return () => setIsOpen(false);
   }, [open, setIsOpen]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [open]);
 
   const dismiss = () => {
     try { localStorage.setItem(key, new Date().toISOString()); } catch {}
@@ -163,18 +170,14 @@ export function DayOpenWelcome({ name }: DayOpenWelcomeProps) {
     <AnimatePresence>
       {open && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.35 }}
-          className="day-open fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto px-6 py-12"
+          className="launch-theme day-open fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto px-6 pt-12 pb-32 md:pb-28"
           role="dialog"
           aria-modal="true"
           aria-label="Welcome to a new day"
         >
           <div className="day-open-wash pointer-events-none absolute inset-0" />
 
-          <div className="relative w-full max-w-xl">
+          <div className="relative my-auto w-full max-w-xl">
             <div className="text-left">
               <motion.div {...rise(0.1)}>
                 <p className="font-hind text-[11px] font-semibold uppercase tracking-[0.32em] day-open-ivory-60">

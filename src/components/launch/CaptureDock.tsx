@@ -31,7 +31,7 @@ export function CaptureDock() {
     return (
       <div
         className={cn(
-          'fixed right-4 bottom-24 md:bottom-8 z-[80]',
+          'fixed right-4 bottom-24 md:bottom-8 z-[90]',
            'min-h-16 rounded-full shadow-xl bg-launch-ember px-2 py-2',
           'flex items-center gap-1 transition-all'
         )}
@@ -150,7 +150,7 @@ function CaptureSheet({ open, onClose }: { open: boolean; onClose: () => void })
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center">
+    <div className="launch-theme fixed inset-0 z-[100] flex items-end sm:items-center justify-center">
       <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
 
       <div
