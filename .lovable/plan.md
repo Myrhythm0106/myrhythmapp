@@ -23,7 +23,14 @@ When you first open the app each day, a "new day" welcome covers the whole of Ho
 - While you're recording, the button shows a gentle pulse and the running time, so you always know it's on. Tap it again to stop and go to the review.
 - It stays out of the way of the page content and the You-Are-Here dial, and is large enough to tap easily on a phone.
 
-## 4. Checks and rules
+## 4. You're in control, every moment
+- The wording puts you in charge. It says "You've got 3 things today. You choose what comes first," never "You missed" or "Overdue."
+- You can move, snooze or let go of any item in one tap, and Undo is always offered. Nothing changes without your say.
+- A small "My day, my way" control lets you set the day to Full, Lighter or Just one thing. Home adjusts to match.
+- Small wins are shown with a quiet tick and "Done, people can count on you." There's no confetti or pressure.
+- A clear "Saved" line confirms that every change has stuck, so you never wonder.
+
+## 5. Checks and rules
 - I'll open Home and the daily welcome at phone and computer sizes to confirm nothing is fully teal or emerald and that each tile opens its detail.
 - I'll save two rules for future pages: no full-screen teal or emerald except Vision, and the daily page always shows a summary first with detail on tap.
 
