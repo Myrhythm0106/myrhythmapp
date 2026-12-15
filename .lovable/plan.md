@@ -17,7 +17,13 @@ When you first open the app each day, a "new day" welcome covers the whole of Ho
 - A small progress line closes the page: "Step by step, you're building the life you choose."
 - Lots of white space, white cards on a near-white page, at most three choices in view, large tap areas.
 
-## 3. Checks and rules
+## 3. A microphone that's always one tap away
+- A round orange microphone button floats just above the bottom tabs on every signed-in page, and on the daily welcome too.
+- One tap opens recording, with the usual short consent note shown first. It never records silently.
+- While you're recording, the button shows a gentle pulse and the running time, so you always know it's on. Tap it again to stop and go to the review.
+- It stays out of the way of the page content and the You-Are-Here dial, and is large enough to tap easily on a phone.
+
+## 4. Checks and rules
 - I'll open Home and the daily welcome at phone and computer sizes to confirm nothing is fully teal or emerald and that each tile opens its detail.
 - I'll save two rules for future pages: no full-screen teal or emerald except Vision, and the daily page always shows a summary first with detail on tap.
 
@@ -25,4 +31,5 @@ When you first open the app each day, a "new day" welcome covers the whole of Ho
 - `src/index.css` `.day-open*`: cream background, low-opacity gold/teal wash, emerald ink text tokens, light hairline.
 - `src/launch/daily/DayOpenWelcome.tsx`: three-line briefing from data it already loads, orange primary button and a link to Home detail. Logic unchanged.
 - `LaunchDashboard` / Home presentation: summary sentence, three `LaunchCard accent` tiles (teal/emerald/gold) that link to the existing diary, follow-through and Circle views. Existing priority, Done/Snooze and `PriorityDetailSheet` handlers are reused. Counts come only from records already loaded, with nothing new stored.
+- Floating mic: one shared component in `LaunchLayout`, safe-area aware, routing to the existing Record flow (`/launch/memory-bridge` capture start). It reuses the existing recorder and consent, with no second recording path. It is hidden on Record itself.
 - Add the rules to AGENTS.md and the dispersed-palette memory. Add both tasks to roadmap.md.
