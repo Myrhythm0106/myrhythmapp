@@ -1,17 +1,28 @@
-# Lighten the full-screen "new day" welcome on Home
+# A light, executive daily page you enjoy opening
 
 ## What I found
-The earlier pass lightened the Home page itself, induction and the #IChoose statement. It missed one screen: the "new day" welcome that covers the whole of Home the first time you open the app each day (date line, "Good morning, name", today's summary). It is still painted solid deep green from edge to edge, with pale text. That is what you see on /launch/home.
+When you first open the app each day, a "new day" welcome covers the whole of Home. It is still solid deep green from edge to edge. The earlier pass missed it, and it is what you see on /launch/home. No other screen in the app is fully teal or emerald. The Vision block stays deep emerald, as you chose earlier.
 
-I also checked the rest of the app for other full-screen teal or emerald fills. None remain: other dark green uses are small (the logo tile, the dial button, small badges), plus the Vision block, which stays deep emerald by your earlier choice.
+## 1. The daily welcome becomes a calm morning briefing
+- Light ivory background with a soft sunrise wash in gold and a hint of teal. Emerald headline, dark readable text.
+- It reads like an executive briefing: the date, "Good morning, name", then three short lines: what's on today, the one thing that matters most, and what's already done.
+- One orange button, "Start my day". A quiet "Show me more" link opens the detail.
+- The wording, timing and once-a-day rule stay the same.
 
-## The change
-- The new-day welcome becomes light: ivory background, a soft sunrise wash (warm gold and a touch of teal at the edges), emerald headline, dark readable body text.
-- Its buttons follow the colour jobs: burnt orange for the main "Start my day" action, teal only as a small accent for time.
-- Same wording, same timing, same once-a-day behaviour. Nothing else on Home changes.
-- Then I open Home on phone and computer sizes to confirm no screen is fully teal or emerald, and save the rule "no full-screen teal or emerald, except the Vision block" so it holds for future pages.
+## 2. Home reads like a calm executive dashboard
+- At the top: a greeting and one sentence that says how you're doing, such as "3 things today, 1 done. You're on track."
+- A row of three clear tiles, each in its own colour: Today (teal, time), Follow-through (emerald, done), Circle (gold, people). Each tile shows one number and one word. Tap a tile to open its detail.
+- Below the tiles: "Your one priority now", with Done, Snooze and Record beside it.
+- Everything else (yesterday, tomorrow, other priorities, Vision) stays folded under "See more" and opens only when you tap it.
+- A small progress line closes the page: "Step by step, you're building the life you choose."
+- Lots of white space, white cards on a near-white page, at most three choices in view, large tap areas.
+
+## 3. Checks and rules
+- I'll open Home and the daily welcome at phone and computer sizes to confirm nothing is fully teal or emerald and that each tile opens its detail.
+- I'll save two rules for future pages: no full-screen teal or emerald except Vision, and the daily page always shows a summary first with detail on tap.
 
 ## Technical details
-- `src/index.css` `.day-open` block: swap `--day-open-ink` background to `--launch-cream-light`, rewrite `.day-open-wash` gradients to gold/teal at low opacity, change `.day-open-ivory*` text helpers to emerald ink tones and `.day-open-hair` to a light line.
-- `src/launch/daily/DayOpenWelcome.tsx`: adjust button classes to orange primary / outlined secondary; keep logic untouched.
-- Add the rule to AGENTS.md and to the dispersed-palette memory.
+- `src/index.css` `.day-open*`: cream background, low-opacity gold/teal wash, emerald ink text tokens, light hairline.
+- `src/launch/daily/DayOpenWelcome.tsx`: three-line briefing from data it already loads, orange primary button and a link to Home detail. Logic unchanged.
+- `LaunchDashboard` / Home presentation: summary sentence, three `LaunchCard accent` tiles (teal/emerald/gold) that link to the existing diary, follow-through and Circle views. Existing priority, Done/Snooze and `PriorityDetailSheet` handlers are reused. Counts come only from records already loaded, with nothing new stored.
+- Add the rules to AGENTS.md and the dispersed-palette memory. Add both tasks to roadmap.md.
