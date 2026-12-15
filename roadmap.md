@@ -235,3 +235,8 @@
 
 ## Photo refresh (14 Dec 2026)
 - [x] Landing hero and onboarding photo: slightly younger Black professional, same composition and setting
+
+## Daily page (15 Dec 2026)
+- [x] Light daily welcome (no solid green)
+- [x] Home standing line + Today/Follow-through/Circle tiles
+- [x] Microphone visible on every page, phones included

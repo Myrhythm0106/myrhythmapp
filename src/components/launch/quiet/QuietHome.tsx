@@ -63,7 +63,7 @@ export function QuietHome() {
   const today = React.useMemo(() => new Date(), []);
   React.useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    if (q.get('postCheckout') === '1') toast.success(q.get('trial') === '1' ? "You're in. Your 7 free days have started." : "You're in. Your membership is active.");
+    if (q.get('postCheckout') === '1') toast.success(q.get('trial') === '1' ? "You're in. Your 14 free days have started." : "You're in. Your membership is active.");
   }, []);
   const rangeStart = React.useMemo(() => minDate([startOfWeek(today, { weekStartsOn: 1 }), addDays(today, -1)]), [today]);
   const rangeEnd = React.useMemo(() => maxDate([endOfWeek(today, { weekStartsOn: 1 }), addDays(today, 1)]), [today]);
@@ -139,10 +139,17 @@ export function QuietHome() {
   const label = 'launch-accent-text flex items-center gap-2 text-base font-semibold';
   const hour = now.getHours();
   const DayIcon = hour < 12 ? Sun : hour < 18 ? Sunset : Moon;
+  const todayDone = todayLive.filter(e => e.status === 'done').length;
+  const todayOpen = todayLive.length - todayDone;
+  const standing = !todayLive.length
+    ? 'A clear day. You choose what goes in it.'
+    : todayOpen === 0
+      ? `All ${todayLive.length} done today. People can count on you.`
+      : `${todayLive.length} ${todayLive.length === 1 ? 'thing' : 'things'} today, ${todayDone} done. You choose what comes first.`;
   const figures = [
-    { a: 'act', n: todayLive.length, l: todayLive.length === 1 ? 'item in my diary' : 'items in my diary' },
-    { a: 'time', n: top.filter(t => t.status !== 'done').length, l: 'priorities still to do' },
-    { a: 'people', n: waiting, l: waiting === 1 ? 'promise waiting for a time' : 'promises waiting for a time' },
+    { a: 'time', n: todayOpen, l: 'Today', hint: todayOpen === 1 ? 'still open' : 'still open', to: '/launch/calendar?view=day' },
+    { a: 'done', n: `${followPct}%`, l: 'Follow-through', hint: 'this week', to: '/launch/calendar?view=week' },
+    { a: 'people', n: circleCount ?? 0, l: 'Circle', hint: circleCount === 1 ? 'person' : 'people', to: '/launch/support' },
   ];
 
   return (
@@ -184,15 +191,20 @@ export function QuietHome() {
           <p className="mt-2 text-base italic text-launch-ink-deep/75">Today I choose: {entry.statement}</p>
         )}
         {offset === 0 && (
-          <dl aria-label="Today at a glance" className="mt-6 grid grid-cols-3 gap-3">
+          <>
+          <p className="mt-3 text-lg font-medium text-launch-ink">{standing}</p>
+          <nav aria-label="Today at a glance" className="mt-5 grid grid-cols-3 gap-3">
             {figures.map(f => (
-              <div key={f.l} className={cn(`launch-accent-${f.a}`, 'rounded-2xl bg-launch-ivory/80 p-3 sm:p-4')}>
-                <dt className="sr-only">{f.l}</dt>
-                <dd className="launch-accent-text font-instrument text-4xl leading-none sm:text-5xl">{f.n}</dd>
-                <dd className="mt-1 text-sm leading-snug text-launch-ink-deep/70">{f.l}</dd>
-              </div>
+              <button key={f.l} type="button" onClick={() => navigate(f.to)}
+                aria-label={`${f.l}: ${f.n} ${f.hint}. Open details`}
+                className={cn(`launch-accent-${f.a}`, 'launch-card min-h-[96px] rounded-2xl p-3 text-left transition hover:-translate-y-0.5 hover:shadow-md sm:p-4')}>
+                <span className="block text-sm font-semibold text-launch-ink-deep/80">{f.l}</span>
+                <span className="launch-accent-text mt-1 block font-instrument text-4xl leading-none sm:text-5xl">{f.n}</span>
+                <span className="mt-1 block text-sm text-launch-ink-deep/65">{f.hint}</span>
+              </button>
             ))}
-          </dl>
+          </nav>
+          </>
         )}
       </motion.header>
 
@@ -311,6 +323,7 @@ export function QuietHome() {
 
       {user?.id && !(isCaregiver && subject === 'supporting') && <LaunchDailySupport {...dailySupport} />}
 
+      {offset === 0 && <p className="pt-2 text-center text-sm text-launch-ink-deep/65">Step by step, you're building the life you choose. Every change saves as you go.</p>}
       <PriorityDetailSheet event={openItem} onClose={() => setOpenItem(null)} onSaved={() => void fetchEvents()} />
 
       <p className="pt-2 pb-8 text-center text-xs text-launch-ink/50">Today is mine. #IChoose</p>

@@ -39,3 +39,5 @@
 - Colour carries meaning by job across /launch (act = orange, time = teal, done = emerald, people = gold, vision = deep emerald) via `.launch-card` + `launch-accent-*` classes and `LaunchCard accent`; white cards on a near-white page; why: every screen reads as one connected, light app.
 
 - Discovery results carry into register via `from=discover`: register shows a saved-rhythm line and hides the plan toggle (offer already chosen); why: no repeated decisions after the questions.
+- No screen is ever a full-screen teal or emerald fill (the daily welcome included); deep emerald is reserved for the Vision block; the daily page shows a one-line standing, three tappable tiles (Today, Follow-through, Circle) and detail on tap; why: the daily view must feel light, executive and in control.
+- The CaptureDock microphone shows on every signed-in page at every screen size, above the daily welcome; why: recording is always one tap away, through the one existing recorder and consent.
