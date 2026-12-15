@@ -232,3 +232,6 @@
 - [x] Spacing and tap targets on Home, Diary, evening wrap-up (56px)
 - [x] Spacing and tap targets on Record, Circle, Circle diary, Vision, Settings
 - [x] Professional finish: wrapping buttons, short labels, readable tags, token colours (Circle, Settings)
+
+## Photo refresh (14 Dec 2026)
+- [x] Landing hero and onboarding photo: slightly younger Black professional, same composition and setting
