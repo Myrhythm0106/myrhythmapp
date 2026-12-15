@@ -37,7 +37,7 @@ export function nextAfterCard(): string {
   return '/launch/home?first=1';
 }
 
-/** Days before the first charge: 7 for the free start, 0 when registering fully. */
+/** Days before the first charge: 14 for the free start, 0 when registering fully. */
 export function daysBeforeFirstCharge(plan: StartPlan): number {
   return plan === 'trial' ? FREE_TRIAL_DAYS : 0;
 }
@@ -49,8 +49,12 @@ export function checkoutRequest(plan: StartPlan, interval: 'month' | 'year') {
 
 /** Reads the choice from the card step's address, falling back to the saved one. */
 export function planFromSearch(search: string): StartPlan {
-  const v = new URLSearchParams(search).get('start');
-  if (v === 'trial' || v === 'member') return v;
+  const params = new URLSearchParams(search);
+  for (const key of ['start', 'plan']) {
+    const v = params.get(key);
+    if (v === 'trial' || v === 'member') return v;
+  }
+  if (params.get('intent') === 'founding') return 'member';
   return readStartPlan() ?? 'trial';
 }
 

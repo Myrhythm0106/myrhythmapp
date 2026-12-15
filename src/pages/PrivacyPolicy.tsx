@@ -1,116 +1,26 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Shield } from 'lucide-react';
 
-import React from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Shield, Eye, Lock, Trash2 } from "lucide-react";
-
-const PrivacyPolicy = () => {
-  const navigate = useNavigate();
-
+export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50/60 via-blue-50/50 to-teal-50/60 p-4">
-      <div className="max-w-4xl mx-auto">
-        <Button
-          variant="ghost"
-          onClick={() => navigate(-1)}
-          className="mb-6 text-muted-foreground hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          Back
-        </Button>
-
-        <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-2xl">
-              <Shield className="h-6 w-6 text-blue-600" />
-              Privacy Policy
-            </CardTitle>
-            <p className="text-muted-foreground">Last updated: {new Date().toLocaleDateString()}</p>
-          </CardHeader>
-          
-          <CardContent className="space-y-6">
-            <section>
-              <h2 className="text-xl font-semibold mb-3 flex items-center gap-2">
-                <Eye className="h-5 w-5 text-purple-600" />
-                What Information We Collect
-              </h2>
-              <div className="space-y-2 text-sm">
-                <p><strong>Account Information:</strong> Name, email address, and encrypted password</p>
-                <p><strong>Health Data:</strong> Mood entries, gratitude notes, daily actions, and assessment responses</p>
-                <p><strong>Usage Data:</strong> How you interact with the app to improve your experience</p>
-                <p><strong>Technical Data:</strong> Device information and IP address for security purposes</p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3 flex items-center gap-2">
-                <Lock className="h-5 w-5 text-green-600" />
-                How We Protect Your Data
-              </h2>
-              <div className="space-y-2 text-sm">
-                <p>• <strong>Encryption:</strong> All data is encrypted in transit and at rest</p>
-                <p>• <strong>Secure Storage:</strong> Data stored in SOC 2 compliant cloud infrastructure</p>
-                <p>• <strong>Access Control:</strong> Only you can access your personal health data</p>
-                <p>• <strong>Regular Security Audits:</strong> We continuously monitor for security threats</p>
-                <p>• <strong>No Third-Party Sharing:</strong> We never sell or share your personal data</p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">Legal Compliance</h2>
-              <div className="space-y-2 text-sm">
-                <p>• <strong>GDPR Compliance:</strong> Full compliance with European data protection regulations</p>
-                <p>• <strong>HIPAA Considerations:</strong> Healthcare-grade security practices</p>
-                <p>• <strong>Data Minimization:</strong> We only collect data necessary for app functionality</p>
-                <p>• <strong>Consent Management:</strong> Clear consent for all data collection and processing</p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3 flex items-center gap-2">
-                <Trash2 className="h-5 w-5 text-red-600" />
-                Your Rights
-              </h2>
-              <div className="space-y-2 text-sm">
-                <p>• <strong>Access:</strong> Request a copy of all your data</p>
-                <p>• <strong>Correction:</strong> Update or correct your information</p>
-                <p>• <strong>Deletion:</strong> Delete your account and all associated data</p>
-                <p>• <strong>Portability:</strong> Export your data in a readable format</p>
-                <p>• <strong>Withdrawal:</strong> Withdraw consent for data processing at any time</p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">Data Retention</h2>
-              <div className="space-y-2 text-sm">
-                <p>• Account data is retained while your account is active</p>
-                <p>• You can delete your account and all data at any time from settings</p>
-                <p>• Backup data is automatically deleted within 30 days of account deletion</p>
-                <p>• Anonymous usage statistics may be retained for product improvement</p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-semibold mb-3">Contact Us</h2>
-              <div className="space-y-2 text-sm">
-                <p>For privacy questions or to exercise your rights:</p>
-                <p>Email: privacy@myrhythm.app</p>
-                <p>Response time: Within 72 hours for all privacy requests</p>
-              </div>
-            </section>
-
-            <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-              <p className="text-sm text-blue-800">
-                <strong>Your data, your control.</strong> MyRhythm is designed with privacy by design principles. 
-                We believe your health data belongs to you, and we're committed to keeping it secure and private.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+    <main className="launch-theme min-h-screen bg-launch-paper px-4 py-6 text-launch-ink font-worksans text-base leading-relaxed">
+      <div className="mx-auto max-w-3xl">
+        <Link to="/launch/landingpage" className="inline-flex min-h-14 items-center font-semibold text-launch-teal underline">Back to MyRhythm</Link>
+        <article className="launch-card launch-accent-people p-5 sm:p-8 space-y-7">
+          <header><h1 className="flex items-center gap-3 font-serif text-3xl text-launch-ink-deep"><Shield className="h-6 w-6 shrink-0" />Privacy Policy</h1><p className="mt-2">Last updated: 15 December 2026</p><p className="mt-3">You choose what to capture and who to involve. Recording, saving, processing and sharing are different choices. This page explains what happens to your information.</p></header>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Trying MyRhythm before an account</h2><p>The three discovery answers are saved in this browser when you choose to keep your rhythm, then used during registration. The fictional conversation preview uses sample text only. It does not access your microphone, upload a recording, create a real appointment or send a reminder. Basic site analytics still apply, as described below.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Your account and personal information</h2><p>We use your name and email to provide your account. Supabase Auth handles your password and sign-in session. MyRhythm stores information you choose to save, including assessment answers, recordings, transcripts, summaries, actions, diary items, notes and Support Circle details, using Supabase data and file storage.</p><p>Some preferences and unfinished capture information are held in your browser or device. A saved sign-in session keeps you signed in. Health-related information may be sensitive. Only enter information you are comfortable using here.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Audio, transcripts and conversation summaries</h2><p>Tell everyone before recording and obtain their permission. Tapping Record starts microphone capture. Saving uploads the audio to MyRhythm’s storage. Processing sends audio to AssemblyAI or OpenAI for transcription, depending on the configured service.</p><p>To create summaries and suggested actions, conversation text may be sent through Lovable’s AI service to Google’s Gemini model. These services receive the content needed for processing. They are separate from the people in your Support Circle.</p><p>You can choose transcript and actions, transcript only, actions only, or save without processing. Actions-only processing uses a transcript to find steps but does not keep that transcript afterwards. AI can misunderstand words, owners or dates. Check the result before scheduling or sharing it.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Uploaded reports and documents</h2><p>When you upload a report, letter, care plan or other document, the file goes to Supabase storage. Its text or file contents are sent through Lovable’s AI service to Google’s Gemini model to suggest actions. Suggested actions and source excerpts are stored for your review.</p><p>The uploaded source is kept available while you review it. It is not deleted immediately after it is read. Do not assume that removing an extracted action also removes its source file. Only upload documents you have permission to use, and avoid unnecessary personal information about other people.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">How long information stays</h2><p>Recording keep-for settings control audio and write-up retention separately. The balanced option uses 30 days; other choices can shorten or extend retention. Check the keep-for setting shown for each recording. Keeping a transcript can preserve its write-up beyond the usual period.</p><p>Removing audio does not automatically remove the summary, reference code, extracted actions or diary entries. Summary cards and references remain so scheduled actions still make sense. Downloads and copies you send to someone else are outside MyRhythm’s removal controls.</p><p>Use the recording’s removal controls or your account settings to manage saved information. We do not promise that deleting a record instantly removes service-provider logs, backups or another person’s copy.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Optional sharing and reminders</h2><p>Support Circle sharing is optional. You select people and permissions rather than making your whole diary public. Depending on the permission you give, a member can see availability, diary details or help with your day. Private diary items appear as Busy in shared views.</p><p>Invitations, emailed reminders and exports contain the information needed for the recipient or delivery service. Choosing to share a summary, transcript or report sends that chosen content. Check recipients and contents first. A person who receives a copy may keep it after you remove it here.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Payments and cancellation</h2><p>Stripe handles your card and subscription payment details. MyRhythm uses subscription status to provide access. The card-backed trial lasts 14 days, with no charge on day seven. Your selected renewal price is shown before you continue to your card.</p><p>To cancel, open Profile → My membership → Manage payment and cancel in Stripe. Cancel before the trial ends to pay nothing.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Site analytics and app activity</h2><p>We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal.</p><p>We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn’t identify you.</p><p>Lovable’s visitor analytics also records where visitors come from, their country, browser, operating system and device type, and which buttons and links they click. It stores nothing on your device, does not keep IP addresses and does not identify visitors. Detailed data is kept for 90 days and daily summaries for a year.</p><p>Lovable collects this data for us. <a href="https://lovable.dev/privacy" className="text-launch-teal underline">Lovable’s privacy policy</a> explains how it handles it.</p><p>Separately, MyRhythm records some product-use actions, such as using a feature, in Supabase. These can include your account identifier, page, browser information, counts and choices. Research contribution is a separate opt-in that records broad categories and measures rather than conversation words.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Hosting and other services</h2><p>Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</p><p>The site loads fonts from Google Fonts, so your browser contacts Google to obtain them. If you connect an external calendar or use a sharing destination, that service receives the information needed for the option you choose.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Your choices</h2><p>You can review and correct saved information, change recording retention, adjust sharing permissions, download available records and use account removal controls. For help with privacy choices or a request about your information, open Help in MyRhythm.</p><p>MyRhythm helps with remembering and follow-through. It does not diagnose or treat conditions, and AI suggestions are not medical advice.</p></section>
+        </article>
       </div>
-    </div>
+    </main>
   );
-};
-
-export default PrivacyPolicy;
+}

@@ -162,7 +162,7 @@ export function DocumentImportCard({ onExtracted, compact = false }: Props) {
             A letter, care plan, schedule or meeting note. Check the suggested next steps against your document before adding them to your calendar.
           </p>
           <p className="text-base text-launch-moss mt-2 font-medium">
-            🔒 Your file is read once and deleted straight after — only the extracted actions are kept.
+            Your file is uploaded for AI processing and kept available while you review its suggested actions. It is not deleted immediately after reading. Only upload a document you have permission to use.
           </p>
           <p className="text-base text-launch-ink mt-2">
             PDF, DOCX, images, or plain text · max {MAX_MB} MB

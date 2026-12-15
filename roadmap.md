@@ -1,5 +1,11 @@
 # MyRhythm — task roadmap
 
+## Value-first entry and privacy (15 Dec 2026)
+- [x] Questions and fictional action/date/reminder preview before account or card, preserving Founding Member selection.
+- [x] Clear 14-day renewal/cancellation terms and recording, transcript, report and sharing explanations; removed the incorrect immediate report-file deletion promise.
+- [x] Browser checks at 320px, 393px and 1280px passed: both landing entry choices, sample schedule/undo, offer persistence and privacy. 18 targeted tests and build pass.
+- [ ] Published-site review: latest version waits for publishing; real checkout/cancellation needs a Stripe session.
+
 ## Summary-first meeting review (10 Dec 2026)
 - [x] Show a light conversation summary first, with context folded and accepted actions visually distinct.
 - [x] Keep date, owner, priority, source and Support Circle editing behind Details; preserve optional scheduling and selected-only commits.

@@ -23,6 +23,15 @@ describe('start plan', () => {
     expect(planFromSearch('?from=setup&start=member')).toBe('member');
     expect(planFromSearch('?from=setup&start=trial')).toBe('trial');
   });
+  it('a clicked founding offer overrides a previously saved trial', () => {
+    const previous = globalThis.localStorage;
+    globalThis.localStorage = { length: 1, getItem: () => 'trial', setItem: () => {}, removeItem: () => {}, clear: () => {}, key: () => null };
+    try {
+      expect(planFromSearch('?intent=founding')).toBe('member');
+      expect(planFromSearch('?plan=member')).toBe('member');
+      expect(planFromSearch('?start=trial')).toBe('trial');
+    } finally { globalThis.localStorage = previous; }
+  });
   it('the free start lasts 14 days', () => {
     const start = '2026-06-03T09:00:00Z';
     expect(freeDaysLeft(start, new Date('2026-06-03T10:00:00Z'))).toBe(14);

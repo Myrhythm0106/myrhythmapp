@@ -254,8 +254,7 @@ export function MVPCore4C() {
   };
 
   const handleFoundingAction = async () => {
-    const path = await resolveEntryRoute('founding', user?.id);
-    navigate(path, path === '/launch/payment' ? { state: { fromReport: true } } : undefined);
+    navigate('/launch/discover?plan=member');
   };
 
   const handlePrimary = () => {
@@ -361,7 +360,7 @@ export function MVPCore4C() {
                 The companion that turns conversations into follow-through.
               </h1>
               <p className="mt-4 max-w-2xl font-instrument text-xl leading-snug text-launch-ink-deep md:mt-6 md:text-2xl">
-                Your discreet personal and executive assistant at every appointment, meeting and family conversation. Nothing important slips, and people can count on you <span className="text-launch-teal">(again)</span>.
+                Your discreet personal and executive assistant at every appointment, meeting and family conversation. Keep what matters, with clear next steps and gentle reminders. You stay in control.
               </p>
               <p className="mt-3 font-worksans text-base font-bold italic leading-7 text-launch-ink-deep/85 md:mt-5 md:text-lg md:leading-8">
                 Captures it. Plans it. Keeps it. Follows it through.{" "}
@@ -394,7 +393,7 @@ export function MVPCore4C() {
                 {entryState === 'new' && (
                   <>
                     <p className="mt-4 max-w-md font-worksans text-sm leading-6 text-launch-ink-deep/70">
-                      Get Started: start free for 14 days (card needed, nothing charged for 14 days), or register fully as a Founding Member (£10/month for life · 500 places). Two steps: create your account, add your card. Then you are straight in, ready to record your first conversation.
+                      Start with three quick questions and try a sample conversation. No account, card or private recording needed for the preview. Then choose 14 days free (£10/month afterwards, card needed) or Founding Membership (£10/month for life while you remain a member). Cancel through Profile → My membership → Manage payment.
                     </p>
                     <p className="mt-2 font-worksans text-sm text-launch-ink-deep/75">
                       Already registered?{' '}

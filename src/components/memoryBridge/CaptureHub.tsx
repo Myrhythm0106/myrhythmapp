@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { RecordingEggTimer } from '@/components/memoryBridge/RecordingEggTimer';
+import { Link } from 'react-router-dom';
 
 interface CaptureHubProps {
   onStartCapture: () => void;
@@ -79,7 +80,11 @@ export function CaptureHub({ onStartCapture, onUploadClick, isStarting, isUpload
           <p className="mt-3 text-base text-launch-ink-deep leading-relaxed" role="status">
             {outOfAllowance ? 'My recording time is used for this period.' : `${allowance.remainingMinutes} minutes left this ${allowance.period} · up to ${allowance.limits.perRecordingMinutes} minutes per recording`}
           </p>
-          <p className="mt-2 text-base text-launch-ink">Before you start, let everyone in the conversation know you are recording.</p>
+          <div className="launch-card launch-accent-people mt-3 p-4 text-base text-launch-ink">
+            <p>Record only with everyone’s permission. When you save and process a recording, its audio goes to a transcription service and its words may go to an AI service to create your summary and suggested steps.</p>
+            <p className="mt-2">Sharing with your Support Circle is optional. You choose who sees what. Check your recording’s keep-for settings before saving.</p>
+            <Link to="/privacy-policy" className="mt-2 inline-flex min-h-14 items-center font-semibold text-launch-teal underline">Recording and sharing privacy</Link>
+          </div>
           {outOfAllowance && nextTierInfo && <p className="mt-2 text-base text-launch-ink">{nextTierInfo.label}: {nextTierInfo.perRecordingMinutes} minutes per recording, {nextTierInfo.monthlyMinutes} minutes a month.</p>}
         </div>
       </div>

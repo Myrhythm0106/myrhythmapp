@@ -14,7 +14,7 @@ import { registrationSchema, registrationError } from '@/launch/onboarding/regis
 import { BackButton } from '@/components/ui/BackButton';
 import { supabase } from '@/integrations/supabase/client';
 import { resolveEntryRoute } from '@/launch/onboarding/entryRoute';
-import { readStartPlan, saveStartPlan, nextAfterAccount, type StartPlan } from '@/launch/onboarding/startPlan';
+import { planFromSearch, saveStartPlan, nextAfterAccount, type StartPlan } from '@/launch/onboarding/startPlan';
 import { cn } from '@/lib/utils';
 
 
@@ -50,7 +50,7 @@ export default function LaunchRegister() {
   const nextParam = searchParams.get('next');
   const safeNext = nextParam && nextParam.startsWith('/launch/') ? nextParam : null;
   const cameToPay = !!safeNext?.startsWith('/launch/payment');
-  const [plan, setPlan] = useState<StartPlan>(() => (searchParams.get('plan') === 'member' || cameToPay ? 'member' : readStartPlan() ?? 'trial'));
+  const [plan, setPlan] = useState<StartPlan>(() => cameToPay ? planFromSearch(new URL(safeNext!, window.location.origin).search || '?plan=member') : planFromSearch(`?${searchParams}`));
   // A deep link (e.g. back to the membership page) wins only when it matches the choice.
   const afterAccount = () => {
     if (safeNext && !cameToPay) return safeNext;
@@ -365,6 +365,11 @@ export default function LaunchRegister() {
               })}
             </div>
           </fieldset>
+
+          <div className="launch-card launch-accent-time mb-5 w-full max-w-md p-4 text-base text-launch-ink-deep" role="note">
+            <p>{plan === 'trial' ? '£0 today. After 14 days, £10 a month, charged monthly until you cancel. There is no charge on day seven.' : 'Founding Member: £10 a month for life while you remain a member. Your first payment is today, at the card step.'}</p>
+            <p className="mt-2">To cancel, open Profile → My membership → Manage payment, then cancel in Stripe. Cancel before the trial ends to pay nothing.</p>
+          </div>
 
           <Card className="w-full max-w-md bg-launch-ivory border border-launch-gold/30 shadow-xl">
             <CardContent className="p-6">

@@ -204,8 +204,9 @@ export default function LaunchPayment() {
               {isTrial && <span className="block text-base font-normal">After my free 14 days.</span>}
             </p>
             <p className="text-base leading-relaxed text-launch-ink-deep/80">
-              {isTrial ? 'You can cancel before the 14 days end and pay nothing.' : 'You can cancel any time from your account.'}
+              {isTrial ? 'Charged automatically after 14 days, then each billing period until you cancel. There is no charge on day seven.' : 'Your first payment is today, then each billing period until you cancel.'}
             </p>
+            <p className="text-base leading-relaxed text-launch-ink-deep/80">To cancel, open Profile → My membership → Manage payment, then cancel in Stripe. Cancel before your trial ends to pay nothing.</p>
           </div>
           {IS_TEST_MODE && <p role="status" className="text-base text-launch-ember">Test payments only. I use a Stripe test card, not a real card.</p>}
           {checkoutError && <p role="alert" className="text-base text-launch-ember">{checkoutError}</p>}
@@ -305,6 +306,8 @@ export default function LaunchPayment() {
               </Button>
             </div>
           )}
+
+          <p className="mb-6 text-base text-launch-ink-deep">To cancel, open Profile → My membership → Manage payment, then cancel in Stripe. Your trial lasts 14 days, with no day-seven charge. Cancel before it ends to pay nothing.</p>
 
 
           {checkoutError && (

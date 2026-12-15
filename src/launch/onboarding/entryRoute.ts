@@ -56,7 +56,7 @@ export async function resolveEntryRoute(intent: EntryIntent, userId?: string | n
   } catch {
     /* noop */
   }
-  if (!userId) return intent === 'founding' ? '/launch/register?intent=founding' : '/launch/register';
+  if (!userId) return intent === 'founding' ? '/launch/discover?plan=member' : '/launch/discover';
 
   if (!hasSnapshot()) {
     const resume = getResumePoint();
@@ -65,7 +65,7 @@ export async function resolveEntryRoute(intent: EntryIntent, userId?: string | n
   }
 
   if (intent === 'founding') {
-    return (await isMember(userId)) ? '/launch/home?from=landing' : '/launch/payment';
+    return (await isMember(userId)) ? '/launch/home?from=landing' : '/launch/payment?start=member';
   }
   return '/launch/home?from=landing';
 }

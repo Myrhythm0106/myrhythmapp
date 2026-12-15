@@ -9,7 +9,7 @@
 - `LaunchHeroBand` is a light ivory band with emerald type; deep emerald surfaces are reserved for the Vision block; why: the brand colours stay but read airy and professional.
 - Keep an unselected starting point distinct from a recovery identity using the shared neutral assessment bank; why: skipping a choice must never imply brain injury.
 - `/launch/landingpage` is the single front door; `/`, `/start`, `/launch`, `/landing`, `/mvp` redirect there via `ToLanding` keeping query strings. Its banner offers only Log In (registered: trial or member) and Get Started (full registration); why: one obvious start, never lost.
-- Get Started opens `/launch/discover` (public): three quick questions and a personal rhythm before any account, kept device-local by `src/launch/onboarding/discovery.ts` (tested) and applied at registration; why: value first, commitment second.
+- Landing entry opens public `/launch/discover`: three questions and a fictional, browser-only scheduling preview before account/card; carry the clicked offer via URL and resolve it with `planFromSearch`, ahead of saved defaults, because value and offer intent must survive every step.
 - Get Started screens show two-step `JourneySteps` (Create account → Add my card); why: people always know where they are and how short it is.
 - Landing buttons never vary by entry state: only Get Started (to register) and Log In; signed-in people tapping Log In go straight to `resolveEntryRoute('start')`; why: the front door shows one clear choice, never an in-app shortcut.
 - Home presents one current priority plus Record and See my day; secondary destinations belong in the You-Are-Here dial.
