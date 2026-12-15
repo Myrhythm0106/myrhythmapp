@@ -242,6 +242,11 @@
 - [x] Home standing line + Today/Follow-through/Circle tiles
 - [x] Microphone visible on every page, phones included
 
+## Executive Home reference layout (15 Dec 2026)
+- [x] Apply the approved Today at a glance layout: one next step, folded later items, Today's rhythm, optional energy check-in and quick capture.
+- [x] Preserve existing scheduling, completion, conversation, Circle, Vision, pace and Undo behaviour. Actual isolated components checked at 393×844, 837×595 and 1280×900, including energy save/Undo/reload, detailed view, 56px targets and no overflow; 148 tests, typecheck and build pass.
+- [ ] Full signed-in Home integration check: user-managed authentication cannot provide a sandbox session.
+
 ## Home daily pace (15 Dec 2026)
 - [x] Add Full, Lighter and Just one thing with reversible daily presentation choices.
 - [x] 21 daily-support/priority tests passed; actual isolated controls checked at 320/393/837/1280px for selection, Undo, reload, folded details, storage failure, no overflow and 56px targets. Build OK.

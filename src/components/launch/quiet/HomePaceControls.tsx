@@ -15,7 +15,7 @@ const explanations: Record<DailyPace, string> = {
   one: 'One priority at a time. Everything else stays available in your diary.',
 };
 
-export function HomePaceControls({ state, update, pace, now, error }: ReturnType<typeof useLaunchDailySupport>) {
+export function HomePaceControls({ state, update, pace, now, error, compact = false }: ReturnType<typeof useLaunchDailySupport> & { compact?: boolean }) {
   const [previous, setPrevious] = React.useState<{ pace: DailyPace; day: string } | null>(null);
   const [saved, setSaved] = React.useState(false);
   const day = localDay(now);
@@ -34,8 +34,10 @@ export function HomePaceControls({ state, update, pace, now, error }: ReturnType
     }
   };
   return <section aria-label="My day, my way" className="space-y-3">
-    <h2 className="text-lg font-semibold text-launch-ink-deep">My day, my way</h2>
-    <p className="text-base text-launch-ink-deep/80">Choose how much you see today. Change it here whenever you like.</p>
+    {!compact && <>
+      <h2 className="text-lg font-semibold text-launch-ink-deep">My day, my way</h2>
+      <p className="text-base text-launch-ink-deep/80">Choose how much you see today. Change it here whenever you like.</p>
+    </>}
     <div role="group" aria-label="My pace today" className="grid grid-cols-3 gap-2">
       {choices.map(choice => <button key={choice.value} type="button" aria-pressed={pace === choice.value}
         onClick={() => choose(choice.value)}

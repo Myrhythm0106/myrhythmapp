@@ -4,6 +4,12 @@ export const CHECK_IN_DAYS = [30, 60, 90] as const;
 export type CheckInDay = typeof CHECK_IN_DAYS[number];
 export type ReflectionAnswer = 'easier' | 'same' | 'harder';
 export type DailyPace = 'full' | 'lighter' | 'one';
+export type EnergyLevel = 'good' | 'steady' | 'low';
+export interface EnergyCheckIn {
+  date: string;
+  value: EnergyLevel;
+  savedAt: string;
+}
 export interface Reflection {
   day: CheckInDay;
   savedAt: string;
@@ -14,6 +20,7 @@ export interface DailySupportState {
   gentleDate: string | null;
   pace?: DailyPace;
   paceDate?: string | null;
+  energy?: EnergyCheckIn;
   startedOn: string | null;
   snoozedUntil: string | null;
   skipped: CheckInDay[];
@@ -34,6 +41,12 @@ export function withDailyPace(state: DailySupportState, pace: DailyPace, now: Da
 export function pacePriorities<T>(items: T[], pace: DailyPace): T[] {
   return items.slice(0, pace === 'one' ? 1 : pace === 'lighter' ? 2 : 3);
 }
+export function energyForDay(state: DailySupportState, now: Date): EnergyLevel | null {
+  return state.energy?.date === localDay(now) ? state.energy.value : null;
+}
+export function withEnergyCheckIn(state: DailySupportState, value: EnergyLevel, now: Date): DailySupportState {
+  return { ...state, energy: { date: localDay(now), value, savedAt: now.toISOString() } };
+}
 
 export function dueCheckIn(state: DailySupportState, now: Date): CheckInDay | null {
   if (!state.startedOn || (state.snoozedUntil && localDay(now) < state.snoozedUntil)) return null;
@@ -53,6 +66,8 @@ export function readDailySupport(userId: string, storage: Pick<Storage, 'getItem
     return {
       gentleDate: validDate(raw.gentleDate) ? raw.gentleDate : null,
       ...(['full', 'lighter', 'one'].includes(raw.pace) && validDate(raw.paceDate) ? { pace: raw.pace, paceDate: raw.paceDate } : {}),
+      ...(raw.energy && validDate(raw.energy.date) && ['good', 'steady', 'low'].includes(raw.energy.value) && typeof raw.energy.savedAt === 'string'
+        ? { energy: { date: raw.energy.date, value: raw.energy.value, savedAt: raw.energy.savedAt } } : {}),
       startedOn: validDate(raw.startedOn) ? raw.startedOn : null,
       snoozedUntil: validDate(raw.snoozedUntil) ? raw.snoozedUntil : null,
       skipped: Array.isArray(raw.skipped) ? raw.skipped.filter((d: CheckInDay) => CHECK_IN_DAYS.includes(d)) : [],

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dailyPace, dueCheckIn, emptyDailySupport, isGentleDay, pacePriorities, readDailySupport, snoozeCheckIn, supportKey, withDailyPace, writeDailySupport } from './dailySupport';
+import { dailyPace, dueCheckIn, emptyDailySupport, energyForDay, isGentleDay, pacePriorities, readDailySupport, snoozeCheckIn, supportKey, withDailyPace, withEnergyCheckIn, writeDailySupport } from './dailySupport';
 
 const day = (n: number) => new Date(2026, 5, 3 + n, 12);
 describe('ongoing daily support', () => {
@@ -79,5 +79,35 @@ describe('Home daily pace', () => {
   });
   it('reports failed storage instead of claiming the choice was saved', () => {
     expect(writeDailySupport('a', withDailyPace(emptyDailySupport(), 'one', day(0)), { setItem: () => { throw new Error('Storage unavailable'); } })).toBe(false);
+  });
+});
+
+describe('Home energy check-in', () => {
+  it('is optional and starts empty', () => {
+    expect(energyForDay(emptyDailySupport(), day(0))).toBeNull();
+  });
+  it('keeps a choice only for the current local day', () => {
+    const state = withEnergyCheckIn(emptyDailySupport(), 'steady', day(0));
+    expect(energyForDay(state, day(0))).toBe('steady');
+    expect(energyForDay(state, day(1))).toBeNull();
+  });
+  it('can replace or undo a choice without changing daily pace or reflections', () => {
+    const original = withDailyPace({ ...emptyDailySupport(), startedOn: '2026-06-03' }, 'lighter', day(0));
+    const checked = withEnergyCheckIn(original, 'low', day(0));
+    const changed = withEnergyCheckIn(checked, 'good', day(0));
+    expect(energyForDay(changed, day(0))).toBe('good');
+    expect(dailyPace(changed, day(0))).toBe('lighter');
+    expect(changed.startedOn).toBe('2026-06-03');
+    expect(original).toEqual({ ...checked, energy: undefined });
+  });
+  it('saves per person and ignores an invalid saved energy value', () => {
+    const values = new Map<string, string>();
+    const storage = { getItem: (key: string) => values.get(key) ?? null, setItem: (key: string, value: string) => { values.set(key, value); } };
+    const state = withEnergyCheckIn(emptyDailySupport(), 'good', day(0));
+    expect(writeDailySupport('a', state, storage)).toBe(true);
+    expect(readDailySupport('a', storage)).toEqual(state);
+    expect(energyForDay(readDailySupport('b', storage), day(0))).toBeNull();
+    values.set(supportKey('a'), JSON.stringify({ energy: { date: '2026-06-03', value: 'invalid', savedAt: day(0).toISOString() } }));
+    expect(readDailySupport('a', storage)).toEqual(emptyDailySupport());
   });
 });
