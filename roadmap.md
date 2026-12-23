@@ -1,5 +1,10 @@
 # MyRhythm — task roadmap
 
+## Relief and follow-through preview (23 Dec 2026)
+- [x] Lead with one concrete fictional commitment, suggested time and reminder, tailored to all three answers.
+- [x] Add optional preview-only completion and Undo; keep written blueprint and remove the duplicate example.
+- [x] 180 tests pass, including all seven examples, three energy times and three emphasis rules. Browser checks at 390×844, 837×555 and 1280×1800 pass for both offers: completion, Undo, refresh reset, written detail, Privacy, Back, registration handoff and Start over.
+
 ## Illustrated blueprint (23 Dec 2026)
 - [x] Add an original executive-style illustration with personalised answer labels first, keeping the written blueprint behind Read your blueprint.
 - [x] Illustration loading, folded/open written view, no sideways scrolling and both offers checked at 390×844, 837×555 and 1280×1800; refresh, Privacy, Back, registration handoff and Start over pass.

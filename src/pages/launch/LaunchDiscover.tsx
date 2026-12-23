@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import {
   buildBaseline,
+  buildDiscoveryExample,
   DISCOVERY_PATHS,
   DISCOVERY_FOCUS,
   DISCOVERY_SLIPS,
@@ -32,8 +33,10 @@ export default function LaunchDiscover() {
   const plan = planFromSearch(`?${searchParams}`);
   const [draft, setDraft] = useState<DiscoveryDraft>(() => readDiscoveryDraft());
   const { step, path, focus, slip } = draft;
+  const [previewDone, setPreviewDone] = useState(false);
 
   const updateDraft = (next: DiscoveryDraft) => {
+    setPreviewDone(false);
     saveDiscoveryDraft(next);
     setDraft(next);
   };
@@ -42,6 +45,7 @@ export default function LaunchDiscover() {
     else updateDraft({ ...draft, step: (step - 1) as DiscoveryDraft['step'] });
   };
   const startOver = () => {
+    setPreviewDone(false);
     clearDiscovery();
     setDraft(emptyDiscoveryDraft());
   };
@@ -53,6 +57,7 @@ export default function LaunchDiscover() {
 
   const done = step === 3 && path && focus && slip;
   const baseline = done ? buildBaseline({ path, focus, slip }) : null;
+  const example = done ? buildDiscoveryExample({ path, focus, slip }) : null;
 
   return (
     <main className="launch-theme min-h-[100dvh] bg-launch-paper px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
@@ -83,20 +88,34 @@ export default function LaunchDiscover() {
           <>
             <h1 className="font-serif text-3xl text-launch-ink-deep">Your rhythm blueprint</h1>
             <p className="mt-2 font-worksans text-base text-launch-ink">Built from your three answers. It comes with you into your account.</p>
-            <figure aria-label="Your rhythm at a glance" className="launch-card launch-accent-time mt-5 overflow-hidden p-4">
-              <figcaption className="font-worksans text-lg font-semibold text-launch-ink-deep">Your rhythm, at a glance</figcaption>
-              <p className="mt-1 font-worksans text-base text-launch-ink">{baseline.rows[0].answer}</p>
-              <img src={rhythmIllustration.url} alt="A conversation becomes a planned step, with a reminder to help you follow through." width={2160} height={720} className="mt-4 h-auto w-full" />
-              <div className="grid grid-cols-3 gap-2 text-center font-worksans text-base">
-                <p className="font-semibold text-launch-ink-deep">Capture</p>
-                <p className="font-semibold text-launch-ink-deep">Choose a time</p>
-                <p className="font-semibold text-launch-ink-deep">Follow through</p>
-              </div>
-              <div className="mt-5 space-y-3 border-t border-launch-teal/15 pt-4 font-worksans text-base text-launch-ink">
-                <p><span className="font-semibold text-launch-ink-deep">Help remembering:</span> {baseline.rows[2].answer}</p>
-                <p><span className="font-semibold text-launch-ink-deep">Your energy:</span> {baseline.rows[1].answer}. You choose when to act.</p>
-              </div>
-            </figure>
+            {example && (
+              <section aria-label="One less thing to hold in mind" className="launch-card launch-accent-time mt-5 overflow-hidden p-5">
+                <h2 className="font-worksans text-xl font-semibold text-launch-ink-deep">One less thing to hold in mind</h2>
+                <p className="mt-2 font-worksans text-base leading-relaxed text-launch-ink">Here’s how MyRhythm can help you follow through. This is a made-up example, based on your answers.</p>
+                <img src={rhythmIllustration.url} alt="A conversation becomes a planned step, with a reminder to help you follow through." width={2160} height={720} className="mt-4 h-auto w-full" />
+                <ol className="mt-4 space-y-3 font-worksans text-base text-launch-ink">
+                  <li className={`rounded-lg border p-4 ${example.emphasis === 'summary' ? 'border-brand-orange-500/40 bg-brand-orange-500/5' : 'border-launch-teal/15'}`}>
+                    <h3 className="font-semibold text-launch-ink-deep">What was agreed</h3>
+                    <p className="mt-2">“{example.quote}”</p>
+                  </li>
+                  <li className={`rounded-lg border p-4 ${example.emphasis === 'time' ? 'border-launch-teal/50 bg-launch-teal/5' : 'border-launch-teal/15'}`}>
+                    <h3 className="font-semibold text-launch-ink-deep">Ready to review</h3>
+                    <p className="mt-2 font-semibold">{example.step}</p>
+                    <p className="mt-1">Suggested: Friday, {example.time} ({baseline.rows[1].answer.toLowerCase()})</p>
+                    <p className="mt-2">You choose whether to add it to your day.</p>
+                  </li>
+                  <li className={`rounded-lg border p-4 ${example.emphasis === 'completion' || previewDone ? 'border-launch-teal/50 bg-launch-teal/5' : 'border-launch-teal/15'}`}>
+                    <h3 className="font-semibold text-launch-ink-deep">Help following through</h3>
+                    <p className="mt-2">Sample reminder: 10 minutes before.</p>
+                    <p className="mt-2 font-semibold text-launch-ink-deep" role="status">{previewDone ? 'Done in this preview' : 'Open in this preview'}</p>
+                    <button type="button" onClick={() => setPreviewDone(!previewDone)} className="mt-3 min-h-14 w-full rounded-md border border-launch-teal/40 bg-white px-4 font-semibold text-launch-ink-deep hover:bg-launch-teal/5">{previewDone ? 'Undo' : 'Try marking done'}</button>
+                  </li>
+                </ol>
+                <p className="mt-4 font-worksans text-base leading-relaxed text-launch-ink">{example.reason}</p>
+                <p className="mt-4 border-t border-launch-teal/15 pt-4 font-worksans text-base font-semibold leading-relaxed text-launch-ink-deep">The agreement, next step and reminder stay together. You choose what happens next.</p>
+                <p className="mt-3 font-worksans text-sm leading-relaxed text-launch-ink">Preview only. Nothing is recorded, added to a diary or shared. No reminder is sent. Trying it is optional.</p>
+              </section>
+            )}
             <details className="launch-card launch-accent-done mt-4 px-5">
               <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 font-worksans text-base font-semibold text-launch-ink-deep">Read your blueprint <span aria-hidden="true">＋</span></summary>
               <section aria-label="How MyRhythm helps you" className="pb-5">
@@ -113,15 +132,6 @@ export default function LaunchDiscover() {
               </section>
             </details>
             <p className="mt-4 font-worksans text-base leading-relaxed text-launch-ink">You can include people you trust. Sharing stays off unless you choose it.</p>
-            <section aria-label="How it works" className="launch-card launch-accent-act mt-4 p-5 font-worksans text-base text-launch-ink">
-              <p className="font-semibold text-launch-ink-deep">How it works, with a made-up example</p>
-              <ol className="mt-3 space-y-2">
-                <li><span className="font-semibold">Said:</span> “Call the clinic on Friday.”</li>
-                <li><span className="font-semibold">Planned:</span> Friday, {focus === 'morning' ? '09:00' : focus === 'afternoon' ? '13:00' : '16:00'}, a suggested time for this example</li>
-                <li><span className="font-semibold">Reminded:</span> a sample nudge 10 minutes before</li>
-              </ol>
-              <p className="mt-3 text-sm text-launch-ink/80">Made-up example only. No appointment is saved and no reminder is sent.</p>
-            </section>
             <p className="mt-5 font-worksans text-base text-launch-ink">{plan === 'member' ? 'Founding Member: £10 a month for life, first payment at the card step.' : '£0 today. Free for 14 days, then £10 a month. Cancel any time in Profile.'}</p>
             <button
               onClick={() => { saveDiscovery({ path: path!, focus: focus!, slip: slip! }); saveStartPlan(plan); navigate(`/launch/register?userType=${path}&plan=${plan}&from=discover`); }}

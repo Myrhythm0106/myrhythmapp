@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   buildBaseline,
+  buildDiscoveryExample,
   DISCOVERY_PATHS,
   DISCOVERY_FOCUS,
   DISCOVERY_SLIPS,
@@ -101,5 +102,24 @@ describe('discovery before an account', () => {
     const b = buildBaseline({ path: 'executive', focus: 'afternoon', slip: slip.id });
     expect(b.rows.find(row => row.id === 'slip')).toMatchObject({ answer: slip.label, help: slip.help });
     expect(b.rows.map(row => row.id)).toEqual(['path', 'focus', 'slip']);
+  });
+});
+
+describe('fictional follow-through example', () => {
+  it.each([
+    ['brain-injury', 'Call the clinic'], ['return-to-work', 'Confirm the return-to-work check-in'],
+    ['executive', 'Send the meeting follow-up'], ['adhd', 'Send the details you promised'],
+    ['everyday', 'Confirm the family plans'], ['student', 'Send the tutorial follow-up'],
+    ['caregiver', 'Confirm the care appointment'],
+  ] as const)('uses the %s path without changing the chosen answers', (path, step) => {
+    const answers = { path, focus: 'morning' as const, slip: 'appointments' as const };
+    expect(buildDiscoveryExample(answers)).toMatchObject({ step, quote: `${step} on Friday.` });
+    expect(answers).toEqual({ path, focus: 'morning', slip: 'appointments' });
+  });
+  it.each([['morning', '09:00'], ['afternoon', '13:00'], ['evening', '18:00']] as const)('suggests a %s sample time', (focus, time) => {
+    expect(buildDiscoveryExample({ path: 'student', focus, slip: 'appointments' }).time).toBe(time);
+  });
+  it.each([['what-was-said', 'summary'], ['appointments', 'time'], ['half-done', 'completion']] as const)('emphasises the support for %s', (slip, emphasis) => {
+    expect(buildDiscoveryExample({ path: 'executive', focus: 'afternoon', slip }).emphasis).toBe(emphasis);
   });
 });

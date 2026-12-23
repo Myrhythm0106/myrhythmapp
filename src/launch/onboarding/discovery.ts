@@ -108,3 +108,31 @@ export function buildBaseline(d: Discovery) {
     ],
   };
 }
+
+/** Fictional demonstration only: never used to create diary items or reminders. */
+export function buildDiscoveryExample(d: Discovery) {
+  const steps: Record<PathId, string> = {
+    'brain-injury': 'Call the clinic',
+    'return-to-work': 'Confirm the return-to-work check-in',
+    executive: 'Send the meeting follow-up',
+    adhd: 'Send the details you promised',
+    everyday: 'Confirm the family plans',
+    student: 'Send the tutorial follow-up',
+    caregiver: 'Confirm the care appointment',
+  };
+  const emphasis: Record<Slip, 'summary' | 'time' | 'completion'> = {
+    'what-was-said': 'summary', appointments: 'time', 'half-done': 'completion',
+  };
+  const reasons: Record<Slip, string> = {
+    'what-was-said': 'You chose remembering conversations, so the agreement and next step stay together here.',
+    appointments: 'You chose appointments and times, so this example brings the time and reminder into view.',
+    'half-done': 'You chose unfinished things, so this example shows a step you can return to and mark done.',
+  };
+  return {
+    step: steps[d.path],
+    quote: `${steps[d.path]} on Friday.`,
+    time: { morning: '09:00', afternoon: '13:00', evening: '18:00' }[d.focus],
+    emphasis: emphasis[d.slip],
+    reason: reasons[d.slip],
+  };
+}
