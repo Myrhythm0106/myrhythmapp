@@ -1,6 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   buildBaseline,
+  DISCOVERY_PATHS,
+  DISCOVERY_FOCUS,
+  DISCOVERY_SLIPS,
   clearDiscovery,
   emptyDiscoveryDraft,
   readDiscovery,
@@ -82,9 +85,21 @@ describe('discovery before an account', () => {
     }
   });
 
-  it('the rhythm uses the chosen best time', () => {
-    const b = buildBaseline({ path: 'executive', focus: 'afternoon', slip: 'what-was-said' });
-    expect(b.window).toBe('13:00 to 16:00');
-    expect(b.priorities).toHaveLength(3);
+  it.each(DISCOVERY_PATHS)('keeps the chosen $id path with its example', path => {
+    const b = buildBaseline({ path: path.id, focus: 'morning', slip: 'appointments' });
+    expect(b.rows.find(row => row.id === 'path')).toMatchObject({ answer: path.label, help: path.example });
+    expect(new Set(DISCOVERY_PATHS.map(p => p.example)).size).toBe(7);
+  });
+
+  it.each(DISCOVERY_FOCUS)('keeps the chosen $id energy period without adding clock hours', focus => {
+    const b = buildBaseline({ path: 'student', focus: focus.id, slip: 'appointments' });
+    expect(b.rows.find(row => row.id === 'focus')?.answer).toBe(focus.label);
+    expect(b.rows.filter(row => row.id === 'focus')).toHaveLength(1);
+  });
+
+  it.each(DISCOVERY_SLIPS)('pairs $id with its corresponding help', slip => {
+    const b = buildBaseline({ path: 'executive', focus: 'afternoon', slip: slip.id });
+    expect(b.rows.find(row => row.id === 'slip')).toMatchObject({ answer: slip.label, help: slip.help });
+    expect(b.rows.map(row => row.id)).toEqual(['path', 'focus', 'slip']);
   });
 });

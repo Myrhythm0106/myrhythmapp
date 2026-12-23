@@ -75,19 +75,36 @@ export function readDiscovery(): Discovery | null {
   } catch { return null; }
 }
 
-/** The personal rhythm shown straight after the three answers. */
+export const DISCOVERY_PATHS: { id: PathId; label: string; example: string }[] = [
+  { id: 'brain-injury', label: 'Rebuilding after a brain injury', example: 'For example, keep the next step from an appointment ready to review.' },
+  { id: 'return-to-work', label: 'Returning to work', example: 'For example, keep track of the next step agreed in a return-to-work meeting.' },
+  { id: 'executive', label: 'A busy working life', example: 'For example, turn a meeting commitment into a step you can plan.' },
+  { id: 'adhd', label: 'ADHD or a busy mind', example: 'For example, keep a conversation’s next step in one place to return to.' },
+  { id: 'everyday', label: 'Stressed or overwhelmed', example: 'For example, keep a family commitment ready for when you choose to act.' },
+  { id: 'student', label: "I'm studying or learning", example: 'For example, keep the next step from a tutorial or study session.' },
+  { id: 'caregiver', label: 'Supporting someone', example: 'For example, keep track of what you agree to do at a care appointment.' },
+];
+export const DISCOVERY_FOCUS: { id: FocusWindow; label: string }[] = [
+  { id: 'morning', label: 'Morning' },
+  { id: 'afternoon', label: 'Afternoon' },
+  { id: 'evening', label: 'Evening' },
+];
+export const DISCOVERY_SLIPS: { id: Slip; label: string; help: string }[] = [
+  { id: 'what-was-said', label: 'What was said in conversations', help: 'A recording can give you a short summary and steps to review, so you can return to what was said.' },
+  { id: 'appointments', label: 'Appointments and times', help: 'You can keep appointments in your diary and choose when to be reminded.' },
+  { id: 'half-done', label: 'Things I started but did not finish', help: 'You can return to unfinished steps and choose to complete them, move them or let them go.' },
+];
+
+/** Each row keeps the chosen answer beside the support it informs. */
 export function buildBaseline(d: Discovery) {
-  const slipLine: Record<Slip, string> = {
-    'what-was-said': 'Record a conversation and get a short summary with the steps that came out of it.',
-    appointments: 'Reminders the evening before and again on the day, so appointments are kept.',
-    'half-done': 'Open steps come back to you gently until they are done or you let them go.',
-  };
+  const path = DISCOVERY_PATHS.find(p => p.id === d.path)!;
+  const focus = DISCOVERY_FOCUS.find(f => f.id === d.focus)!;
+  const slip = DISCOVERY_SLIPS.find(s => s.id === d.slip)!;
   return {
-    window: FOCUS_LABEL[d.focus],
-    priorities: [
-      slipLine[d.slip],
-      `Important steps are suggested for ${FOCUS_LABEL[d.focus]}, when you have most energy.`,
-      'People you choose can help, only if you switch it on.',
+    rows: [
+      { id: 'path', label: 'What matters to you', answer: path.label, help: path.example },
+      { id: 'focus', label: 'When you have most energy', answer: focus.label, help: 'This helps MyRhythm suggest times for important steps. You choose the time that works for you.' },
+      { id: 'slip', label: 'What you want help remembering', answer: slip.label, help: slip.help },
     ],
   };
 }

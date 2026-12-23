@@ -1,5 +1,10 @@
 # MyRhythm — task roadmap
 
+## Blueprint answer clarity (23 Dec 2026)
+- [x] Connect each chosen answer directly to its support, without repeated energy hours or ambiguous anchors.
+- [x] Keep optional sharing and the fictional sample separate from personalised answers.
+- [x] All seven paths, three energy periods and three remembering choices checked; 167 tests pass. Browser checks at 390×844, 837×555 and 1280×1800 pass for both offers, refresh, Privacy, Back, registration handoff and Start over.
+
 ## Resumable discovery (23 Dec 2026)
 - [x] Restore the current question or rhythm preview and all answers after refresh or a Privacy visit.
 - [x] Add Start over on every discovery screen, clearing answers while preserving the selected offer.
