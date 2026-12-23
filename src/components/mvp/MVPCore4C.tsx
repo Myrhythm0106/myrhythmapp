@@ -357,10 +357,10 @@ export function MVPCore4C() {
                 From what was said to what happens next
               </p>
               <h1 className="mt-4 font-instrument text-[2.6rem] leading-[0.98] text-launch-ink-deep sm:text-6xl md:mt-5 md:text-7xl lg:text-[5.25rem]">
-                The companion that turns conversations into follow-through.
+                You don’t have to remember it all.
               </h1>
               <p className="mt-4 max-w-2xl font-instrument text-xl leading-snug text-launch-ink-deep md:mt-6 md:text-2xl">
-                Your discreet personal and executive assistant at every appointment, meeting and family conversation. Keep what matters, with clear next steps and gentle reminders. You stay in control.
+                If remembering is harder after a brain injury or for any other reason, MyRhythm helps you keep track of what was said and what you agreed to do. You choose what to do next and when to be reminded.
               </p>
               <p className="mt-3 font-worksans text-base font-bold italic leading-7 text-launch-ink-deep/85 md:mt-5 md:text-lg md:leading-8">
                 Captures it. Plans it. Keeps it. Follows it through.{" "}
