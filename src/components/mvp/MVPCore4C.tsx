@@ -360,7 +360,7 @@ export function MVPCore4C() {
                 You don’t have to remember it all.
               </h1>
               <p className="mt-4 max-w-2xl font-instrument text-xl leading-snug text-launch-ink-deep md:mt-6 md:text-2xl">
-                If remembering is harder after a brain injury or for any other reason, MyRhythm helps you keep track of what was said and what you agreed to do. You choose what to do next and when to be reminded.
+                If remembering (your conversations, appointments, family commitments...) is harder after a brain injury or for any other reason, MyRhythm helps you keep track of what was said and what you agreed to do. You choose what to do next and when to be reminded.
               </p>
               <p className="mt-3 font-worksans text-base font-bold italic leading-7 text-launch-ink-deep/85 md:mt-5 md:text-lg md:leading-8">
                 Captures it. Plans it. Keeps it. Follows it through.{" "}
