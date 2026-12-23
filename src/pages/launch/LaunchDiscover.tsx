@@ -3,7 +3,16 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Check } from 'lucide-react';
 import type { PathId } from '@/launch/onboarding/assessmentPaths';
 import type { FocusWindow } from '@/launch/onboarding/welcomeSettings';
-import { buildBaseline, saveDiscovery, type Slip } from '@/launch/onboarding/discovery';
+import {
+  buildBaseline,
+  clearDiscovery,
+  emptyDiscoveryDraft,
+  readDiscoveryDraft,
+  saveDiscovery,
+  saveDiscoveryDraft,
+  type DiscoveryDraft,
+  type Slip,
+} from '@/launch/onboarding/discovery';
 import { planFromSearch, saveStartPlan } from '@/launch/onboarding/startPlan';
 
 const PATHS: { id: PathId; label: string }[] = [
@@ -38,10 +47,26 @@ export default function LaunchDiscover() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const plan = planFromSearch(`?${searchParams}`);
-  const [step, setStep] = useState(0);
-  const [path, setPath] = useState<PathId | null>(null);
-  const [focus, setFocus] = useState<FocusWindow | null>(null);
-  const [slip, setSlip] = useState<Slip | null>(null);
+  const [draft, setDraft] = useState<DiscoveryDraft>(() => readDiscoveryDraft());
+  const { step, path, focus, slip } = draft;
+
+  const updateDraft = (next: DiscoveryDraft) => {
+    saveDiscoveryDraft(next);
+    setDraft(next);
+  };
+  const goBack = () => {
+    if (step === 0) navigate('/launch/landingpage');
+    else updateDraft({ ...draft, step: (step - 1) as DiscoveryDraft['step'] });
+  };
+  const startOver = () => {
+    clearDiscovery();
+    setDraft(emptyDiscoveryDraft());
+  };
+
+  const discoveryParams = new URLSearchParams(searchParams);
+  discoveryParams.set('plan', plan);
+  const returnTo = `/launch/discover?${discoveryParams.toString()}`;
+  const privacyLink = `/privacy-policy?returnTo=${encodeURIComponent(returnTo)}`;
 
   const done = step === 3 && path && focus && slip;
   const baseline = done ? buildBaseline({ path, focus, slip }) : null;
@@ -49,11 +74,14 @@ export default function LaunchDiscover() {
   return (
     <main className="launch-theme min-h-[100dvh] bg-launch-paper px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-md">
-        <div className="mb-6 flex items-center justify-between">
-          <button onClick={() => (step === 0 ? navigate('/launch/landingpage') : setStep(step - 1))} className="flex min-h-11 items-center gap-1 font-worksans text-sm font-semibold text-launch-ink" aria-label="Back">
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <button onClick={goBack} className="flex min-h-11 items-center gap-1 font-worksans text-sm font-semibold text-launch-ink" aria-label="Back">
             <ArrowLeft className="h-4 w-4" /> Back
           </button>
-          <span className="font-worksans text-sm text-launch-ink/70">{step < 3 ? `Question ${step + 1} of 3` : 'Your rhythm'}</span>
+          <div className="flex items-center gap-3">
+            <span className="font-worksans text-sm text-launch-ink/70">{step < 3 ? `Question ${step + 1} of 3` : 'Your rhythm'}</span>
+            <button type="button" onClick={startOver} className="min-h-14 px-1 font-worksans text-sm font-semibold text-launch-ink underline underline-offset-4">Start over</button>
+          </div>
         </div>
 
         {!baseline && (
@@ -61,9 +89,9 @@ export default function LaunchDiscover() {
             <h1 className="font-serif text-3xl text-launch-ink-deep">{QUESTIONS[step]}</h1>
             <p className="mt-2 font-worksans text-base text-launch-ink">Three quick taps, then see your rhythm. No account, card or private conversation needed.</p>
             <div className="mt-6 space-y-3">
-              {step === 0 && PATHS.map(p => <Choice key={p.id} label={p.label} onClick={() => { setPath(p.id); setStep(1); }} />)}
-              {step === 1 && FOCUS.map(f => <Choice key={f.id} label={f.label} onClick={() => { setFocus(f.id); setStep(2); }} />)}
-              {step === 2 && SLIPS.map(s => <Choice key={s.id} label={s.label} onClick={() => { setSlip(s.id); setStep(3); }} />)}
+              {step === 0 && PATHS.map(p => <Choice key={p.id} label={p.label} onClick={() => updateDraft({ ...draft, path: p.id, step: 1 })} />)}
+              {step === 1 && FOCUS.map(f => <Choice key={f.id} label={f.label} onClick={() => updateDraft({ ...draft, focus: f.id, step: 2 })} />)}
+              {step === 2 && SLIPS.map(s => <Choice key={s.id} label={s.label} onClick={() => updateDraft({ ...draft, slip: s.id, step: 3 })} />)}
             </div>
           </>
         )}
@@ -103,7 +131,7 @@ export default function LaunchDiscover() {
               {plan === 'member' ? 'Keep my rhythm and join' : 'Keep my rhythm, free for 14 days'}
             </button>
             <button onClick={() => navigate('/launch/signin')} className="mt-3 min-h-11 w-full font-worksans text-sm font-semibold text-launch-ink underline underline-offset-4">I already have an account</button>
-            <Link to="/privacy-policy" className="flex min-h-14 items-center justify-center font-worksans text-base text-launch-teal underline">How your information is handled</Link>
+            <Link to={privacyLink} className="flex min-h-14 items-center justify-center font-worksans text-base text-launch-teal underline">How your information is handled</Link>
           </>
         )}
       </div>

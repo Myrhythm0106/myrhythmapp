@@ -1,5 +1,10 @@
 # MyRhythm — task roadmap
 
+## Resumable discovery (23 Dec 2026)
+- [x] Restore the current question or rhythm preview and all answers after refresh or a Privacy visit.
+- [x] Add Start over on every discovery screen, clearing answers while preserving the selected offer.
+- [x] Nine focused tests and 155 suite tests pass; real public browser checks at 390×844 and 1280×1800 pass for refresh, Back, Privacy, Start over and both offers.
+
 ## Value-first entry and privacy (15 Dec 2026)
 - [x] Questions and fictional action/date/reminder preview before account or card, preserving Founding Member selection.
 - [x] Clear 14-day renewal/cancellation terms and recording, transcript, report and sharing explanations; removed the incorrect immediate report-file deletion promise.

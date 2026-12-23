@@ -1,15 +1,29 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Shield } from 'lucide-react';
 
+function discoveryReturn(value: string | null): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value, 'https://myrhythm.local');
+    if (url.origin !== 'https://myrhythm.local' || url.pathname !== '/launch/discover') return null;
+    return `${url.pathname}${url.search}`;
+  } catch {
+    return null;
+  }
+}
+
 export default function PrivacyPolicy() {
+  const [searchParams] = useSearchParams();
+  const returnTo = discoveryReturn(searchParams.get('returnTo'));
+
   return (
     <main className="launch-theme min-h-screen bg-launch-paper px-4 py-6 text-launch-ink font-worksans text-base leading-relaxed">
       <div className="mx-auto max-w-3xl">
-        <Link to="/launch/landingpage" className="inline-flex min-h-14 items-center font-semibold text-launch-teal underline">Back to MyRhythm</Link>
+        <Link to={returnTo ?? '/launch/landingpage'} className="inline-flex min-h-14 items-center font-semibold text-launch-teal underline">{returnTo ? 'Back to your rhythm' : 'Back to MyRhythm'}</Link>
         <article className="launch-card launch-accent-people p-5 sm:p-8 space-y-7">
           <header><h1 className="flex items-center gap-3 font-serif text-3xl text-launch-ink-deep"><Shield className="h-6 w-6 shrink-0" />Privacy Policy</h1><p className="mt-2">Last updated: 15 December 2026</p><p className="mt-3">You choose what to capture and who to involve. Recording, saving, processing and sharing are different choices. This page explains what happens to your information.</p></header>
-          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Trying MyRhythm before an account</h2><p>The three discovery answers are saved in this browser when you choose to keep your rhythm, then used during registration. The fictional conversation preview uses sample text only. It does not access your microphone, upload a recording, create a real appointment or send a reminder. Basic site analytics still apply, as described below.</p></section>
+          <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Trying MyRhythm before an account</h2><p>The three discovery answers and your current screen are saved in this browser as you answer, so you can resume after a refresh or a visit to this page. Start over clears these saved answers and your place. If you choose to keep your rhythm, the completed answers are used during registration. The fictional conversation preview uses sample text only. It does not access your microphone, upload a recording, create a real appointment or send a reminder. Basic site analytics still apply, as described below.</p></section>
           <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Your account and personal information</h2><p>We use your name and email to provide your account. Supabase Auth handles your password and sign-in session. MyRhythm stores information you choose to save, including assessment answers, recordings, transcripts, summaries, actions, diary items, notes and Support Circle details, using Supabase data and file storage.</p><p>Some preferences and unfinished capture information are held in your browser or device. A saved sign-in session keeps you signed in. Health-related information may be sensitive. Only enter information you are comfortable using here.</p></section>
           <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Audio, transcripts and conversation summaries</h2><p>Tell everyone before recording and obtain their permission. Tapping Record starts microphone capture. Saving uploads the audio to MyRhythm’s storage. Processing sends audio to AssemblyAI or OpenAI for transcription, depending on the configured service.</p><p>To create summaries and suggested actions, conversation text may be sent through Lovable’s AI service to Google’s Gemini model. These services receive the content needed for processing. They are separate from the people in your Support Circle.</p><p>You can choose transcript and actions, transcript only, actions only, or save without processing. Actions-only processing uses a transcript to find steps but does not keep that transcript afterwards. AI can misunderstand words, owners or dates. Check the result before scheduling or sharing it.</p></section>
           <section className="space-y-3"><h2 className="text-xl font-semibold text-launch-ink-deep">Uploaded reports and documents</h2><p>When you upload a report, letter, care plan or other document, the file goes to Supabase storage. Its text or file contents are sent through Lovable’s AI service to Google’s Gemini model to suggest actions. Suggested actions and source excerpts are stored for your review.</p><p>The uploaded source is kept available while you review it. It is not deleted immediately after it is read. Do not assume that removing an extracted action also removes its source file. Only upload documents you have permission to use, and avoid unnecessary personal information about other people.</p></section>
