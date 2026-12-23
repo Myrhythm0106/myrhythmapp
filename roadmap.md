@@ -1,5 +1,9 @@
 # MyRhythm — task roadmap
 
+## Illustrated blueprint (23 Dec 2026)
+- [x] Add an original executive-style illustration with personalised answer labels first, keeping the written blueprint behind Read your blueprint.
+- [x] Illustration loading, folded/open written view, no sideways scrolling and both offers checked at 390×844, 837×555 and 1280×1800; refresh, Privacy, Back, registration handoff and Start over pass.
+
 ## Blueprint answer clarity (23 Dec 2026)
 - [x] Connect each chosen answer directly to its support, without repeated energy hours or ambiguous anchors.
 - [x] Keep optional sharing and the fictional sample separate from personalised answers.

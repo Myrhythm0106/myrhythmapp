@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import rhythmIllustration from '@/assets/rhythm-follow-through.png.asset.json';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import {
@@ -82,7 +83,23 @@ export default function LaunchDiscover() {
           <>
             <h1 className="font-serif text-3xl text-launch-ink-deep">Your rhythm blueprint</h1>
             <p className="mt-2 font-worksans text-base text-launch-ink">Built from your three answers. It comes with you into your account.</p>
-            <section aria-label="How MyRhythm helps you" className="launch-card launch-accent-done mt-5 p-5">
+            <figure aria-label="Your rhythm at a glance" className="launch-card launch-accent-time mt-5 overflow-hidden p-4">
+              <figcaption className="font-worksans text-lg font-semibold text-launch-ink-deep">Your rhythm, at a glance</figcaption>
+              <p className="mt-1 font-worksans text-base text-launch-ink">{baseline.rows[0].answer}</p>
+              <img src={rhythmIllustration.url} alt="A conversation becomes a planned step, with a reminder to help you follow through." width={2160} height={720} className="mt-4 h-auto w-full" />
+              <div className="grid grid-cols-3 gap-2 text-center font-worksans text-base">
+                <p className="font-semibold text-launch-ink-deep">Capture</p>
+                <p className="font-semibold text-launch-ink-deep">Choose a time</p>
+                <p className="font-semibold text-launch-ink-deep">Follow through</p>
+              </div>
+              <div className="mt-5 space-y-3 border-t border-launch-teal/15 pt-4 font-worksans text-base text-launch-ink">
+                <p><span className="font-semibold text-launch-ink-deep">Help remembering:</span> {baseline.rows[2].answer}</p>
+                <p><span className="font-semibold text-launch-ink-deep">Your energy:</span> {baseline.rows[1].answer}. You choose when to act.</p>
+              </div>
+            </figure>
+            <details className="launch-card launch-accent-done mt-4 px-5">
+              <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 font-worksans text-base font-semibold text-launch-ink-deep">Read your blueprint <span aria-hidden="true">＋</span></summary>
+              <section aria-label="How MyRhythm helps you" className="pb-5">
               <h2 className="font-worksans text-lg font-semibold text-launch-ink-deep">How MyRhythm helps you</h2>
               <dl className="mt-4 divide-y divide-launch-teal/15">
                 {baseline.rows.map(row => (
@@ -93,7 +110,8 @@ export default function LaunchDiscover() {
                   </div>
                 ))}
               </dl>
-            </section>
+              </section>
+            </details>
             <p className="mt-4 font-worksans text-base leading-relaxed text-launch-ink">You can include people you trust. Sharing stays off unless you choose it.</p>
             <section aria-label="How it works" className="launch-card launch-accent-act mt-4 p-5 font-worksans text-base text-launch-ink">
               <p className="font-semibold text-launch-ink-deep">How it works, with a made-up example</p>
