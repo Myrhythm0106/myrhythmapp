@@ -134,8 +134,9 @@ class PushNotificationService {
       const id = Date.now();
       const notification: LocalNotificationSchema = {
         id,
-        title: payload.title,
-        body: payload.body,
+        // Lock-screen previews never include conversation context.
+        title: 'MyRhythm reminder',
+        body: 'Open MyRhythm to see the details. Done, later or not today. You choose.',
         extra: payload.data,
         sound: this.getSoundForEscalation(payload.escalationLevel || 0),
         smallIcon: 'ic_notification',

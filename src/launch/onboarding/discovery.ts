@@ -115,7 +115,7 @@ export function buildDiscoveryExample(d: Discovery) {
     'brain-injury': 'Call the clinic',
     'return-to-work': 'Confirm the return-to-work check-in',
     executive: 'Send the meeting follow-up',
-    adhd: 'Send the details you promised',
+    adhd: 'Send the agreed details',
     everyday: 'Confirm the family plans',
     student: 'Send the tutorial follow-up',
     caregiver: 'Confirm the care appointment',
@@ -128,7 +128,17 @@ export function buildDiscoveryExample(d: Discovery) {
     appointments: 'You chose appointments and times, so this example brings the time and reminder into view.',
     'half-done': 'You chose unfinished things, so this example shows a step you can return to and mark done.',
   };
+  const context: Record<PathId, { purpose: string; spokeWith: string; spokenWords: string; calendarTitle: string }> = {
+    'brain-injury': { purpose: 'Call the clinic about your results', spokeWith: 'the nurse', spokenWords: "I'll call about my results on Friday.", calendarTitle: 'Call clinic' },
+    'return-to-work': { purpose: 'Confirm your first week back with your manager', spokeWith: 'your manager', spokenWords: "I'll confirm my first week back on Friday.", calendarTitle: 'Work check-in' },
+    executive: { purpose: 'Send your colleague the next steps from the meeting', spokeWith: 'your colleague', spokenWords: "I'll send the next steps on Friday.", calendarTitle: 'Meeting follow-up' },
+    adhd: { purpose: 'Send your friend the details you agreed to share', spokeWith: 'your friend', spokenWords: "I'll send you the details on Friday.", calendarTitle: 'Send details' },
+    everyday: { purpose: 'Confirm the family plans for the weekend', spokeWith: 'your family', spokenWords: "I'll confirm our weekend plans on Friday.", calendarTitle: 'Family plans' },
+    student: { purpose: 'Send your tutor the questions for your next tutorial', spokeWith: 'your tutor', spokenWords: "I'll send my tutorial questions on Friday.", calendarTitle: 'Tutorial follow-up' },
+    caregiver: { purpose: 'Confirm the care appointment with the care coordinator', spokeWith: 'the care coordinator', spokenWords: "I'll confirm the appointment on Friday.", calendarTitle: 'Care appointment' },
+  };
   return {
+    ...context[d.path],
     step: steps[d.path],
     quote: `${steps[d.path]} on Friday.`,
     time: { morning: '09:00', afternoon: '13:00', evening: '18:00' }[d.focus],

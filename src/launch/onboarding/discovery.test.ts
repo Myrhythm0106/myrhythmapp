@@ -108,7 +108,7 @@ describe('discovery before an account', () => {
 describe('fictional follow-through example', () => {
   it.each([
     ['brain-injury', 'Call the clinic'], ['return-to-work', 'Confirm the return-to-work check-in'],
-    ['executive', 'Send the meeting follow-up'], ['adhd', 'Send the details you promised'],
+    ['executive', 'Send the meeting follow-up'], ['adhd', 'Send the agreed details'],
     ['everyday', 'Confirm the family plans'], ['student', 'Send the tutorial follow-up'],
     ['caregiver', 'Confirm the care appointment'],
   ] as const)('uses the %s path without changing the chosen answers', (path, step) => {
@@ -121,5 +121,22 @@ describe('fictional follow-through example', () => {
   });
   it.each([['what-was-said', 'summary'], ['appointments', 'time'], ['half-done', 'completion']] as const)('emphasises the support for %s', (slip, emphasis) => {
     expect(buildDiscoveryExample({ path: 'executive', focus: 'afternoon', slip }).emphasis).toBe(emphasis);
+  });
+});
+
+// Each path gives a recognisable reason and source, without changing the answers.
+describe('memory-friendly discovery context', () => {
+  it.each([
+    ['brain-injury', 'the nurse', 'results'], ['return-to-work', 'your manager', 'first week'],
+    ['executive', 'your colleague', 'next steps'], ['adhd', 'your friend', 'details'],
+    ['everyday', 'your family', 'weekend'], ['student', 'your tutor', 'questions'],
+    ['caregiver', 'the care coordinator', 'appointment'],
+  ] as const)('shows the %s agreement context', (path, person, reason) => {
+    const result = buildDiscoveryExample({ path, focus: 'afternoon', slip: 'what-was-said' });
+    expect(result.spokeWith).toBe(person);
+    expect(result.purpose).toContain(reason);
+    expect(result.spokenWords).toContain('Friday');
+    expect(result.calendarTitle.length).toBeLessThan(result.purpose.length);
+    expect(JSON.stringify(result)).not.toMatch(/promis/i);
   });
 });

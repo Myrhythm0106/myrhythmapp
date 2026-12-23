@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { buildReminderMessage } from "./reminderMessage.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -35,36 +36,6 @@ interface UserProfile {
   name: string;
   persona_mode: string | null;
 }
-
-// Persona-specific reminder messages
-const getPersonaMessage = (persona: string | null, eventTitle: string): { subject: string; body: string } => {
-  const p = persona?.toLowerCase() || 'general';
-  
-  const messages: Record<string, { subject: string; body: string }> = {
-    student: {
-      subject: `📚 Study Reminder: ${eventTitle}`,
-      body: `Hey! Just a heads up - "${eventTitle}" is coming up soon. You've got this! 💪`
-    },
-    executive: {
-      subject: `📋 Meeting Prep: ${eventTitle}`,
-      body: `Reminder: "${eventTitle}" is scheduled shortly. Time to prepare and execute.`
-    },
-    recovery: {
-      subject: `🌟 Gentle Reminder: ${eventTitle}`,
-      body: `Hi there! This is a gentle reminder about "${eventTitle}". Take your time, you're doing great.`
-    },
-    caregiver: {
-      subject: `💙 Care Reminder: ${eventTitle}`,
-      body: `Reminder: "${eventTitle}" is coming up. You're doing an amazing job caring for others - don't forget yourself too.`
-    },
-    general: {
-      subject: `⏰ Reminder: ${eventTitle}`,
-      body: `Heads up! "${eventTitle}" is scheduled soon. Don't forget!`
-    }
-  };
-
-  return messages[p] || messages.general;
-};
 
 // Calculate if reminder should be sent based on reminder_time type
 // Diary times are saved as UK wall-clock times; the server runs in UTC.
@@ -117,6 +88,11 @@ serve(async (req) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
+
+    // Only the internal scheduler may send reminders for all users.
+    if (!supabaseServiceKey || req.headers.get("Authorization") !== `Bearer ${supabaseServiceKey}`) {
+      return new Response(JSON.stringify({ error: "Unauthorised" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
@@ -191,7 +167,7 @@ serve(async (req) => {
           continue;
         }
 
-        const { subject, body } = getPersonaMessage(profile.persona_mode, title);
+        const { subject, html } = buildReminderMessage(title, date, time);
         // "push" has no phone delivery yet, so it also sends email when available.
         const requested = reminder.reminder_methods || ["in_app"];
         const methods = requested.includes("push") ? [...requested, "email"] : requested;
@@ -210,21 +186,7 @@ serve(async (req) => {
                 from: Deno.env.get("REMINDER_FROM_EMAIL") ?? "MyRhythm <noreply@myrhythmapp.com>",
                 to: [profile.email],
                 subject,
-                html: `
-                  <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-                    <h2 style="color: #0d9488;">${subject}</h2>
-                    <p style="font-size: 16px; line-height: 1.6; color: #374151;">${body}</p>
-                    <p style="font-size: 14px; color: #6b7280; margin-top: 20px;">
-                      📅 ${date} at ${time}
-                    </p>
-                    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
-                      <p style="font-size: 12px; color: #9ca3af;">
-                        This reminder was sent by MyRhythm. 
-                        <a href="https://myrhythmapp.com/launch/settings" style="color: #0d9488;">Manage your reminder preferences</a>
-                      </p>
-                    </div>
-                  </div>
-                `,
+                html,
               }),
             });
 

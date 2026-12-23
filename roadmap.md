@@ -275,3 +275,9 @@
 - [x] Add Full, Lighter and Just one thing with reversible daily presentation choices.
 - [x] 21 daily-support/priority tests passed; actual isolated controls checked at 320/393/837/1280px for selection, Undo, reload, folded details, storage failure, no overflow and 56px targets. Build OK.
 - [ ] Signed-in Home check: user-managed authentication cannot provide a sandbox session.
+
+## Memory-friendly reminder contrast (23 Dec 2026)
+- [ ] Seven-path preview contrast, agreed wording and optional written blueprint.
+- [ ] Signed-in source disclosure, retained/access-checked original words.
+- [ ] Private reminder email and lock-screen wording; deploy and check.
+- [ ] Tests and phone/tablet/desktop interruption checks.

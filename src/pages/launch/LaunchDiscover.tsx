@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import rhythmIllustration from '@/assets/rhythm-follow-through.png.asset.json';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowDown, CalendarDays, Bell } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Bell, Check } from 'lucide-react';
 import {
   buildBaseline,
   buildDiscoveryExample,
@@ -58,7 +57,7 @@ export default function LaunchDiscover() {
 
   return (
     <main className="launch-theme min-h-[100dvh] bg-launch-paper px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
-      <div className="mx-auto max-w-md">
+      <div className={`mx-auto ${done ? 'max-w-2xl' : 'max-w-md'}`}>
         <div className="mb-6 flex items-center justify-between gap-3">
           <button onClick={goBack} className="flex min-h-11 items-center gap-1 font-worksans text-sm font-semibold text-launch-ink" aria-label="Back">
             <ArrowLeft className="h-4 w-4" /> Back
@@ -83,20 +82,31 @@ export default function LaunchDiscover() {
 
         {baseline && (
           <>
-            <h1 className="font-serif text-3xl text-launch-ink-deep">Remember what was agreed. Know what to do next.</h1>
-            <p className="mt-2 font-worksans text-base text-launch-ink">MyRhythm keeps the conversation, next step and reminder together. You stay in control.</p>
+            <h1 className="font-serif text-3xl text-launch-ink-deep">See what you agreed to do and why.</h1>
             {example && (
-              <section aria-label="A conversation becomes a reminder" className="launch-card launch-accent-time mt-5 overflow-hidden p-5">
-                <p className="font-worksans text-sm font-semibold text-launch-ink">Made-up example</p>
-                <p className="mt-2 font-serif text-xl leading-snug text-launch-ink-deep">“{example.quote}”</p>
-                <img src={rhythmIllustration.url} alt="Conversation, diary, reminder." width={2160} height={720} className="mx-auto mt-3 h-auto w-full max-w-xs" />
-                <div className="my-3 flex items-center justify-center gap-2 font-worksans text-sm text-launch-ink"><ArrowDown className="h-4 w-4" aria-hidden="true" />With MyRhythm</div>
-                <div className="rounded-lg border border-launch-teal/30 bg-launch-teal/5 p-4 font-worksans text-base text-launch-ink-deep">
-                  <p className="font-semibold">{example.step}</p>
-                  <p className="mt-3 flex items-center gap-2"><CalendarDays className="h-5 w-5 shrink-0 text-launch-teal" aria-hidden="true" />Friday, {example.time} · suggested</p>
-                  <p className="mt-2 flex items-center gap-2"><Bell className="h-5 w-5 shrink-0 text-launch-teal" aria-hidden="true" />Reminder 10 minutes before</p>
+              <section aria-label="A calendar alert and MyRhythm" className="mt-5">
+                <p className="mb-3 font-worksans text-sm text-launch-ink">Made-up example</p>
+                <div className="grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
+                  <div className="rounded-xl border border-border bg-muted p-5 font-worksans text-muted-foreground">
+                    <h2 className="text-base font-semibold">A calendar alert</h2>
+                    <p className="mt-5 flex items-center gap-2"><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />Friday, {example.time}</p>
+                    <p className="mt-2 text-lg font-medium">{example.calendarTitle}</p>
+                  </div>
+                  <div className="launch-card launch-accent-time p-5 font-worksans">
+                    <h2 className="flex items-center gap-2 text-base font-semibold text-launch-teal"><Bell className="h-5 w-5" aria-hidden="true" />MyRhythm</h2>
+                    <p className="mt-4 text-base text-launch-ink">It's time · Friday {example.time}</p>
+                    <p className="mt-2 text-xl font-semibold leading-snug text-launch-ink-deep">{example.purpose}</p>
+                    <p className="mt-3 text-base leading-relaxed text-launch-ink">You spoke with {example.spokeWith} on Tuesday:</p>
+                    <blockquote className="mt-1 text-base leading-relaxed text-launch-ink-deep">“{example.spokenWords}”</blockquote>
+                    <div aria-label="Example choices, not interactive" className="mt-4 flex flex-wrap gap-2 text-base font-semibold">
+                      <span className="flex min-h-14 items-center gap-1 rounded-md bg-primary px-3 text-primary-foreground"><Check className="h-4 w-4" aria-hidden="true" />Done</span>
+                      <span className="flex min-h-14 items-center rounded-md border border-launch-teal/30 px-3 text-launch-ink-deep">Later</span>
+                      <span className="flex min-h-14 items-center rounded-md border border-border px-3 text-launch-ink-deep">Not today</span>
+                    </div>
+                    <p className="mt-3 text-base leading-relaxed text-launch-ink">Done, later or not today. You choose.</p>
+                  </div>
                 </div>
-                <p className="mt-3 font-worksans text-sm leading-relaxed text-launch-ink">Example only. Nothing is added or sent.</p>
+                <p className="mt-3 font-worksans text-sm leading-relaxed text-launch-ink">Made-up example. Nothing is added or sent.</p>
               </section>
             )}
             <p className="mt-4 font-worksans text-base text-launch-ink">{plan === 'member' ? 'Founding Member: £10 a month for life, first payment at the card step.' : '£0 today. Free for 14 days, then £10 a month. Cancel any time in Profile.'}</p>

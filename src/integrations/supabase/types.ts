@@ -4032,6 +4032,7 @@ export type Database = {
         Args: { p_code: string; p_user_id: string }
         Returns: boolean
       }
+      verify_reminder_scheduler: { Args: { p_token: string }; Returns: boolean }
       withdraw_research_consent: {
         Args: Record<PropertyKey, never>
         Returns: boolean

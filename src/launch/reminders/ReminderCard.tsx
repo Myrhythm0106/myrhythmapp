@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { useReminderEngine } from './useReminderEngine';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { ReminderOrigin } from './ReminderOrigin';
 
 const HEAD = { prep: 'Getting ready', due: "It's time", followup: 'Did this happen?' } as const;
 
@@ -33,6 +34,7 @@ export function ReminderCard() {
         </div>
         <Button variant="ghost" size="icon" className="min-h-14 min-w-14" aria-label="Close for now" onClick={() => markShown(item.id, stage)}><X className="h-5 w-5" /></Button>
       </div>
+      {item.extracted_action_id && <ReminderOrigin key={item.extracted_action_id} actionId={item.extracted_action_id} />}
       <div className="mt-3 flex flex-wrap gap-2">
         {stage === 'prep' ? (
           <Button variant="action" className="min-h-14 text-base" onClick={() => answer('ready', "Ready. MyRhythm reminds you when it's time.")}>I'm ready</Button>

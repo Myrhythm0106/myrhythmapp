@@ -12,10 +12,11 @@ export interface ReminderItem extends StageEvent {
   id: string;
   title: string;
   description?: string | null;
+  extracted_action_id?: string | null;
   watchers?: string[] | null;
 }
 
-const COLS = 'id,title,description,date,time,status,watchers,reminder_level,reminder_status,snoozed_until,prep_sent_at,due_sent_at,followup_sent_at';
+const COLS = 'id,title,description,extracted_action_id,date,time,status,watchers,reminder_level,reminder_status,snoozed_until,prep_sent_at,due_sent_at,followup_sent_at';
 
 export function useReminderEngine() {
   const { user } = useAuth();
