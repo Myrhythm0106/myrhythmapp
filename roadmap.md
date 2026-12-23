@@ -1,5 +1,10 @@
 # MyRhythm — task roadmap
 
+## Immediate preview clarity (23 Dec 2026)
+- [x] Remove the long explainer and practice task; show one spoken commitment, one suggested time and one reminder.
+- [x] Put the clear account/trial action before optional written detail, with terms and next step visible.
+- [x] Phone/tablet/desktop browser checks pass for both offers, illustration load, folded written detail, refresh, Privacy, Back, Start over and registration handoff; 42 relevant tests pass and app checks are clean.
+
 ## Relief and follow-through preview (23 Dec 2026)
 - [x] Lead with one concrete fictional commitment, suggested time and reminder, tailored to all three answers.
 - [x] Add optional preview-only completion and Undo; keep written blueprint and remove the duplicate example.
