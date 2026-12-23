@@ -14,30 +14,32 @@ That is the one idea every reminder should show at a glance, starting with the p
 
 ## What changes
 
-### 1. The preview shows a MyRhythm reminder, not a calendar entry
+### 1. The preview shows the difference at first glance
 
-Replace the time and "Reminder 10 minutes before" lines with one made-up reminder, drawn the way it appears in the app:
+The example becomes a side-by-side contrast, so nobody has to read to see it. A faded, plain calendar alert sits next to (on a phone, above) a full-colour MyRhythm reminder for the same moment.
 
 ```text
-Made-up example
-"Call the clinic on Friday."
+Remember what you promised, not only when.
 
-            With MyRhythm
+ A CALENDAR                 MYRHYTHM
+ (grey, faded)              (white card, teal line, full colour)
 
-  It's time · Friday 13:00
-  Call the clinic
-  You agreed this on Tuesday with the clinic nurse.
-  Have ready: your appointment letter.
+ 13:00                      It's time · Friday 13:00
+ Call clinic                Call the clinic about your results
+                            You promised the nurse on Tuesday:
+                            "I'll call on Friday."
 
-  [ Done ]   [ Later ]   [ Not today ]
+                            [ Done ]  [ Later ]  [ Not today ]
 
-  It stays here until you answer. No nagging.
+ Gone once dismissed.       Stays until you answer.
 ```
 
-- One line above the example: "A calendar tells you when. MyRhythm reminds you what you agreed and what to do next."
-- The step, who it was agreed with and the "Have ready" line follow the chosen starting path (seven paths); the time follows the chosen best time of day.
-- The three answers are shown for recognition only; nothing to try or work out. "Example only. Nothing is added or sent." stays.
-- The button, price line and folded "Read your blueprint" stay exactly as they are.
+- Headline changes to "Remember what you promised, not only when." No other explanation above the example.
+- The calendar side is deliberately bare: a time and two words. The MyRhythm side carries the three things a calendar cannot: what the step is for, who it was promised to and in which words, and simple answers.
+- One closing contrast under each side: "Gone once dismissed." against "Stays until you answer."
+- The step, the person and the quoted words follow the chosen starting path (seven paths); the time follows the chosen best time of day.
+- The answers are shown for recognition only; nothing to try. "Made-up example. Nothing is added or sent." stays.
+- The current illustration and the "Reminder 10 minutes before" line are removed from this card. The button, price line and folded "Read your blueprint" stay exactly as they are.
 
 ### 2. The real reminder card says where the step came from
 
@@ -55,12 +57,12 @@ Rewrite the email so it reads like the card: what the step is, when, which conve
 
 ## Technical details
 
-- `src/launch/onboarding/discovery.ts`: extend `buildDiscoveryExample` with `agreedWith` and `haveReady` per path; update `discovery.test.ts`.
-- `src/pages/launch/LaunchDiscover.tsx`: swap the teal box for a static reminder mock using the same headings as `ReminderCard` (`It's time`), launch tokens, non-interactive answer chips.
+- `src/launch/onboarding/discovery.ts`: extend `buildDiscoveryExample` with `purpose`, `promisedTo` and `spokenWords` per path, plus the bare `calendarTitle`; update `discovery.test.ts`.
+- `src/pages/launch/LaunchDiscover.tsx`: replace the card with a two-column grid (stacked under `sm`): a muted calendar alert and a static reminder mock using the same heading as `ReminderCard` (`It's time`), launch tokens and non-interactive answer chips; remove the illustration import if unused.
 - `src/launch/reminders/useReminderEngine.ts` and `ReminderCard.tsx`: include `extracted_action_id` in the selected columns and reuse the existing action-origin disclosure, which verifies the action-to-meeting link and respects removed transcripts; first step is confirming the engine's column list and that component's props.
 - `supabase/functions/send-scheduled-reminders/index.ts`: replace `getPersonaMessage` with one plain builder, look up the linked conversation title and date, then redeploy. The mark-sent-only-after-delivery rule is untouched.
 - No schema change.
 
 ## Optional ideas
 
-- A "Have ready" line on real reminders, taken from the conversation summary, once the preview wording is agreed.
+- A "Have ready" line on reminders, taken from the conversation summary, once this contrast is agreed.
