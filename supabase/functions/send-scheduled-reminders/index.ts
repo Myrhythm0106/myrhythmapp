@@ -4,7 +4,7 @@ import { buildReminderMessage } from "./reminderMessage.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-reminder-scheduler",
 };
 
 interface ReminderWithEvent {
@@ -89,12 +89,16 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const resendApiKey = Deno.env.get("RESEND_API_KEY");
 
-    // Only the internal scheduler may send reminders for all users.
-    if (!supabaseServiceKey || req.headers.get("Authorization") !== `Bearer ${supabaseServiceKey}`) {
+    const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+    // Only the internal schedule may send reminders for everyone: its private token is checked server-side.
+    const schedulerToken = req.headers.get("x-reminder-scheduler") ?? "";
+    const { data: allowed } = schedulerToken
+      ? await supabase.rpc("verify_reminder_scheduler", { p_token: schedulerToken })
+      : { data: false };
+    if (allowed !== true) {
       return new Response(JSON.stringify({ error: "Unauthorised" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
-
-    const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Fetch all active reminders that haven't been sent
     const { data: reminders, error: remindersError } = await supabase
