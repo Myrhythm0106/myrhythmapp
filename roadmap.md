@@ -281,6 +281,6 @@
 - [ ] Signed-in source disclosure, retained/access-checked original words.
 - [ ] Private reminder email and lock-screen wording; deploy and check.
 - [ ] Tests and phone/tablet/desktop interruption checks.
-- [ ] Make the agreed-and-why context optional on tap, in the preview and the real reminder.
-- [ ] Bring the illustration back to the preview.
+- [x] Make the agreed-and-why context optional on tap, in the preview and the real reminder.
+- [x] Bring the illustration back to the preview.
 - [ ] Scheduler repair: private token for the five-minute reminder check (waiting on approval of the change).

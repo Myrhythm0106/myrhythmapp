@@ -43,3 +43,5 @@
 - The CaptureDock microphone shows on every signed-in page at every screen size, and steps aside only while the daily welcome is open; why: recording is always one tap away, through the one existing recorder and consent, and nothing ever sits over the one way into the day.
 - Daily welcome owns an opaque launch-themed layer above navigation; hide the underlying layout while open, keep its "Start my day" control in an opaque foot that stays on screen at every viewport height, and keep the CaptureDock sheet above both; why: never show or interact with two screens at once, and never leave someone trapped on the welcome with no way into their day.
 - Home renders the executive briefing ("Today, at a glance", the standing line, the next step) before the induction, first-loop and resume cards; why: the day is always the first thing seen, and guidance follows it instead of pushing it off screen.
+
+- Scheduled reminder callbacks use a private Vault-held scheduler token verified by a service-only RPC, never a public key or service-role caller credential; why: only the scheduler may trigger cross-user delivery.

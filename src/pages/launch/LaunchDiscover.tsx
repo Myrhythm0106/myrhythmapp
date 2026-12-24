@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import rhythmIllustration from '@/assets/rhythm-follow-through.png.asset.json';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CalendarDays, Bell, Check } from 'lucide-react';
 import {
@@ -83,23 +84,30 @@ export default function LaunchDiscover() {
         {baseline && (
           <>
             <h1 className="font-serif text-3xl text-launch-ink-deep">See what you agreed to do and why.</h1>
+            <p className="mt-2 font-worksans text-base leading-relaxed text-launch-ink">Less to hold in mind. Your next step is here when you need it.</p>
             {example && (
               <section aria-label="A calendar alert and MyRhythm" className="mt-5">
                 <p className="mb-3 font-worksans text-sm text-launch-ink">Made-up example</p>
                 <div className="grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
-                  <div className="rounded-xl border border-border bg-muted p-5 font-worksans text-muted-foreground">
+                  <div className="rounded-xl border border-border bg-muted/60 p-3 sm:p-5 font-worksans text-muted-foreground">
                     <h2 className="text-base font-semibold">A calendar alert</h2>
-                    <p className="mt-5 flex items-center gap-2"><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />Friday, {example.time}</p>
+                    <p className="mt-2 sm:mt-5 flex items-center gap-2"><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />Friday, {example.time}</p>
                     <p className="mt-2 text-lg font-medium">{example.calendarTitle}</p>
                   </div>
                   <div className="launch-card launch-accent-time p-5 font-worksans">
                     <h2 className="flex items-center gap-2 text-base font-semibold text-launch-teal"><Bell className="h-5 w-5" aria-hidden="true" />MyRhythm</h2>
-                    <p className="mt-4 text-base text-launch-ink">It's time · Friday {example.time}</p>
+                    <img src={rhythmIllustration.url} alt="A conversation, a planned step and a reminder." width={2160} height={720} className="my-3 h-auto w-full rounded-lg" />
+                    <p className="mt-2 text-base text-launch-ink">It's time · Friday {example.time}</p>
                     <p className="mt-2 text-xl font-semibold leading-snug text-launch-ink-deep">{example.purpose}</p>
-                    <p className="mt-3 text-base leading-relaxed text-launch-ink">You spoke with {example.spokeWith} on Tuesday:</p>
-                    <blockquote className="mt-1 text-base leading-relaxed text-launch-ink-deep">“{example.spokenWords}”</blockquote>
+                    <details className="mt-2 border-b border-launch-teal/20 pb-1">
+                      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-launch-teal">What was agreed? <span aria-hidden="true">＋</span></summary>
+                      <div role="region" aria-label="Example agreement" className="pb-3">
+                        <p className="text-base leading-relaxed text-launch-ink">You spoke with {example.spokeWith} on Tuesday:</p>
+                        <blockquote className="mt-1 text-base leading-relaxed text-launch-ink-deep">“{example.spokenWords}”</blockquote>
+                      </div>
+                    </details>
                     <div aria-label="Example choices, not interactive" className="mt-4 flex flex-wrap gap-2 text-base font-semibold">
-                      <span className="flex min-h-14 items-center gap-1 rounded-md bg-primary px-3 text-primary-foreground"><Check className="h-4 w-4" aria-hidden="true" />Done</span>
+                      <span className="flex min-h-14 items-center gap-1 rounded-md bg-launch-ink px-3 text-primary-foreground"><Check className="h-4 w-4" aria-hidden="true" />Done</span>
                       <span className="flex min-h-14 items-center rounded-md border border-launch-teal/30 px-3 text-launch-ink-deep">Later</span>
                       <span className="flex min-h-14 items-center rounded-md border border-border px-3 text-launch-ink-deep">Not today</span>
                     </div>
