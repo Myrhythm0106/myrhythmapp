@@ -4,6 +4,21 @@
 
 Keep the instant contrast, but make its personal benefit clear: less to hold in mind, a next step that is ready to return to, and control over what happens next. Do not add another feature, exercise or explanatory section.
 
+## Strategic scope and audience validation
+
+This plan improves the memory-to-follow-through experience, not every brain-health, recovery or educational need. It is not a treatment plan or evidence of clinical benefit. Prioritise dependable reminders, immediate clarity and user control ahead of further polish or feature expansion.
+
+Include all four requested groups in the usability checks:
+
+| Group | Scenario | What to observe |
+|---|---|---|
+| Rebuilding after brain injury | Return to a clinic agreement after an interruption | The person identifies the next step and finds optional original words without reconstructing the conversation |
+| Memory challenges | Revisit an unfamiliar diary action | The person understands its purpose and source, and does not need to repeat saved answers |
+| Stress or overwhelm | Decide not to do a planned action today | The person can change the plan without pressure, confusion or losing the action |
+| Students and learners | Follow through on a tutorial or coursework agreement | The person recognises the study task, its timing and optional support |
+
+Use concrete, recognisable scenarios, not claims that a condition improves. Observe confusion, effort and the ability to resume as well as task completion. Report findings by group; do not generalise one person's success to everyone. Real-user sessions wait on participants the owner arranges and their consent.
+
 ## Refine the preview
 
 1. Keep the user's exact headline: **See what you agreed to do and why.**
@@ -19,7 +34,7 @@ Keep the instant contrast, but make its personal benefit clear: less to hold in 
 - The real reminder keeps the next step and time visible first, with source detail on demand. No transcript text on first view or external alerts.
 - On phones, keep the calendar comparison visually compact so it does not dominate the MyRhythm example or unnecessarily push the next button down. Keep the content and fair contrast, not another explanatory card.
 - Check discovery and source disclosure for clear next steps, readable text, large controls and no lost place after interruption.
-- Validate suitability with people experiencing stress, memory or cognitive challenges before making a claim. Ask them to identify the next step, locate its source, choose what happens next and resume after an interruption without coaching. Record confusion and revise, not only task completion.
+- Validate suitability with people experiencing stress, memory or cognitive challenges, and students or learners, before making a claim. Ask them to identify the next step, locate its source, choose what happens next and resume after an interruption without coaching. Record confusion and revise, not only task completion.
 
 ## Finish the approved reminder work
 
@@ -48,4 +63,4 @@ The reminder sender was deployed with a service-role-only check, but the existin
 - Both offers, refresh, Privacy return, Back and Start over still work.
 - Invalid scheduler calls fail, authorised scheduler calls succeed, and no private conversation context appears in external alerts.
 - Report separately what is verified by tests, what is checked in the browser and what still needs a real account or device.
-- Do not claim suitability for cognitive challenges until the user-observation checks have happened.
+- Do not claim suitability for cognitive challenges until the user-observation checks have happened; include students and learners and report each group separately.
