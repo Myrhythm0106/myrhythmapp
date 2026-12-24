@@ -277,10 +277,16 @@
 - [ ] Signed-in Home check: user-managed authentication cannot provide a sandbox session.
 
 ## Memory-friendly reminder contrast (23 Dec 2026)
-- [ ] Seven-path preview contrast, agreed wording and optional written blueprint.
-- [ ] Signed-in source disclosure, retained/access-checked original words.
-- [ ] Private reminder email and lock-screen wording; deploy and check.
-- [ ] Tests and phone/tablet/desktop interruption checks.
+- [x] Seven-path preview contrast, agreed wording, optional written blueprint and purposeful illustration.
+- [x] Source-disclosure code and tests for retained, removed, inaccessible and ambiguous original words.
+- [ ] Signed-in reminder-card check: no sandbox sign-in session available for this user-managed project.
+- [x] Private reminder email and lock-screen wording; 74 relevant tests pass, sender deployed, invalid scheduler calls refused.
+- [ ] Real-device and email delivery checks: wait on scheduler repair and a consenting test user.
+- [x] Both offers checked at 390×844, 837×555 and 1280×1800: image loads, quote folded/open/closed, refresh, Privacy, Back, offer handoff and Start over.
 - [x] Make the agreed-and-why context optional on tap, in the preview and the real reminder.
 - [x] Bring the illustration back to the preview.
-- [ ] Scheduler repair: private token for the five-minute reminder check (waiting on approval of the change).
+- [ ] Scheduler repair: blocked by ownership of the existing job; requires an authorised owner to update it. Secret preparation did not execute.
+
+- [x] Give the illustration purpose: label its conversation, next-step and follow-through stages, directly above the personal example.
+
+- [ ] Four-group usability observations: wait on owner-arranged participants and consent; no claim of cognitive or clinical suitability.

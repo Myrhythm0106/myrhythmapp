@@ -96,11 +96,18 @@ export default function LaunchDiscover() {
                   </div>
                   <div className="launch-card launch-accent-time p-5 font-worksans">
                     <h2 className="flex items-center gap-2 text-base font-semibold text-launch-teal"><Bell className="h-5 w-5" aria-hidden="true" />MyRhythm</h2>
-                    <img src={rhythmIllustration.url} alt="A conversation, a planned step and a reminder." width={2160} height={720} className="my-3 h-auto w-full rounded-lg" />
+                    <figure aria-label="From your conversation to follow-through" className="my-3 rounded-lg border border-launch-teal/15 bg-launch-teal/5 px-2 pb-3">
+                      <img src={rhythmIllustration.url} alt="A conversation, a planned step and a reminder." width={2160} height={720} className="h-auto w-full rounded-lg" />
+                      <figcaption className="grid grid-cols-3 gap-2 text-center text-base font-semibold leading-snug">
+                        <span className="text-launch-ink">What was said</span>
+                        <span className="text-launch-ember">What's next</span>
+                        <span className="text-launch-teal">Follow-through</span>
+                      </figcaption>
+                    </figure>
                     <p className="mt-2 text-base text-launch-ink">It's time · Friday {example.time}</p>
                     <p className="mt-2 text-xl font-semibold leading-snug text-launch-ink-deep">{example.purpose}</p>
                     <details className="mt-2 border-b border-launch-teal/20 pb-1">
-                      <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-launch-teal">What was agreed? <span aria-hidden="true">＋</span></summary>
+                      <summary aria-label="What was agreed?" className="flex min-h-14 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-launch-teal">What was agreed? <span aria-hidden="true">＋</span></summary>
                       <div role="region" aria-label="Example agreement" className="pb-3">
                         <p className="text-base leading-relaxed text-launch-ink">You spoke with {example.spokeWith} on Tuesday:</p>
                         <blockquote className="mt-1 text-base leading-relaxed text-launch-ink-deep">“{example.spokenWords}”</blockquote>
