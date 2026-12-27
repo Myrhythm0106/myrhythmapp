@@ -30,6 +30,7 @@ import confirmImg from '@/assets/step-confirm-review.jpg';
 import scheduleImg from '@/assets/step-schedule-balance.jpg';
 import communityImg from '@/assets/step-community-circle.jpg';
 import { LANDING_AUDIENCES } from '@/launch/persona/journeyCopy';
+import { LaunchConnectedPreview } from '@/components/launch/LaunchConnectedPreview';
 
 type Chapter = {
   number: string;
@@ -413,25 +414,6 @@ export function MVPCore4C() {
                     <button onClick={handleAuthAction} className="min-h-11 font-bold text-launch-teal underline underline-offset-4">Not you? Sign out</button>
                   </p>
                 )}
-                <div className="mt-8">
-                  <p className="font-worksans text-xs font-bold uppercase text-launch-teal">How MyRhythm carries it for you</p>
-                  <ol className="mt-3 grid gap-3 md:grid-cols-3">
-                    {[
-                      ['01 · Discreet capture', 'Listens with discretion', 'Tap once on your phone or watch when an appointment or conversation starts. Nothing records secretly; you stay in control.'],
-                      ['02 · Clear extraction', 'Pulls out what was promised', 'Not just what was said: the commitments, dates and who owns what, in a clean, searchable summary and spreadsheet.'],
-                      ['03 · Calm follow-through', 'Carries it to done', 'Places each commitment in your diary at a time that suits your energy, prompts you gently until it is done, and lets your Support Circle know you followed through, only if you choose.'],
-                    ].map(([tag, title, body]) => (
-                      <li key={tag} className="rounded-md border border-launch-gold/40 bg-launch-ivory/90 p-4 backdrop-blur">
-                        <p className="font-worksans text-xs font-bold uppercase text-launch-ink-deep/60">{tag}</p>
-                        <p className="mt-1 font-instrument text-xl text-launch-ink-deep">{title}</p>
-                        <p className="mt-1 font-worksans text-sm leading-6 text-launch-ink-deep/80">{body}</p>
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="mt-4 max-w-2xl font-worksans text-sm italic leading-6 text-launch-ink-deep/75">
-                    Essential for concussion, brain injury, stroke, ADHD and memory recovery. Loved by busy professionals, overwhelmed carers, and anyone who refuses to drop the ball.
-                  </p>
-                </div>
               </div>
             </motion.div>
           </div>
@@ -441,6 +423,10 @@ export function MVPCore4C() {
             <ArrowDown className="h-5 w-5 animate-bounce motion-reduce:animate-none" />
           </div>
         </section>
+
+        <div className="border-b border-launch-gold/30 bg-launch-paper px-5 py-10 md:px-8 md:py-16">
+          <div className="mx-auto max-w-3xl"><LaunchConnectedPreview /></div>
+        </div>
 
         <section aria-labelledby="audience-heading" className="border-b border-launch-gold/30 bg-launch-ivory py-14 md:py-18">
           <div className="mx-auto max-w-6xl px-5 md:px-8">

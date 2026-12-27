@@ -17,6 +17,7 @@ import {
   type DiscoveryDraft,
 } from '@/launch/onboarding/discovery';
 import { planFromSearch, saveStartPlan, firstChargeLabel, type StartPlan } from '@/launch/onboarding/startPlan';
+import { LaunchConnectedPreview } from '@/components/launch/LaunchConnectedPreview';
 
 const QUESTIONS = ['What brings you to MyRhythm?', 'When do you usually have most energy?', 'What slips most often?'];
 const WHY = [
@@ -226,7 +227,13 @@ export default function LaunchDiscover() {
           <>
             <h1 className="font-serif text-3xl text-launch-ink-deep">See what you agreed to do and why.</h1>
             <p className="mt-2 font-worksans text-base leading-relaxed text-launch-ink">Less to hold in mind. Your next step is here when you need it.</p>
-            {example && <SampleReminder key={`${path}-${focus}-${slip}`} example={example} />}
+            {example && <>
+              <div className="mt-6"><LaunchConnectedPreview example={example} /></div>
+              <details className="mt-4 rounded-lg border border-launch-gold/30 bg-white px-4">
+                <summary className="flex min-h-14 cursor-pointer items-center font-worksans text-base font-semibold text-launch-teal">Try your reminder</summary>
+                <SampleReminder key={`${path}-${focus}-${slip}`} example={example} />
+              </details>
+            </>}
 
             <fieldset className="mt-6">
               <legend className="mb-2 font-worksans text-base font-semibold text-launch-ink-deep">How you start</legend>

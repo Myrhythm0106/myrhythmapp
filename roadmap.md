@@ -1,5 +1,10 @@
 # MyRhythm — task roadmap
 
+## Connected value preview (27 Dec 2026)
+- [x] Connect record, summary, schedule, follow-through and optional Circle in one fictional interactive thread.
+- [x] Add Clinic, Work and Family on landing; discovery uses the existing answer-specific example.
+- [x] Phone (390×844) and desktop (1280×1800): all three examples, five stages, optional context, schedule/done Undo, Circle off/on, tailored discovery, refresh and Founding handoff passed; 224 existing tests and app checks passed.
+
 ## Acting on the external verdict (27 Dec 2026)
 - [x] Preview you can answer: live Done / Later / Not today with Undo and a sample Today; examples follow path and what slips.
 - [x] Energy question adds It varies and Choose later, with no assumed time window.

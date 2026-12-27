@@ -1,0 +1,70 @@
+import React, { useState } from 'react';
+import { Mic, FileText, CalendarDays, Check, Users, ArrowRight, ArrowLeft } from 'lucide-react';
+import rhythmIllustration from '@/assets/rhythm-follow-through.png.asset.json';
+
+type Example = { purpose: string; spokenWords: string; spokeWith: string; time: string };
+const EXAMPLES: Record<string, Example> = {
+  Clinic: { purpose: 'Call the clinic to confirm your appointment', spokenWords: 'Please call on Friday to confirm your appointment.', spokeWith: 'the nurse', time: '10:00' },
+  Work: { purpose: 'Send the handover note to your manager', spokenWords: 'Please send the handover note on Friday.', spokeWith: 'your manager', time: '10:00' },
+  Family: { purpose: 'Confirm the family plans for the weekend', spokenWords: 'Let’s confirm our weekend plans on Friday.', spokeWith: 'your family', time: '10:00' },
+};
+const STAGES = [
+  { name: 'Record', icon: Mic, accent: 'act' },
+  { name: 'Summarise', icon: FileText, accent: 'act' },
+  { name: 'Schedule', icon: CalendarDays, accent: 'time' },
+  { name: 'Follow through', icon: Check, accent: 'done' },
+  { name: 'Support Circle', icon: Users, accent: 'people' },
+];
+
+/** Public fictional demo only. No recording, diary writes or messages. */
+function Thread({ example }: { example: Example }) {
+  const [stage, setStage] = useState(0);
+  const [scheduled, setScheduled] = useState(false);
+  const [done, setDone] = useState(false);
+  const [shared, setShared] = useState(false);
+  const current = STAGES[stage];
+  const button = 'min-h-14 rounded-md px-4 py-3 text-base font-semibold';
+  return <>
+    <ol aria-label="Five connected steps" className="mb-4 grid grid-cols-5 gap-1 sm:gap-2">
+      {STAGES.map(({ name, icon: Icon }, i) => <li key={name}>
+        <button type="button" aria-label={`${i + 1}. ${name}`} aria-current={stage === i ? 'step' : undefined} onClick={() => setStage(i)} className={`flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-lg border px-1 py-2 ${stage === i ? 'border-launch-teal bg-launch-teal/5 text-launch-ink-deep' : 'border-launch-gold/30 bg-white text-launch-ink'}`}>
+          <span className="flex items-center gap-1 text-base"><span>{i + 1}</span><Icon className="h-5 w-5" aria-hidden="true" /></span>
+          <span className="text-base leading-snug sm:hidden">{['Record', 'Notes', 'Diary', 'Done', 'Circle'][i]}</span>
+          <span className="hidden text-base leading-snug sm:block">{name}</span>
+        </button>
+      </li>)}
+    </ol>
+    <div className={`launch-card launch-accent-${current.accent} p-5 sm:p-6`}>
+      <p className="text-base font-semibold text-launch-teal">{stage + 1} of 5 · {current.name}</p>
+      <h3 className="mt-2 text-xl font-semibold leading-snug text-launch-ink-deep">{stage === 0 ? 'The conversation is your starting point.' : example.purpose}</h3>
+      <div className="mt-3 text-base leading-relaxed text-launch-ink">
+        {stage === 0 && <><p>You speak with {example.spokeWith} on Tuesday.</p><blockquote className="mt-3 border-l-2 border-launch-gold pl-4 text-lg text-launch-ink-deep">“{example.spokenWords}”</blockquote><p className="mt-3">In the app, record with everyone’s permission. This example uses no microphone.</p></>}
+        {stage === 1 && <><p>A clear summary brings the agreement and next step together.</p><p className="mt-3 rounded-lg bg-launch-paper p-3 font-semibold">Agreed step · {example.purpose}. Friday.</p><p className="mt-3">Check it before choosing what goes into your day.</p></>}
+        {stage === 2 && <><p className="text-lg font-semibold text-launch-teal">Friday · {example.time}</p><p className="mt-2">A sample suggested time. In the app, you can change it or leave the step unscheduled.</p><p role="status" className="mt-3 font-semibold">{scheduled ? 'Added to the sample diary.' : 'Nothing enters your diary until you choose.'}</p></>}
+        {stage === 3 && <><p className="font-semibold text-launch-teal">{done ? 'Done. That step is closed.' : `Friday · ${example.time} · Your next step`}</p><p className="mt-2">Done, later or not today. You choose.</p><details className="mt-3 border-t border-launch-gold/30"><summary className="flex min-h-14 cursor-pointer items-center font-semibold text-launch-teal">What was agreed?</summary><blockquote className="pb-3">“{example.spokenWords}”</blockquote></details></>}
+        {stage === 4 && <><p>No one walks alone. You decide whether anyone joins your follow-through.</p><button type="button" aria-pressed={shared} onClick={() => setShared(!shared)} className={`${button} mt-3 w-full border border-launch-gold/50 text-left`}>{shared ? 'Sample sharing: On' : 'Sample sharing: Off'}</button><p role="status" className="mt-3">{shared ? done ? 'Sample Circle view: this step is done.' : 'Sample Circle view: this step is still open.' : 'Only you see this step.'}</p><p className="mt-2">This sends nothing. In the app, choose each person’s access and take it back any time.</p></>}
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        {stage > 0 && <button type="button" onClick={() => setStage(stage - 1)} className={`${button} flex items-center gap-1 border border-launch-gold/40 text-launch-ink`}><ArrowLeft className="h-4 w-4" aria-hidden="true" />Back</button>}
+        {stage === 2 && !scheduled ? <button type="button" onClick={() => { setScheduled(true); setStage(3); }} className={`${button} bg-brand-orange-500 text-white`}>Add sample step</button> : stage === 3 && !done ? <button type="button" onClick={() => setDone(true)} className={`${button} bg-brand-orange-500 text-white`}>Mark sample done</button> : stage < 4 && <button type="button" onClick={() => setStage(stage + 1)} className={`${button} flex items-center gap-2 bg-brand-orange-500 text-white`}>{stage === 0 ? 'See the summary' : stage === 1 ? 'Choose a time' : stage === 2 ? 'See the reminder' : 'See the Circle'}<ArrowRight className="h-4 w-4" aria-hidden="true" /></button>}
+        {stage === 2 && scheduled && <button type="button" onClick={() => setScheduled(false)} className={`${button} text-launch-teal underline`}>Undo schedule</button>}
+        {stage === 3 && done && <button type="button" onClick={() => setDone(false)} className={`${button} text-launch-teal underline`}>Undo done</button>}
+      </div>
+    </div>
+  </>;
+}
+
+export function LaunchConnectedPreview({ example }: { example?: Example }) {
+  const [category, setCategory] = useState('Clinic');
+  return <section aria-label="One conversation, connected" className="font-worksans">
+    <h2 className="font-instrument text-3xl leading-tight text-launch-ink-deep sm:text-4xl">One conversation. Connected all the way through.</h2>
+    <p className="mt-3 text-base leading-relaxed text-launch-ink">Record it. See the summary. Choose a time. Follow through. Include someone you trust, if you want.</p>
+    <figure className="my-4">
+      <img src={rhythmIllustration.url} alt="A conversation becomes a planned next step and follow-through." width={2160} height={720} className="mx-auto h-auto max-h-44 w-full object-contain" />
+      <figcaption className="text-center text-base font-semibold text-launch-ink">The same agreement, from what was said to what gets done.</figcaption>
+    </figure>
+    {!example && <div role="group" aria-label="Choose a conversation" className="mb-4 grid grid-cols-3 gap-2">{Object.keys(EXAMPLES).map(name => <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)} className={`min-h-14 rounded-lg border-2 px-3 py-2 text-base font-semibold ${category === name ? 'border-launch-teal bg-white text-launch-ink-deep' : 'border-launch-gold/30 text-launch-ink'}`}>{name}</button>)}</div>}
+    <Thread key={example ? example.purpose : category} example={example ?? EXAMPLES[category]} />
+    <p className="mt-3 text-base leading-relaxed text-launch-ink">Fictional preview. Nothing is recorded, added to your diary or sent.</p>
+  </section>;
+}
