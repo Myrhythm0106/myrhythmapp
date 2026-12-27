@@ -5,6 +5,7 @@ import { ArrowLeft, CalendarDays, Bell, Check } from 'lucide-react';
 import {
   buildBaseline,
   buildDiscoveryExample,
+  laterTimes,
   DISCOVERY_PATHS,
   DISCOVERY_FOCUS,
   DISCOVERY_SLIPS,
@@ -15,9 +16,14 @@ import {
   saveDiscoveryDraft,
   type DiscoveryDraft,
 } from '@/launch/onboarding/discovery';
-import { planFromSearch, saveStartPlan } from '@/launch/onboarding/startPlan';
+import { planFromSearch, saveStartPlan, firstChargeLabel, type StartPlan } from '@/launch/onboarding/startPlan';
 
 const QUESTIONS = ['What brings you to MyRhythm?', 'When do you usually have most energy?', 'What slips most often?'];
+const WHY = [
+  'So the example you see next fits your life. It does not limit what you can use.',
+  'So MyRhythm can suggest times that suit you. You always pick the final time.',
+  'So the example shows the help that matters most to you.',
+];
 
 function Choice({ label, onClick }: { label: string; onClick: () => void }) {
   return (
@@ -27,16 +33,130 @@ function Choice({ label, onClick }: { label: string; onClick: () => void }) {
   );
 }
 
+type Example = ReturnType<typeof buildDiscoveryExample>;
+interface Sample { status: 'open' | 'done' | 'notToday'; time: string }
+
+/** A made-up reminder the visitor can answer. Device-only: nothing is saved, added or sent. */
+function SampleReminder({ example }: { example: Example }) {
+  const [sample, setSample] = useState<Sample>({ status: 'open', time: example.time });
+  const [before, setBefore] = useState<Sample | null>(null);
+  const [picking, setPicking] = useState(false);
+  const [owner, setOwner] = useState(0);
+  const change = (next: Sample) => { setBefore(sample); setSample(next); setPicking(false); };
+  const undo = () => { if (before) setSample(before); setBefore(null); };
+  const { status, time } = sample;
+  const message = !before ? '' : status === 'done' ? 'Done. That one is closed.' : status === 'notToday' ? 'Moved to tomorrow. Nothing is lost.' : `Moved to Friday ${time}.`;
+  const secondary = 'flex min-h-14 items-center rounded-md border px-4 text-launch-ink-deep';
+
+  return (
+    <section aria-label="A calendar alert and MyRhythm" className="mt-5">
+      <p className="mb-3 font-worksans text-sm text-launch-ink">Made-up example. Tap the answers to try it.</p>
+      <div className="grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
+        <div className="rounded-xl border border-border bg-muted/60 p-3 font-worksans text-muted-foreground sm:p-5">
+          <h2 className="text-base font-semibold">A calendar alert</h2>
+          <p className="mt-2 flex items-center gap-2 sm:mt-5"><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />Friday, {example.time}</p>
+          <p className="mt-2 text-lg font-medium">{example.calendarTitle}</p>
+        </div>
+        <div className="launch-card launch-accent-time p-5 font-worksans">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-launch-teal"><Bell className="h-5 w-5" aria-hidden="true" />MyRhythm</h2>
+          <figure aria-label="From your conversation to follow-through" className="my-3 rounded-lg border border-launch-teal/15 bg-launch-teal/5 px-2 pb-3">
+            <img src={rhythmIllustration.url} alt="A conversation, a planned step and a reminder." width={2160} height={720} className="h-auto w-full rounded-lg" />
+            <figcaption className="grid grid-cols-3 gap-2 text-center text-base font-semibold leading-snug">
+              <span className="text-launch-ink">What was said</span>
+              <span className="text-launch-ember">What's next</span>
+              <span className="text-launch-teal">Follow-through</span>
+            </figcaption>
+          </figure>
+          <p className="mt-2 text-base text-launch-ink">
+            {status === 'done' ? 'Done' : status === 'notToday' ? `Tomorrow · ${time}` : `${example.started ? 'Pick up where you left off' : "It's time"} · Friday ${time}`}
+          </p>
+          <p className={`mt-2 text-xl font-semibold leading-snug text-launch-ink-deep ${status === 'done' ? 'line-through opacity-70' : ''}`}>{example.purpose}</p>
+          {example.detail && <p className="mt-2 text-base leading-relaxed text-launch-ink">{example.detail}</p>}
+          {example.youPickTime && status === 'open' && <p className="mt-2 text-base leading-relaxed text-launch-ink">A sample time. You pick the time that suits the day.</p>}
+          {example.owners && (
+            <p className="mt-2 flex flex-wrap items-center gap-x-3 text-base text-launch-ink">
+              <span>Owner: <span className="font-semibold text-launch-ink-deep">{example.owners[owner]}</span></span>
+              <button type="button" onClick={() => setOwner(owner ? 0 : 1)} className="min-h-11 font-semibold text-launch-teal underline underline-offset-4">Change owner</button>
+            </p>
+          )}
+          {example.canWait && (
+            <details className="mt-2 border-b border-launch-teal/20 pb-1">
+              <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-launch-teal">These can wait ({example.canWait.length}) <span aria-hidden="true">＋</span></summary>
+              <ul className="list-disc space-y-1 pb-3 pl-5 text-base leading-relaxed text-launch-ink">
+                {example.canWait.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </details>
+          )}
+          <details className="mt-2 border-b border-launch-teal/20 pb-1">
+            <summary aria-label="What was agreed?" className="flex min-h-14 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-launch-teal">What was agreed? <span aria-hidden="true">＋</span></summary>
+            <div role="region" aria-label="Example agreement" className="pb-3">
+              <p className="text-base leading-relaxed text-launch-ink">You spoke with {example.spokeWith} on Tuesday:</p>
+              <blockquote className="mt-1 text-base leading-relaxed text-launch-ink-deep">“{example.spokenWords}”</blockquote>
+              {example.ready && <p className="mt-2 text-base leading-relaxed text-launch-ink">{example.ready}</p>}
+            </div>
+          </details>
+          {example.supporterView && (
+            <details className="mt-2 border-b border-launch-teal/20 pb-1">
+              <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-launch-teal">What you see as a supporter <span aria-hidden="true">＋</span></summary>
+              <ul className="list-disc space-y-1 pb-3 pl-5 text-base leading-relaxed text-launch-ink">
+                {example.supporterView.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </details>
+          )}
+
+          {status === 'open' && !picking && (
+            <div role="group" aria-label="Answer the example reminder" className="mt-4 flex flex-wrap gap-2 text-base font-semibold">
+              <button type="button" onClick={() => change({ status: 'done', time })} className="flex min-h-14 items-center gap-1 rounded-md bg-launch-ink px-4 text-primary-foreground"><Check className="h-4 w-4" aria-hidden="true" />Done</button>
+              <button type="button" onClick={() => setPicking(true)} className={`${secondary} border-launch-teal/30`}>Later</button>
+              <button type="button" onClick={() => change({ status: 'notToday', time })} className={`${secondary} border-border`}>Not today</button>
+            </div>
+          )}
+          {picking && (
+            <div role="group" aria-label="Choose a later time" className="mt-4 flex flex-wrap gap-2 text-base font-semibold">
+              {laterTimes(time).map(t => <button key={t} type="button" onClick={() => change({ status: 'open', time: t })} className={`${secondary} border-launch-teal/30`}>Friday {t}</button>)}
+              <button type="button" onClick={() => setPicking(false)} className="min-h-14 px-2 text-launch-ink underline underline-offset-4">Keep {time}</button>
+            </div>
+          )}
+          <p role="status" className="mt-3 flex min-h-11 flex-wrap items-center gap-x-3 text-base leading-relaxed text-launch-ink">
+            {message || 'Done, later or not today. You choose.'}
+            {before && <button type="button" onClick={undo} className="min-h-11 font-semibold text-launch-teal underline underline-offset-4">Undo</button>}
+          </p>
+        </div>
+      </div>
+
+      <div aria-label="Example Today" className="launch-card launch-accent-done mt-4 p-4 font-worksans">
+        <h2 className="text-base font-semibold text-launch-ink-deep">Your Today</h2>
+        {status === 'notToday' ? (
+          <>
+            <p className="mt-2 text-base text-launch-ink">Nothing needs you now.</p>
+            <p className="mt-1 text-base text-launch-ink">Tomorrow · {time} · {example.purpose}</p>
+          </>
+        ) : (
+          <p className="mt-2 flex items-start gap-2 text-base text-launch-ink-deep">
+            {status === 'done' && <Check className="mt-1 h-4 w-4 shrink-0 text-launch-teal" aria-hidden="true" />}
+            <span className={status === 'done' ? 'line-through opacity-70' : ''}>{time} · {example.purpose}</span>
+            {status === 'done' && <span className="sr-only">Done</span>}
+          </p>
+        )}
+      </div>
+      <p className="mt-3 font-worksans text-sm leading-relaxed text-launch-ink">Made-up example. Nothing is added or sent.</p>
+    </section>
+  );
+}
+
 export default function LaunchDiscover() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const plan = planFromSearch(`?${searchParams}`);
+  const [searchParams, setSearchParams] = useSearchParams();
+  // A plain Get Started is always the free 14 days; only an offer in the address selects Founding Member.
+  const plan = planFromSearch(`?${searchParams}`, false);
   const [draft, setDraft] = useState<DiscoveryDraft>(() => readDiscoveryDraft());
+  const [notice, setNotice] = useState('');
   const { step, path, focus, slip } = draft;
 
   const updateDraft = (next: DiscoveryDraft) => {
     saveDiscoveryDraft(next);
     setDraft(next);
+    setNotice('');
   };
   const goBack = () => {
     if (step === 0) navigate('/launch/landingpage');
@@ -45,7 +165,16 @@ export default function LaunchDiscover() {
   const startOver = () => {
     clearDiscovery();
     setDraft(emptyDiscoveryDraft());
+    setNotice('Started again. Your answers are cleared.');
+    window.scrollTo({ top: 0 });
   };
+  const choosePlan = (next: StartPlan) => setSearchParams(prev => {
+    const params = new URLSearchParams(prev);
+    params.delete('intent');
+    params.delete('start');
+    params.set('plan', next);
+    return params;
+  }, { replace: true });
 
   const discoveryParams = new URLSearchParams(searchParams);
   discoveryParams.set('plan', plan);
@@ -55,6 +184,10 @@ export default function LaunchDiscover() {
   const done = step === 3 && path && focus && slip;
   const baseline = done ? buildBaseline({ path, focus, slip }) : null;
   const example = done ? buildDiscoveryExample({ path, focus, slip }) : null;
+  const offers: { id: StartPlan; title: string; body: string }[] = [
+    { id: 'trial', title: 'Free for 14 days', body: `£0 today. Start today and the first charge is ${firstChargeLabel('trial')}: £10, then £10 a month. Cancel before then and pay nothing.` },
+    { id: 'member', title: 'Founding Member', body: '£10 a month for life while you remain a member. First charge: today, £10, at the card step.' },
+  ];
 
   return (
     <main className="launch-theme min-h-[100dvh] bg-launch-paper px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
@@ -68,16 +201,24 @@ export default function LaunchDiscover() {
             <button type="button" onClick={startOver} className="min-h-14 px-1 font-worksans text-sm font-semibold text-launch-ink underline underline-offset-4">Start over</button>
           </div>
         </div>
+        <p role="status" className={notice ? 'launch-card launch-accent-done mb-4 p-3 font-worksans text-base text-launch-ink-deep' : 'sr-only'}>{notice}</p>
 
         {!baseline && (
           <>
+            {step === 0 && (
+              <p className="mb-4 font-worksans text-base leading-relaxed text-launch-ink">Three quick questions, about a minute. Then a made-up example shows how MyRhythm helps with what you chose. No account, card or private details needed.</p>
+            )}
             <h1 className="font-serif text-3xl text-launch-ink-deep">{QUESTIONS[step]}</h1>
-            <p className="mt-2 font-worksans text-base text-launch-ink">Three quick taps, then see your rhythm. No account, card or private conversation needed.</p>
             <div className="mt-6 space-y-3">
               {step === 0 && DISCOVERY_PATHS.map(p => <Choice key={p.id} label={p.label} onClick={() => updateDraft({ ...draft, path: p.id, step: 1 })} />)}
               {step === 1 && DISCOVERY_FOCUS.map(f => <Choice key={f.id} label={f.label} onClick={() => updateDraft({ ...draft, focus: f.id, step: 2 })} />)}
               {step === 2 && DISCOVERY_SLIPS.map(s => <Choice key={s.id} label={s.label} onClick={() => updateDraft({ ...draft, slip: s.id, step: 3 })} />)}
             </div>
+            <details key={step} className="mt-4">
+              <summary className="flex min-h-14 cursor-pointer items-center font-worksans text-base font-semibold text-launch-teal underline underline-offset-4">Why we ask</summary>
+              <p className="pb-2 font-worksans text-base leading-relaxed text-launch-ink">{WHY[step]}</p>
+            </details>
+            <p className="mt-2 font-worksans text-base text-launch-ink">Choose what fits best today. You can change it later.</p>
           </>
         )}
 
@@ -85,46 +226,30 @@ export default function LaunchDiscover() {
           <>
             <h1 className="font-serif text-3xl text-launch-ink-deep">See what you agreed to do and why.</h1>
             <p className="mt-2 font-worksans text-base leading-relaxed text-launch-ink">Less to hold in mind. Your next step is here when you need it.</p>
-            {example && (
-              <section aria-label="A calendar alert and MyRhythm" className="mt-5">
-                <p className="mb-3 font-worksans text-sm text-launch-ink">Made-up example</p>
-                <div className="grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
-                  <div className="rounded-xl border border-border bg-muted/60 p-3 sm:p-5 font-worksans text-muted-foreground">
-                    <h2 className="text-base font-semibold">A calendar alert</h2>
-                    <p className="mt-2 sm:mt-5 flex items-center gap-2"><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />Friday, {example.time}</p>
-                    <p className="mt-2 text-lg font-medium">{example.calendarTitle}</p>
-                  </div>
-                  <div className="launch-card launch-accent-time p-5 font-worksans">
-                    <h2 className="flex items-center gap-2 text-base font-semibold text-launch-teal"><Bell className="h-5 w-5" aria-hidden="true" />MyRhythm</h2>
-                    <figure aria-label="From your conversation to follow-through" className="my-3 rounded-lg border border-launch-teal/15 bg-launch-teal/5 px-2 pb-3">
-                      <img src={rhythmIllustration.url} alt="A conversation, a planned step and a reminder." width={2160} height={720} className="h-auto w-full rounded-lg" />
-                      <figcaption className="grid grid-cols-3 gap-2 text-center text-base font-semibold leading-snug">
-                        <span className="text-launch-ink">What was said</span>
-                        <span className="text-launch-ember">What's next</span>
-                        <span className="text-launch-teal">Follow-through</span>
-                      </figcaption>
-                    </figure>
-                    <p className="mt-2 text-base text-launch-ink">It's time · Friday {example.time}</p>
-                    <p className="mt-2 text-xl font-semibold leading-snug text-launch-ink-deep">{example.purpose}</p>
-                    <details className="mt-2 border-b border-launch-teal/20 pb-1">
-                      <summary aria-label="What was agreed?" className="flex min-h-14 cursor-pointer items-center justify-between gap-2 text-base font-semibold text-launch-teal">What was agreed? <span aria-hidden="true">＋</span></summary>
-                      <div role="region" aria-label="Example agreement" className="pb-3">
-                        <p className="text-base leading-relaxed text-launch-ink">You spoke with {example.spokeWith} on Tuesday:</p>
-                        <blockquote className="mt-1 text-base leading-relaxed text-launch-ink-deep">“{example.spokenWords}”</blockquote>
-                      </div>
-                    </details>
-                    <div aria-label="Example choices, not interactive" className="mt-4 flex flex-wrap gap-2 text-base font-semibold">
-                      <span className="flex min-h-14 items-center gap-1 rounded-md bg-launch-ink px-3 text-primary-foreground"><Check className="h-4 w-4" aria-hidden="true" />Done</span>
-                      <span className="flex min-h-14 items-center rounded-md border border-launch-teal/30 px-3 text-launch-ink-deep">Later</span>
-                      <span className="flex min-h-14 items-center rounded-md border border-border px-3 text-launch-ink-deep">Not today</span>
-                    </div>
-                    <p className="mt-3 text-base leading-relaxed text-launch-ink">Done, later or not today. You choose.</p>
-                  </div>
-                </div>
-                <p className="mt-3 font-worksans text-sm leading-relaxed text-launch-ink">Made-up example. Nothing is added or sent.</p>
-              </section>
-            )}
-            <p className="mt-4 font-worksans text-base text-launch-ink">{plan === 'member' ? 'Founding Member: £10 a month for life, first payment at the card step.' : '£0 today. Free for 14 days, then £10 a month. Cancel any time in Profile.'}</p>
+            {example && <SampleReminder key={`${path}-${focus}-${slip}`} example={example} />}
+
+            <fieldset className="mt-6">
+              <legend className="mb-2 font-worksans text-base font-semibold text-launch-ink-deep">How you start</legend>
+              <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="How you start">
+                {offers.map(o => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={plan === o.id}
+                    onClick={() => choosePlan(o.id)}
+                    className={`min-h-14 w-full rounded-lg border-2 p-3 text-left font-worksans transition-colors ${plan === o.id ? 'border-brand-orange-500 bg-white' : 'border-border bg-white/60'}`}
+                  >
+                    <span className="flex items-center gap-2 text-base font-semibold text-launch-ink-deep">
+                      <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${plan === o.id ? 'border-brand-orange-500' : 'border-launch-ink/40'}`}>{plan === o.id && <span className="h-2.5 w-2.5 rounded-full bg-brand-orange-500" />}</span>
+                      {o.title}
+                    </span>
+                    <span className="mt-1 block text-base leading-relaxed text-launch-ink">{o.body}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 font-worksans text-sm leading-relaxed text-launch-ink">Prices are in pounds sterling (GBP). A card is needed for both. Cancel any time in Profile.</p>
+            </fieldset>
             <button
               onClick={() => { saveDiscovery({ path: path!, focus: focus!, slip: slip! }); saveStartPlan(plan); navigate(`/launch/register?userType=${path}&plan=${plan}&from=discover`); }}
               className="mt-3 min-h-14 w-full rounded-md bg-brand-orange-500 px-5 font-worksans text-base font-bold text-white hover:bg-brand-orange-600"

@@ -47,15 +47,18 @@ export function checkoutRequest(plan: StartPlan, interval: 'month' | 'year') {
   return { plan: 'premium' as const, interval, startTrial: plan === 'trial' };
 }
 
-/** Reads the choice from the card step's address, falling back to the saved one. */
-export function planFromSearch(search: string): StartPlan {
+/**
+ * Reads the choice from the address. The card step falls back to the saved choice;
+ * the public questions pass useSaved=false so a plain Get Started is always the free 14 days.
+ */
+export function planFromSearch(search: string, useSaved = true): StartPlan {
   const params = new URLSearchParams(search);
   for (const key of ['start', 'plan']) {
     const v = params.get(key);
     if (v === 'trial' || v === 'member') return v;
   }
   if (params.get('intent') === 'founding') return 'member';
-  return readStartPlan() ?? 'trial';
+  return (useSaved ? readStartPlan() : null) ?? 'trial';
 }
 
 /** Whole days left of the free start, never below 0. */
@@ -64,4 +67,12 @@ export function freeDaysLeft(startIso: string, now: Date = new Date()): number {
   if (Number.isNaN(start)) return 0;
   const used = Math.floor((now.getTime() - start) / 86_400_000);
   return Math.max(0, FREE_TRIAL_DAYS - used);
+}
+
+/** When the first charge falls for someone starting now: "today" or a written-out date such as "10 January 2027". */
+export function firstChargeLabel(plan: StartPlan, now: Date = new Date()): string {
+  const days = daysBeforeFirstCharge(plan);
+  if (!days) return 'today';
+  const due = new Date(now.getTime() + days * 86_400_000);
+  return due.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }

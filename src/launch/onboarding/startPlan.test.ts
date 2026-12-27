@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { nextAfterAccount, nextAfterCard, freeDaysLeft, daysBeforeFirstCharge, checkoutRequest, planFromSearch } from './startPlan';
+import { nextAfterAccount, nextAfterCard, freeDaysLeft, daysBeforeFirstCharge, checkoutRequest, planFromSearch, firstChargeLabel } from './startPlan';
 
 describe('start plan', () => {
   it('the free 14 days ask for a card straight after the account', () => {
@@ -31,6 +31,21 @@ describe('start plan', () => {
       expect(planFromSearch('?plan=member')).toBe('member');
       expect(planFromSearch('?start=trial')).toBe('trial');
     } finally { globalThis.localStorage = previous; }
+  });
+  it('a plain Get Started is the free 14 days, whatever was tapped on an earlier visit', () => {
+    const previous = globalThis.localStorage;
+    globalThis.localStorage = { length: 1, getItem: () => 'member', setItem: () => {}, removeItem: () => {}, clear: () => {}, key: () => null };
+    try {
+      expect(planFromSearch('', false)).toBe('trial');
+      expect(planFromSearch('?plan=member', false)).toBe('member');
+      expect(planFromSearch('?intent=founding', false)).toBe('member');
+      expect(planFromSearch('?from=setup')).toBe('member');
+    } finally { globalThis.localStorage = previous; }
+  });
+  it('the first charge is 14 days after a free start, and today when joining', () => {
+    const now = new Date('2026-12-27T12:00:00Z');
+    expect(firstChargeLabel('trial', now)).toBe('10 January 2027');
+    expect(firstChargeLabel('member', now)).toBe('today');
   });
   it('the free start lasts 14 days', () => {
     const start = '2026-06-03T09:00:00Z';

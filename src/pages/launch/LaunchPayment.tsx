@@ -58,6 +58,11 @@ export default function LaunchPayment() {
     const next: StartPlan = isTrial ? 'member' : 'trial';
     setStartPlan(next);
     saveStartPlan(next);
+    // Keep the address in step with the visible choice, so a refresh or sign-in detour returns to it.
+    const params = new URLSearchParams(location.search);
+    params.delete('plan');
+    params.set('start', next);
+    navigate(`${location.pathname}?${params}`, { replace: true, state: location.state });
   };
   const [snapshot, setSnapshot] = useState<{ total: number; windowStart?: string; windowEnd?: string } | null>(null);
   const [selectedPlan, setSelectedPlan] = useState('monthly');

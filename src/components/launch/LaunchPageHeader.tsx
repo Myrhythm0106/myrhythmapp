@@ -1,3 +1,4 @@
+import { useAuth } from '@/hooks/useAuth';
 import React from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
@@ -26,11 +27,14 @@ export function LaunchPageHeader({
   const navigate = useNavigate();
   const location = useLocation();
   const place = useCurrentPlace();
+  const { user } = useAuth();
+  // Signed out, Home is the front door: the signed-in Home would only bounce back to sign-in.
+  const home = user ? '/launch/home' : '/launch/landingpage';
 
   if (location.pathname === '/launch/home' || location.pathname === '/launch') return null;
 
   const handleBack = () => {
-    navigate(popBack() ?? fallbackPath);
+    navigate(popBack() ?? (user ? fallbackPath : home));
   };
 
   const pageTitle = title ?? place.label;
@@ -49,7 +53,7 @@ export function LaunchPageHeader({
       </button>
       <div className="min-w-0">
         <nav aria-label="Breadcrumb" className="text-xs font-medium uppercase tracking-[0.14em] text-launch-gold">
-          <Link to="/launch/home" className="hover:underline">Home</Link>
+          <Link to={home} className="hover:underline">Home</Link>
           <span className="mx-1.5" aria-hidden="true">/</span>
           <span aria-current="page">{pageTitle}</span>
         </nav>

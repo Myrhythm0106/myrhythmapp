@@ -1,4 +1,4 @@
-import { readDiscovery, FOCUS_LABEL } from '@/launch/onboarding/discovery';
+import { readDiscovery, focusWindowOf, FOCUS_LABEL } from '@/launch/onboarding/discovery';
 import { saveFocus } from '@/launch/onboarding/welcomeSettings';
 import React, { useState } from 'react';
 import { JourneySteps } from '@/components/launch/JourneySteps';
@@ -157,7 +157,8 @@ export default function LaunchRegister() {
         }
       }
 
-      if (discovery && session?.user?.id) saveFocus(session.user.id, discovery.focus);
+      const focusWindow = discovery ? focusWindowOf(discovery.focus) : null;
+      if (focusWindow && session?.user?.id) saveFocus(session.user.id, focusWindow);
       toast.success(plan === 'member' ? "You're in, next, my membership." : "You're in, next, add my card for my free 14 days.");
       navigate(afterAccount(), { replace: true });
     } catch (err: any) {
@@ -327,9 +328,9 @@ export default function LaunchRegister() {
           <p className="text-launch-ink/70 mb-5 text-center max-w-sm">
             My details, then my card. Next, my first conversation.
           </p>
-          {fromDiscover && (() => { const d = readDiscovery()!; return (
+          {fromDiscover && (() => { const w = focusWindowOf(readDiscovery()!.focus); return (
             <p role="status" className="launch-card launch-accent-time mb-5 w-full max-w-md p-4 text-base text-launch-ink-deep">
-              Your rhythm is saved: best time {FOCUS_LABEL[d.focus]}. {plan === 'member' ? 'Founding Member selected.' : 'Free for 14 days selected.'}
+              Your rhythm is saved{w ? `: best time ${FOCUS_LABEL[w]}` : ''}. {plan === 'member' ? 'Founding Member selected.' : 'Free for 14 days selected.'}
             </p>
           ); })()}
 

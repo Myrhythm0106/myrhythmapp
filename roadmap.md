@@ -1,11 +1,20 @@
 # MyRhythm — task roadmap
 
+## Acting on the external verdict (27 Dec 2026)
+- [x] Preview you can answer: live Done / Later / Not today with Undo and a sample Today; examples follow path and what slips.
+- [x] Energy question adds It varies and Choose later, with no assumed time window.
+- [x] Plain Get Started is always the free 14 days; both offers shown with pounds sterling and first charge date.
+- [x] Intro before Question 1, optional Why we ask, Start over confirms and returns to the top.
+- [x] Signed-out Home link (sign-in page header) leads to the landing page.
+- [ ] Reminders arriving on a phone: waits for the myrhythmapp.com sending domain to be verified in Resend (owner).
+- [ ] Supporter access taken back, and correcting a captured owner or date: need a signed-in walk-through with two test accounts.
+
 ## Reminder delivery and memory-friendly reminders (27 Dec 2026)
 - [x] Private scheduler authorisation: Vault-held token, new 5-minute check reads it at run time.
 - [x] Sender recognises both saved timing formats (15_minutes and 15_minutes_before).
 - [x] One-glance reminder email: step, when in everyday words, choices, one button; no raw dates.
 - [ ] Old unauthorised check (job 1) removed: needs the Supabase owner; it only returns "Unauthorised".
-- [ ] One real test reminder to the owner's own address: waits for the address.
+- [x] One real test reminder attempted to the owner address: refused by Resend, sending domain not verified.
 - [ ] Review reminders with people who have memory challenges: owner-arranged observation.
 ## Immediate preview clarity (23 Dec 2026)
 - [x] Remove the long explainer and practice task; show one spoken commitment, one suggested time and one reminder.

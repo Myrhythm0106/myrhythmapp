@@ -2,6 +2,8 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import {
   buildBaseline,
   buildDiscoveryExample,
+  focusWindowOf,
+  laterTimes,
   DISCOVERY_PATHS,
   DISCOVERY_FOCUS,
   DISCOVERY_SLIPS,
@@ -107,9 +109,9 @@ describe('discovery before an account', () => {
 
 describe('fictional follow-through example', () => {
   it.each([
-    ['brain-injury', 'Call the clinic'], ['return-to-work', 'Confirm the return-to-work check-in'],
+    ['brain-injury', 'Call the clinic'], ['return-to-work', 'Send the handover note'],
     ['executive', 'Send the meeting follow-up'], ['adhd', 'Send the agreed details'],
-    ['everyday', 'Confirm the family plans'], ['student', 'Send the tutorial follow-up'],
+    ['everyday', 'Confirm the family plans'], ['student', 'Revise chapter 4'],
     ['caregiver', 'Confirm the care appointment'],
   ] as const)('uses the %s path without changing the chosen answers', (path, step) => {
     const answers = { path, focus: 'morning' as const, slip: 'appointments' as const };
@@ -127,9 +129,9 @@ describe('fictional follow-through example', () => {
 // Each path gives a recognisable reason and source, without changing the answers.
 describe('memory-friendly discovery context', () => {
   it.each([
-    ['brain-injury', 'the nurse', 'results'], ['return-to-work', 'your manager', 'first week'],
-    ['executive', 'your colleague', 'next steps'], ['adhd', 'your friend', 'details'],
-    ['everyday', 'your family', 'weekend'], ['student', 'your tutor', 'questions'],
+    ['brain-injury', 'the nurse', 'results'], ['return-to-work', 'your manager', 'handover'],
+    ['executive', 'your team', 'next steps'], ['adhd', 'your friend', 'details'],
+    ['everyday', 'your family', 'weekend'], ['student', 'your tutor', 'chapter 4'],
     ['caregiver', 'the care coordinator', 'appointment'],
   ] as const)('shows the %s agreement context', (path, person, reason) => {
     const result = buildDiscoveryExample({ path, focus: 'afternoon', slip: 'what-was-said' });
@@ -138,5 +140,47 @@ describe('memory-friendly discovery context', () => {
     expect(result.spokenWords).toContain('Friday');
     expect(result.calendarTitle.length).toBeLessThan(result.purpose.length);
     expect(JSON.stringify(result)).not.toMatch(/promis/i);
+  });
+});
+
+// From the review: the example follows both answers, and an open energy answer never assumes a time.
+describe('preview follows the answers', () => {
+  const ex = (path: any, slip: any = 'what-was-said', focus: any = 'morning') => buildDiscoveryExample({ path, focus, slip });
+
+  it.each(DISCOVERY_PATHS)('picks up something already started for $id when unfinished things are chosen', path => {
+    const result = ex(path.id, 'half-done');
+    expect(result.started).toBe(true);
+    expect(result.purpose).toMatch(/^Finish .* you started on Tuesday$/);
+    expect(ex(path.id, 'appointments').started).toBe(false);
+  });
+  it('returning to work shows a handover task with its due date', () => {
+    expect(ex('return-to-work').detail).toContain('Due by the end of Friday');
+  });
+  it('a busy working life shows who owns the step, starting with you', () => {
+    expect(ex('executive').owners).toEqual(['You', 'A colleague']);
+  });
+  it('stressed or overwhelmed shows one step now and what can wait', () => {
+    expect(ex('everyday').canWait).toHaveLength(2);
+  });
+  it('supporting someone shows what a supporter sees, what stays private and who is in control', () => {
+    const view = ex('caregiver').supporterView!.join(' ');
+    expect(view).toContain('choose to share');
+    expect(view).toContain('Busy');
+    expect(view).toContain('take your access back');
+    expect(ex('brain-injury').supporterView).toBeUndefined();
+  });
+  it('rebuilding after a brain injury says what to have ready', () => {
+    expect(ex('brain-injury').ready).toContain('appointment letter');
+  });
+  it.each(['varies', 'later'] as const)('"%s" assumes no time window and is restored after a refresh', focus => {
+    expect(focusWindowOf(focus)).toBeNull();
+    expect(ex('student', 'appointments', focus).youPickTime).toBe(true);
+    expect(ex('student', 'appointments', 'morning').youPickTime).toBe(false);
+    saveDiscoveryDraft({ version: 1, step: 2, path: 'student', focus, slip: null });
+    expect(readDiscoveryDraft().focus).toBe(focus);
+  });
+  it('offers at most three later times, all after the current one', () => {
+    expect(laterTimes('09:00')).toEqual(['11:00', '15:00', '18:00']);
+    expect(laterTimes('18:00')).toEqual(['20:00']);
   });
 });
