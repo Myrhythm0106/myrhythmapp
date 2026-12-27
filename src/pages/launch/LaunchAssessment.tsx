@@ -690,31 +690,13 @@ export default function LaunchAssessment() {
           {' · '}Question {currentQuestion + 1} of {questions.length}
         </p>
 
-        <div className="flex items-center justify-center mb-4">
-          <span className="text-sm font-semibold text-launch-ink/75">
-            {!IS_FULL_MODE ? 'Captures it · Plans it · Keeps it · Follows it through · You stay in control' : question.word}
-          </span>
-        </div>
-
-
         <div className="text-center mb-4">
           <h2 className="text-2xl font-bold text-launch-ink mb-2 font-display">{question.title}</h2>
-          {question.subtitle && <p className="text-launch-ink/70">{question.subtitle}</p>}
-          {QUESTION_HELPS[question.id] && (
-            <p className="mt-3 inline-block rounded-full border border-launch-gold/40 bg-launch-ivory px-4 py-2 text-sm font-medium text-launch-teal">
-              {QUESTION_HELPS[question.id]}
-            </p>
-          )}
         </div>
 
-        <p className="text-sm text-launch-ink/60 text-center mb-4 px-2">
-          {question.kind === 'day-strip'
-            ? 'Tap as many as fit.'
-            : question.multiSelect
-            ? 'Choose your main answer with the circle. Then use + Also fits for any others that fit too.'
-            : 'Choose the answer that fits best today.'}{' '}
-          You can change it later.
-        </p>
+        {question.kind === 'day-strip' && (
+          <p className="text-sm text-launch-ink/60 text-center mb-4 px-2">Tap as many as fit.</p>
+        )}
 
         {question.kind === 'day-strip' ? (
           <DayStripStep
@@ -875,6 +857,26 @@ export default function LaunchAssessment() {
               </div>
             )}
           </div>
+        )}
+
+        <p className="text-sm text-launch-ink/60 text-center mt-2 mb-2 px-2">
+          You can change this any time.
+        </p>
+
+        {(QUESTION_HELPS[question.id] || question.subtitle || question.multiSelect) && (
+          <details key={question.id} className="mb-4 rounded-xl text-launch-ink/75">
+            <summary className="min-h-14 cursor-pointer px-2 py-4 text-center text-sm font-semibold text-launch-teal underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-launch-teal">
+              Why we ask
+            </summary>
+            <div className="space-y-2 px-2 pb-4 text-base">
+              {(QUESTION_HELPS[question.id] || question.subtitle) && (
+                <p>{QUESTION_HELPS[question.id] || question.subtitle}</p>
+              )}
+              {question.multiSelect && question.kind !== 'day-strip' && (
+                <p>Choose your main answer with the circle. Use + Also fits for any others that fit too.</p>
+              )}
+            </div>
+          </details>
         )}
 
         <div className="flex gap-3 pt-2 pb-8">
