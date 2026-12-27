@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildReminderMessage } from "./reminderMessage.ts";
+import { isReminderDue } from "./reminderTiming.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -56,24 +57,12 @@ const shouldSendReminder = (reminderTime: string, eventDate: string, eventTime: 
   const diffMs = eventDateTime.getTime() - now.getTime();
   const diffMinutes = diffMs / (1000 * 60);
 
-  switch (reminderTime) {
-    case '5_minutes_before':
-      return diffMinutes <= 5 && diffMinutes > 0;
-    case '15_minutes_before':
-      return diffMinutes <= 15 && diffMinutes > 0;
-    case '30_minutes_before':
-      return diffMinutes <= 30 && diffMinutes > 0;
-    case '1_hour_before':
-      return diffMinutes <= 60 && diffMinutes > 0;
-    case '1_day_before':
-      return diffMinutes <= 1440 && diffMinutes > 1380; // 24h to 23h before
-    case 'morning_of':
-      // Send at 8 AM on the event day
-      const start = londonToUtc(eventDate, "08:00").getTime();
-      return now.getTime() >= start && now.getTime() < start + 60 * 60 * 1000;
-    default:
-      return false;
+  if (reminderTime === 'morning_of') {
+    // Send at 8 AM on the event day
+    const start = londonToUtc(eventDate, "08:00").getTime();
+    return now.getTime() >= start && now.getTime() < start + 60 * 60 * 1000;
   }
+  return isReminderDue(reminderTime, diffMinutes);
 };
 
 serve(async (req) => {
@@ -171,7 +160,7 @@ serve(async (req) => {
           continue;
         }
 
-        const { subject, html } = buildReminderMessage(title, date, time);
+        const { subject, html, text } = buildReminderMessage(title, date, time);
         // "push" has no phone delivery yet, so it also sends email when available.
         const requested = reminder.reminder_methods || ["in_app"];
         const methods = requested.includes("push") ? [...requested, "email"] : requested;
@@ -191,6 +180,7 @@ serve(async (req) => {
                 to: [profile.email],
                 subject,
                 html,
+                text,
               }),
             });
 

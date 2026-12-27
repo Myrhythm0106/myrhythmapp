@@ -47,8 +47,8 @@ export function ReminderCard() {
         ) : (
           <>
             <Button variant="action" className="min-h-14 text-base" onClick={() => answer('done', 'Done. Well followed through.')}>Done</Button>
-            <Button variant="outline" className="min-h-14 text-base" onClick={() => setSnoozing(true)}>Snooze</Button>
-            <Button variant="ghost" className="min-h-14 text-base" onClick={() => answer('cant', 'Moved to tomorrow')}>Can't make it</Button>
+            <Button variant="outline" className="min-h-14 text-base" onClick={() => setSnoozing(true)}>Later</Button>
+            <Button variant="ghost" className="min-h-14 text-base" onClick={() => answer('cant', 'Moved to tomorrow')}>Not today</Button>
           </>
         )}
       </div>

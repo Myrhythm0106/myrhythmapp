@@ -1,5 +1,12 @@
 # MyRhythm — task roadmap
 
+## Reminder delivery and memory-friendly reminders (27 Dec 2026)
+- [x] Private scheduler authorisation: Vault-held token, new 5-minute check reads it at run time.
+- [x] Sender recognises both saved timing formats (15_minutes and 15_minutes_before).
+- [x] One-glance reminder email: step, when in everyday words, choices, one button; no raw dates.
+- [ ] Old unauthorised check (job 1) removed: needs the Supabase owner; it only returns "Unauthorised".
+- [ ] One real test reminder to the owner's own address: waits for the address.
+- [ ] Review reminders with people who have memory challenges: owner-arranged observation.
 ## Immediate preview clarity (23 Dec 2026)
 - [x] Remove the long explainer and practice task; show one spoken commitment, one suggested time and one reminder.
 - [x] Put the clear account/trial action before optional written detail, with terms and next step visible.
