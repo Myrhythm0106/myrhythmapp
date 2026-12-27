@@ -171,7 +171,7 @@ export function MVPCore4C() {
                 You don’t have to remember it all.
               </h1>
               <p className="mt-4 max-w-2xl font-instrument text-xl leading-snug text-launch-ink-deep md:mt-6 md:text-2xl">
-                When there’s a lot to remember, MyRhythm helps you keep track of appointments and what you agreed to do. Whether you’re navigating memory changes after a brain injury or simply have a lot on your mind, you choose what to do next and when to be reminded.
+                MyRhythm helps you keep track of appointments and what you agreed to do. Whether you’re rebuilding after a brain injury, living with a long-term condition, or simply have a full life, you choose what to do next and when to be reminded.
               </p>
               <p className="mt-3 font-worksans text-base font-bold italic leading-7 text-launch-ink-deep/85 md:mt-5 md:text-lg md:leading-8">
                 Captures it. Plans it. Keeps it. Follows it through.{" "}
