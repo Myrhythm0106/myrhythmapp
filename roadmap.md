@@ -1,5 +1,12 @@
 # MyRhythm — task roadmap
 
+## Neat release version (27 Dec 2026)
+- [x] Landing tells the story once: opening, one connected example, who it is for, three benefits, closing offer; repeated step sections removed and the dark band lightened.
+- [x] Phone (390x844) and desktop (1280x1800) checked with no sideways scrolling; Get Started reaches the questions; 224 tests and app checks pass.
+- [ ] Payments: the card step cannot open because no Stripe secret key is stored (owner to add).
+- [ ] Emails (reminders, invitations): wait for the myrhythmapp.com sending domain to be verified in Resend (owner).
+- [ ] Signed-in pages: cannot be checked from here because sign-in is managed outside Lovable; owner walk-through.
+
 ## Connected value preview (27 Dec 2026)
 - [x] Connect record, summary, schedule, follow-through and optional Circle in one fictional interactive thread.
 - [x] Add Clinic, Work and Family on landing; discovery uses the existing answer-specific example.
