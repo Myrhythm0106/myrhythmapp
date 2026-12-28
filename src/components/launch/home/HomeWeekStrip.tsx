@@ -30,7 +30,7 @@ export function HomeWeekStrip({ events, onOpen }: { events: LaunchCalendarEvent[
               aria-label={`${format(d, 'EEEE d MMMM')}${n ? `, ${n} items` : ', nothing booked'}`}
               onClick={() => setOpen(sel ? null : d)}
               className={cn('flex min-h-[64px] flex-col items-center justify-center rounded-xl border text-center transition',
-                rel === 'today' ? 'border-launch-ink bg-launch-ink text-primary-foreground'
+                rel === 'today' ? 'border-launch-teal bg-launch-teal/15 text-launch-ink-deep'
                   : rel ? 'border-launch-gold/50 bg-launch-cream/60 text-launch-ink' : 'border-transparent text-launch-ink/75 hover:bg-launch-cream',
                 sel && rel !== 'today' && 'border-launch-teal')}>
               <span className="text-[11px] uppercase tracking-[0.14em] opacity-80">{format(d, 'EEE')}</span>

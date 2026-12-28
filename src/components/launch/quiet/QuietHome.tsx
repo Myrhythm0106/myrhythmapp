@@ -119,7 +119,7 @@ export function QuietHome() {
   const weekDone = weekLive.filter(e => e.status === 'done').length;
   const followPct = weekLive.length ? Math.round((weekDone / weekLive.length) * 100) : 0;
   const card = 'launch-card rounded-2xl p-5 sm:p-6';
-  const label = 'launch-accent-text flex items-center gap-2 text-lg font-semibold';
+  const label = 'launch-home-heading flex items-center gap-3 text-lg font-semibold text-launch-ink-deep';
   const todayDone = todayLive.filter(e => e.status === 'done').length;
   const todayOpen = todayLive.length - todayDone;
   const standing = !todayLive.length
@@ -134,7 +134,7 @@ export function QuietHome() {
   const paceLabel = dailySupport.pace === 'one' ? 'Just one thing' : dailySupport.pace === 'lighter' ? 'Lighter' : 'Full';
 
   return (
-    <div className="mx-auto max-w-[1420px] space-y-6 px-0 py-2 sm:px-2 sm:py-4">
+    <div className="launch-home-briefing mx-auto max-w-[1420px] space-y-6 px-0 py-2 sm:px-2 sm:py-4">
       <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-launch-gold/35 pb-4">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-launch-ink-deep">My daily rhythm</p>
@@ -210,6 +210,7 @@ export function QuietHome() {
               <HomeNextStep event={nextStep} allDone={todayLive.length > 0 && todayOpen === 0}
                 onToggle={e => void toggle(e)} onReschedule={setOpenItem}
                 onConversation={e => navigate(`/launch/memory?open=${e.sourceRecordingId}`)}
+                onRecord={() => navigate('/launch/memory?record=1')}
                 onPlan={() => navigate('/launch/calendar?view=day')} />
             ) : (
               <section aria-label="Your priorities in detail" className={cn(card, 'launch-accent-act')}>
@@ -218,9 +219,9 @@ export function QuietHome() {
               </section>
             )}
 
-            <details open={laterOpen} onToggle={event => setLaterOpen(event.currentTarget.open)} className="group launch-card rounded-2xl px-6">
+            <details open={laterOpen} onToggle={event => setLaterOpen(event.currentTarget.open)} className="group launch-card launch-accent-time rounded-2xl px-6">
               <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold text-launch-ink-deep">
-                <span>Later today <span className="ml-1 text-sm font-normal text-launch-ink-deep/60">{laterToday.length}</span></span>
+                <span className="launch-folded-label">Later today <span className="launch-count-chip">{laterToday.length}</span></span>
                 <ChevronDown className="h-5 w-5 shrink-0 text-launch-ink transition-transform group-open:rotate-180" aria-hidden />
               </summary>
               <div className="border-t border-launch-gold/20 pb-4 pt-2">
@@ -229,9 +230,9 @@ export function QuietHome() {
               </div>
             </details>
 
-            <details className="group launch-card rounded-2xl px-6">
+            <details className="group launch-card launch-accent-act rounded-2xl px-6">
               <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold text-launch-ink-deep">
-                <span>Waiting for a time <span className="ml-1 text-sm font-normal text-launch-ink-deep/60">{waiting}</span></span>
+                <span className="launch-folded-label">Waiting for a time <span className="launch-count-chip">{waiting}</span></span>
                 <ChevronDown className="h-5 w-5 shrink-0 text-launch-ink transition-transform group-open:rotate-180" aria-hidden />
               </summary>
               <div className="border-t border-launch-gold/20 py-4">
@@ -243,12 +244,12 @@ export function QuietHome() {
           </div>
 
           <aside className="space-y-5" aria-label="Today's companion details">
-            <HomeRhythm events={todayLive} nextStepId={nextStep?.id} onOpen={setOpenItem} onOpenCalendar={() => navigate('/launch/calendar?view=day')} />
+            <HomeRhythm events={todayLive} peakHours={peaks} nextStepId={nextStep?.id} onOpen={setOpenItem} onOpenCalendar={() => navigate('/launch/calendar?view=day')} />
             {user?.id && <HomeEnergyCheckIn key={`energy-${user.id}`} {...dailySupport} />}
             {user?.id && (
-              <details className="group launch-card rounded-2xl px-6">
+              <details className="group launch-card launch-accent-people rounded-2xl px-6">
                 <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold text-launch-ink-deep">
-                  <span>My day, my way <span className="ml-1 text-sm font-normal text-launch-ink-deep/60">{paceLabel}</span></span>
+                  <span className="launch-folded-label">My day, my way <span className="launch-count-chip">{paceLabel}</span></span>
                   <ChevronDown className="h-5 w-5 shrink-0 text-launch-ink transition-transform group-open:rotate-180" aria-hidden />
                 </summary>
                 <div className="border-t border-launch-gold/20 py-4"><HomePaceControls key={user.id} {...dailySupport} compact /></div>
@@ -282,7 +283,7 @@ export function QuietHome() {
               </button>
             </section>
 
-            <section aria-label="My Vision in ACTion" className={cn(card, 'launch-accent-vision')}>
+            <section aria-label="My Vision in ACTion" className={cn(card, 'launch-accent-vision launch-card-vision')}>
               <h2 className={label}><Compass className="h-5 w-5" aria-hidden />My Vision in ACTion</h2>
               {vision ? (
                 <button type="button" onClick={() => navigate('/launch/vision-statement')} className="mt-3 block text-left text-base text-launch-ink-deep hover:underline">

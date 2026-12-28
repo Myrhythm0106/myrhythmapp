@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, RotateCcw } from 'lucide-react';
+import { Check, RotateCcw, Sun } from 'lucide-react';
 import { energyForDay, localDay, withEnergyCheckIn, type DailySupportState, type EnergyLevel } from '@/launch/daily/dailySupport';
 import type { useLaunchDailySupport } from '@/components/launch/quiet/LaunchDailySupport';
 import { cn } from '@/lib/utils';
@@ -30,9 +30,9 @@ export function HomeEnergyCheckIn({ state, update, now, error }: ReturnType<type
   const savedLabel = choices.find(choice => choice.value === saved)?.label;
 
   return (
-    <section aria-label="Energy check-in" className="launch-card rounded-2xl p-6">
+    <section aria-label="Energy check-in" className="launch-card launch-accent-people rounded-2xl p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-2xl font-semibold tracking-tight text-launch-ink-deep">Energy check-in</h2>
+        <h2 className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-launch-ink-deep"><span className="launch-badge"><Sun className="h-5 w-5" aria-hidden /></span>Energy check-in</h2>
         <span className="rounded-full bg-launch-cream px-3 py-1 text-sm font-semibold text-launch-ink">Optional</span>
       </div>
       {!open && (
@@ -56,7 +56,7 @@ export function HomeEnergyCheckIn({ state, update, now, error }: ReturnType<type
           <div role="group" aria-label="Your energy right now" className="mt-3 grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
             {choices.map(choice => (
               <button key={choice.value} type="button" aria-pressed={saved === choice.value} onClick={() => choose(choice.value)}
-                className={cn('flex min-h-[56px] items-center justify-center gap-1 rounded-xl border px-2 py-3 text-base font-semibold',
+                className={cn('flex min-h-[56px] items-center justify-center gap-1 rounded-xl border px-2 py-3 text-base font-semibold', `launch-energy-${choice.value}`,
                   saved === choice.value ? 'border-launch-teal bg-launch-teal/10 text-launch-ink-deep' : 'border-launch-gold/30 text-launch-ink-deep hover:bg-launch-cream')}>
                 {saved === choice.value && <Check className="h-4 w-4" aria-hidden />} {choice.label}
               </button>

@@ -1,5 +1,11 @@
 # MyRhythm — task roadmap
 
+## Lift the look of Home (28 Dec 2026)
+- [x] Warm next-step focal card, rich emerald Vision card, tinted badges and coordinated folded details.
+- [x] Light page ground, gold focus-time band, teal current step and tinted energy choices.
+- [x] Isolated real Home cards checked at 390, 837 and 1280 wide: pending, finished, empty, energy/Undo and Record; no sideways scrolling. Vision text contrast 12.23:1. All 224 existing tests pass and app checks report build OK.
+- [ ] Signed-in Home walk-through: external sign-in cannot be opened automatically here; owner check required.
+
 ## Neat release version (27 Dec 2026)
 - [x] Landing tells the story once: opening, one connected example, who it is for, three benefits, closing offer; repeated step sections removed and the dark band lightened.
 - [x] Phone (390x844) and desktop (1280x1800) checked with no sideways scrolling; Get Started reaches the questions; 224 tests and app checks pass.
