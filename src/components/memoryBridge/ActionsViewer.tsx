@@ -54,6 +54,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { scheduleExtractedActions, MeetingScheduleSummary, ActionOverride } from '@/components/memoryBridge/capture-brief/model/scheduleFromMeeting';
 import { CommitSummarySheet } from '@/components/memoryBridge/CommitSummarySheet';
 import { ReviewStep } from '@/components/memoryBridge/review/ReviewStep';
+import { ReviewBriefing } from '@/components/memoryBridge/review/ReviewBriefing';
 import { BulkWatcherDialog } from './BulkWatcherDialog';
 import { ItemNotesThread } from '@/components/notes/ItemNotesThread';
 import { ReminderLadderPicker } from './ReminderLadderPicker';
@@ -65,7 +66,7 @@ import {
 import { buildExecutiveSummary, extractDecisions, extractThemes, extractOpenQuestions } from '@/components/memoryBridge/capture-brief/model/synthesize';
 import type { BriefAction } from '@/components/memoryBridge/capture-brief/model/types';
 import { enrichWithSchedulingSuggestions } from '@/components/memoryBridge/capture-brief/model/scheduleActions';
-import { ExecutiveSummaryPanel, ExecutiveSummarySkeleton, ExecutiveSummaryError, MeetingSummaryModel } from './ExecutiveSummaryPanel';
+import { ExecutiveSummarySkeleton, ExecutiveSummaryError, MeetingSummaryModel } from './ExecutiveSummaryPanel';
 import { CompletionCelebration } from '@/components/launch/CompletionCelebration';
 import { useCompleteAction, CompletionResult } from '@/hooks/useCompleteAction';
 import { useActionVisionLinks, visionCompletionMessage } from '@/launch/vision/actionVision';
@@ -846,7 +847,7 @@ export function ActionsViewer({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-6xl max-h-[95vh] overflow-hidden bg-exhibit-paper border border-exhibit-rule shadow-xl flex flex-col">
+      <DialogContent className="max-w-6xl max-h-[95dvh] overflow-y-auto bg-exhibit-paper border border-exhibit-rule shadow-xl flex flex-col max-sm:h-[100dvh] max-sm:max-h-[100dvh] max-sm:w-screen max-sm:max-w-none max-sm:rounded-none">
         {/* Exhibit header */}
         <DialogHeader className="relative pb-3 border-b border-exhibit-rule">
           <DialogTitle className="flex flex-col gap-2.5">
@@ -854,7 +855,7 @@ export function ActionsViewer({
               <p className="font-sora text-[10.5px] font-semibold uppercase tracking-[0.18em] text-exhibit-moss">
                 My next step summary
               </p>
-              <p className="mt-1 font-sora text-[17px] font-semibold text-exhibit-ink truncate">
+              <p className="mt-1 break-words pr-8 font-sora text-[17px] font-semibold text-exhibit-ink">
                 {meetingTitle}
               </p>
             </div>
@@ -866,7 +867,7 @@ export function ActionsViewer({
                 onClick={() => setShowReview(true)}
                 disabled={isSchedulingAll || extractedActions.length === 0 || !meetingId}
                 size="sm"
-                className="bg-gradient-to-r from-brand-orange-500 to-brand-orange-600 hover:from-brand-orange-600 hover:to-brand-orange-700 text-white shadow-md"
+                className="min-h-14 bg-gradient-to-r from-brand-orange-500 to-brand-orange-600 hover:from-brand-orange-600 hover:to-brand-orange-700 text-white shadow-md"
               >
                 {isSchedulingAll ? (
                   <><Loader2 className="h-4 w-4 animate-spin mr-1" /> Scheduling...</>
@@ -877,7 +878,7 @@ export function ActionsViewer({
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="sm">
+                  <Button variant="outline" size="sm" className="min-h-14">
                     <MoreHorizontal className="h-4 w-4 mr-1" /> More actions
                     <ChevronDown className="h-3.5 w-3.5 ml-1 opacity-70" />
                   </Button>
@@ -944,21 +945,16 @@ export function ActionsViewer({
           </DialogTitle>
         </DialogHeader>
 
-        {/* Executive summary: opens as a compact strip so the actions exhibit
-            keeps the dominant space; expanding reveals the full panel inside a
-            bounded scroll zone so it can never trap the actions below. */}
-        <section className="shrink-0 max-h-[42vh] overflow-y-auto pr-4" aria-label="Professional executive summary">
+        {/* One readable summary, with notes and context on request. */}
+        <section className="shrink-0" aria-label="Professional executive summary">
           {summaryLoading && !displaySummary ? (
             <ExecutiveSummarySkeleton />
           ) : summaryError && !displaySummary ? (
             <ExecutiveSummaryError onRetry={() => setSummaryReloadKey(v => v + 1)} />
           ) : displaySummary ? (
-            <ExecutiveSummaryPanel
+            <ReviewBriefing
               model={displaySummary}
-              collapsibleDetails
-              defaultCollapsedStrip
-              onScheduleAll={() => handleScheduleAll(visibleActions.map(a => a.id!).filter(Boolean))}
-              isSchedulingAll={isSchedulingAll}
+              recordingId={recordingId}
             />
           ) : (
             <ExecutiveSummaryError onRetry={() => setSummaryReloadKey(v => v + 1)} />

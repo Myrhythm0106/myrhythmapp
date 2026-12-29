@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { ensureSession } from '@/utils/ensureSession';
 import { deleteVoiceRecording } from '@/utils/voiceRecording';
+import { reviewMetadata } from '@/components/memoryBridge/conversationFormat';
 import {
   appendCaptureSegment,
   beginCaptureSession,
@@ -373,7 +374,9 @@ export function useVoiceRecorder() {
     category: string = 'general',
     description?: string,
     shareWithHealthcare: boolean = false,
-    overrideUserId?: string
+    overrideUserId?: string,
+    reviewFormat?: string,
+    roughNotes?: string
   ): Promise<VoiceRecording | null> => {
     // Never trust stale React auth state — resolve (and silently refresh) the
     // real session, otherwise a long-open tab makes Save do nothing at all.
@@ -410,6 +413,7 @@ export function useVoiceRecorder() {
           user_id: userId,
           title,
           description,
+          ...(reviewFormat ? { metadata: reviewMetadata(reviewFormat, roughNotes || '') } : {}),
           category,
           file_path: fileName,
           file_size_bytes: audioBlob.size,

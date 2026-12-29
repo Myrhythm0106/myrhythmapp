@@ -58,14 +58,14 @@ const LETTER_WORDS: Record<LetterId, string> = {
   rhythm: 'Remember what matters',
   harnessSupport: 'Help me begin',
   yourVictories: 'Your pace, your capacity',
-  transform: 'Turn intention into follow-through',
+  transform: 'Follow through to done',
   heal: 'Help that works for me',
   multiply: 'My progress, my next choice',
 };
 
 const MEMBERSHIP_ADDS = [
   'My full personalised plan, built from these answers',
-  'Daily follow-through, reminders and calendar invites',
+  'Follow through to done, with reminders and calendar invites',
   'Support Circle, the people I choose, kept in the loop',
   'My full diary and history, kept traceable',
 ];
@@ -177,7 +177,7 @@ export default function LaunchWelcome() {
   const lowestLetter = lowestEntry ? { ...lowestEntry, word: LETTER_WORDS[lowestEntry.id] } : null;
   const bestWindow = bhs?.productivityWindow ?? null;
   const offerLine = chosen.length
-    ? `Membership turns my report into a full plan for ${areaTitle(chosen[0]).toLowerCase()}${chosen.length > 1 ? ` and my other ${chosen.length - 1 === 1 ? 'priority' : 'priorities'}` : ''}, with daily follow-through${bestWindow ? ` in my ${bestWindow.productiveStart}–${bestWindow.productiveEnd} window` : ''}.`
+    ? `Membership turns my report into a full plan for ${areaTitle(chosen[0]).toLowerCase()}${chosen.length > 1 ? ` and my other ${chosen.length - 1 === 1 ? 'priority' : 'priorities'}` : ''}, helping me follow through to done${bestWindow ? ` in my ${bestWindow.productiveStart}–${bestWindow.productiveEnd} window` : ''}.`
     : lowestLetter
     ? `Membership turns this snapshot into a plan that strengthens my ${lowestLetter.word.toLowerCase()}${
         bestWindow ? `, and holds my ${bestWindow.productiveStart}–${bestWindow.productiveEnd} window` : ''

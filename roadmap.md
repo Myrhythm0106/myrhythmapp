@@ -1,5 +1,14 @@
 # MyRhythm — task roadmap
 
+## Phone-first Memory Bridge (29 Dec 2026)
+- [x] Follow through to done wording on landing and relevant welcome/payment/recording copy.
+- [x] Optional rough notes and three review formats, saved in existing recording metadata, separate from transcript extraction.
+- [x] One summary-first note view shared by saved conversations and review, with notes and context on tap.
+- [x] Landing photos/disclosures pass at 320, 390, 837 and 1280px; real notes/format/summary controls checked in isolation at 320, 390 and 1280px, including sample saved-note retrieval. No overflow or runtime errors; 248 tests pass and app checks are clean.
+- [x] Keep the landing in plain language, reconfirmed by the owner.
+- [ ] Real iPhone recording → saved notes → review: needs owner phone and signed-in session.
+- [ ] Later upgrades: full-text conversation search and Ask your conversation, not included in this approved first stage.
+
 ## Post-discharge evidence pack (29 Dec 2026)
 - [x] Source-backed candidate inventory and conservative proof levels, with both denominators visible.
 - [x] Reviewer sheet and four-week feasibility pilot pack with consent, baseline and honest outcome definitions.

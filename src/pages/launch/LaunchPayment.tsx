@@ -288,7 +288,7 @@ export default function LaunchPayment() {
                 )}
               </p>
               <p className="mt-3 font-worksans text-sm leading-6 text-launch-ink-deep/75">
-                My snapshot stays mine, free. Membership adds the full plan, daily follow-through, and
+                My snapshot stays mine, free. Membership helps me follow through to done with the full plan and
                 Support Circle, completing what the snapshot started.
               </p>
             </div>

@@ -205,6 +205,7 @@ export function ReviewStep({
   const [loadFailed, setLoadFailed] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  const [sourceRecordingId, setSourceRecordingId] = useState<string | undefined>();
   const [meetingSummaryData, setMeetingSummaryData] = useState<{
     date: string;
     participants: string[];
@@ -218,6 +219,7 @@ export function ReviewStep({
     setLoading(true);
     setLoadFailed(false);
     setExpanded(new Set());
+    setSourceRecordingId(undefined);
     setView('list');
     setConfirmedAccurate(false);
     (async () => {
@@ -229,7 +231,7 @@ export function ReviewStep({
           .is('calendar_event_id', null),
         supabase
           .from('meeting_recordings')
-          .select('started_at, created_at, participants, meeting_context, transcript')
+          .select('started_at, created_at, participants, meeting_context, transcript, recording_id')
           .eq('id', meetingId)
           .maybeSingle(),
       ]);
@@ -237,6 +239,7 @@ export function ReviewStep({
       const { data, error } = actionsResult;
       const meeting = meetingResult.data;
       if (meeting) {
+        setSourceRecordingId(meeting.recording_id || undefined);
         const participantNames = Array.isArray(meeting.participants)
           ? (meeting.participants as any[])
               .map(person => typeof person === 'string' ? person : person?.name)
@@ -621,7 +624,7 @@ export function ReviewStep({
             <div role="alert" className="py-8 space-y-4 text-base"><p>My saved next steps could not be opened. Nothing has been changed.</p><Button variant="outline" className="min-h-14" onClick={() => setReloadKey(key => key + 1)}>Try again</Button></div>
           ) : (
             <>
-              <ReviewBriefing model={executiveSummary} />
+              <ReviewBriefing model={executiveSummary} recordingId={sourceRecordingId} />
               {rows.length === 0 && <p className="py-6 text-base text-muted-foreground">No unscheduled steps to check. Add a step below or return to your conversation.</p>}
 
               {/* ---------- Table view ---------- */}

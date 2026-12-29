@@ -42,6 +42,8 @@ import { useRecordingAllowance } from '@/hooks/useRecordingAllowance';
 import { NEXT_TIER, RECORDING_LIMITS, formatClock, formatMinutes } from '@/config/recordingLimits';
 import { uploadRecordingFile, isSupportedRecordingFile, friendlyUploadTitle } from '@/utils/uploadRecordingFile';
 import { CaptureHub } from '@/components/memoryBridge/CaptureHub';
+import { ConversationNotes } from '@/components/memoryBridge/ConversationNotes';
+import { conversationFormat, readReviewMetadata, CONVERSATION_FORMATS, type ConversationFormat } from '@/components/memoryBridge/conversationFormat';
 import { OutputModeChooser } from '@/components/memoryBridge/OutputModeChooser';
 import { TranscriptView } from '@/components/memoryBridge/TranscriptView';
 import { useOutputMode, OUTPUT_MODE_LABELS } from '@/lib/memoryBridge/outputMode';
@@ -94,6 +96,8 @@ export default function LaunchMemoryBridge() {
   const [supportOptionsOpen, setSupportOptionsOpen] = useState(false);
   const [outputOptionsOpen, setOutputOptionsOpen] = useState(false);
   const [recordingTitle, setRecordingTitle] = useState('');
+  const [roughNotes, setRoughNotes] = useState('');
+  const [reviewFormat, setReviewFormat] = useState<ConversationFormat>('everyday');
   const [outputMode, setOutputMode] = useOutputMode();
   const [transcriptFor, setTranscriptFor] = useState<{ meetingId: string; title: string } | null>(null);
   const openTranscriptForRecording = async (recordingId: string, title: string) => {
@@ -196,6 +200,8 @@ export default function LaunchMemoryBridge() {
       audioBlobRef.current = pending.blob;
       setRestoredDuration(pending.duration);
       setRecordingTitle(prev => prev || pending.title);
+      setRoughNotes(pending.notes || '');
+      setReviewFormat(conversationFormat(pending.reviewFormat));
       setState(prev => (prev === 'idle' ? 'reviewing' : prev));
       toast.info('We recovered your last recording, it\'s ready to save.');
     })();
@@ -387,12 +393,24 @@ export default function LaunchMemoryBridge() {
         extension: (blob.type || '').includes('mp4') ? 'm4a' : 'webm',
         duration,
         title,
+        notes: roughNotes,
+        reviewFormat,
         savedAt: Date.now(),
       });
     } catch (err) {
       console.warn('handleStopRecording: could not park recording', err);
     }
-  }, [duration, recordingTitle, stopRecording]);
+  }, [duration, recordingTitle, roughNotes, reviewFormat, stopRecording]);
+
+  useEffect(() => {
+    if (state !== 'reviewing' || !audioBlobRef.current) return;
+    void savePendingRecording({
+      blob: audioBlobRef.current, mimeType: audioBlobRef.current.type || 'audio/webm',
+      extension: audioBlobRef.current.type.includes('mp4') ? 'm4a' : 'webm',
+      duration: restoredDuration ?? duration, title: recordingTitle,
+      notes: roughNotes, reviewFormat, savedAt: Date.now(),
+    });
+  }, [state, restoredDuration, duration, recordingTitle, roughNotes, reviewFormat]);
 
   // The safety-net prompt finishes through the same save path as a normal Stop.
   useEffect(() => {
@@ -487,7 +505,9 @@ export default function LaunchMemoryBridge() {
         'memory-bridge',
         undefined,
         notifySupport,
-        userId
+        userId,
+        reviewFormat,
+        roughNotes.trim()
       );
 
       if (!saved) {
@@ -499,6 +519,8 @@ export default function LaunchMemoryBridge() {
         return;
       }
       console.log('handleSave: stage 2, recording row saved', saved.id);
+      setRoughNotes('');
+      setReviewFormat('everyday');
 
       audioBlobRef.current = null;
       await clearPendingRecording();
@@ -1075,6 +1097,7 @@ export default function LaunchMemoryBridge() {
                   )}
                 </>
               )}
+              <ConversationNotes notes={roughNotes} format={reviewFormat} onNotesChange={setRoughNotes} onFormatChange={setReviewFormat} disabled={isProcessing || isExtracting} />
             </div>
           </LaunchCard>
         )}
@@ -1104,7 +1127,14 @@ export default function LaunchMemoryBridge() {
               const isProcessed = processedRecordings.has(recording.id);
               const isCurrentlyProcessing = processingId === recording.id;
               const actionsCount = actionsCountMap[recording.id] || 0;
+              const savedNotes = readReviewMetadata((recording as { metadata?: unknown }).metadata);
               return <>
+                {savedNotes.notes && <section aria-label="My saved notes" className="rounded-xl border border-launch-gold/30 bg-card p-4">
+                  <h3 className="text-base font-semibold">My notes</h3>
+                  <p className="mt-2 whitespace-pre-wrap break-words text-base leading-relaxed">{savedNotes.notes}</p>
+                  <p className="mt-2 text-base text-muted-foreground">Personal notes, not transcript evidence or agreed actions.</p>
+                </section>}
+                <p className="text-base text-launch-ink">Review format: {CONVERSATION_FORMATS[savedNotes.format].label}</p>
                 {'reference_code' in recording && typeof recording.reference_code === 'string' && <SourceRefLine referenceCode={recording.reference_code} className="text-base text-launch-ink" />}
                     {/* Secondary listening tools */}
                     <details><summary className="min-h-14 flex items-center text-base font-medium cursor-pointer">Listen to my recording</summary>
@@ -1194,7 +1224,7 @@ export default function LaunchMemoryBridge() {
             }}
           />
         </div>
-        <p className="text-base leading-relaxed text-launch-ink border-t border-launch-gold/30 pt-5">MyRhythm supports everyday planning and follow-through. It does not diagnose, treat or fix medical conditions.</p>
+        <p className="text-base leading-relaxed text-launch-ink border-t border-launch-gold/30 pt-5">MyRhythm supports everyday planning and helps you follow through to done. It does not diagnose, treat or fix medical conditions.</p>
       </div>
 
       {/* Review & edit everything before it reaches my diary */}
@@ -1271,6 +1301,9 @@ export default function LaunchMemoryBridge() {
                 setRestoredDuration(null);
                 await clearPendingRecording();
                 setState('idle');
+                setRoughNotes('');
+                setReviewFormat('everyday');
+                setRecordingTitle('');
                 setRecoverableCapture(null);
                 setConfirmDiscardCapture(false);
               }}

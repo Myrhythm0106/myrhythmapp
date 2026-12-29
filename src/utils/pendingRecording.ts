@@ -17,6 +17,8 @@ export interface PendingRecording {
   extension: string;
   duration: number;
   title: string;
+  notes?: string;
+  reviewFormat?: string;
   savedAt: number;
 }
 

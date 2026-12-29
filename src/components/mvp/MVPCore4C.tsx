@@ -54,7 +54,7 @@ const photoChapters = [
     image: communityImg,
     alt: 'Trusted people of different ages sharing a warm conversation around a table',
     accent: 'people',
-    description: 'Invite a family member, friend or professional to support your follow-through, only if you want to.',
+    description: 'Invite a family member, friend or professional to help you follow through to done, only if you want to.',
     details: ['Choose who you invite and what each person can see.', 'Share a step or update without sharing your whole account.', 'Keep it private, or switch sharing off whenever you choose.'],
   },
 ];
@@ -243,7 +243,7 @@ export function MVPCore4C() {
                 You don’t have to remember it all.
               </h1>
               <p className="mt-4 max-w-2xl font-instrument text-xl leading-snug text-launch-ink-deep md:mt-6 md:text-2xl">
-                MyRhythm captures what was discussed, picks out what you were asked or agreed to do with a doctor, at work, with family or for yourself, and helps you follow it through. Whether you’re rebuilding after a brain injury, living with a long-term condition, or simply have a full life, it stays with you from the moment something is said until it’s done.
+                MyRhythm captures what was discussed, picks out what you were asked or agreed to do with a doctor, at work, with family or for yourself, and helps you follow through to done. Whether you’re rebuilding after a brain injury, living with a long-term condition, or simply have a full life, it stays with you from the moment something is said until it’s done.
               </p>
               <p className="mt-3 font-worksans text-base font-bold italic leading-7 text-launch-ink-deep/85 md:mt-5 md:text-lg md:leading-8">
                 Captures it. Plans it. Keeps it. Follows it through.{" "}
@@ -371,7 +371,7 @@ export function MVPCore4C() {
               You do not need to hold the whole plan in your head.
             </h2>
             <p className="mx-auto mt-6 max-w-2xl font-worksans text-lg leading-8 text-launch-ink-deep/70">
-              Founding Members help shape a simpler standard for turning important moments into meaningful follow-through.
+              Founding Members help shape a simpler way to follow through to done, from the moment something is said.
             </p>
             <p className="mt-8 font-worksans text-sm font-semibold text-launch-ink-deep">
               Founding Edition · £10/month for life · 500 places
@@ -402,7 +402,7 @@ export function MVPCore4C() {
 
       <footer className="border-t border-launch-gold/30 bg-launch-cream px-5 pb-32 pt-8 font-worksans text-sm text-launch-ink-deep/65 md:pb-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <p>MyRhythm supports planning, memory and follow-through. It does not diagnose or treat any condition.</p>
+          <p>MyRhythm supports planning and memory, helping you follow through to done. It does not diagnose or treat any condition.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Button variant="link" onClick={() => navigate('/privacy-policy')} className="min-h-11 px-0 text-launch-ink-deep/65">Privacy</Button>
             {/* Evidence lives inside the app, so only signed-in people see the link. */}
