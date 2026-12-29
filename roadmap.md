@@ -1,5 +1,11 @@
 # MyRhythm — task roadmap
 
+## Calm, distinctive Home (29 Dec 2026)
+- [x] Compact heading and genuine At a glance / Detailed view separation; day before setup guidance.
+- [x] Warm focal step, one compact summary strip, visible Energy check-in and emerald Vision.
+- [x] Actual Home overview controls checked in isolation at 390×844, 837×595 and 1280×1800: one disclosure at a time, Energy/Undo, completion, details and empty day; no sideways scrolling. All 224 tests pass; build OK.
+- [ ] Full signed-in Home check: external Supabase cannot provide an automatic session; owner visual walk-through still needed.
+
 ## Lift the look of Home (28 Dec 2026)
 - [x] Warm next-step focal card, rich emerald Vision card, tinted badges and coordinated folded details.
 - [x] Light page ground, gold focus-time band, teal current step and tinted energy choices.

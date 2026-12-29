@@ -928,6 +928,31 @@ html, body {
   border-radius: 24px;
 }
 .launch-theme .launch-card-hero { background: var(--gradient-sunrise); }
+.launch-theme .launch-home-briefing .launch-card-hero {
+  background: radial-gradient(ellipse at 95% 0%, hsl(var(--launch-gold) / 0.24), transparent 55%),
+    linear-gradient(120deg, hsl(var(--launch-orange) / 0.14), hsl(var(--launch-ivory)) 75%);
+  border-color: hsl(var(--launch-orange) / 0.28);
+  box-shadow: 0 12px 32px -20px hsl(var(--launch-orange) / 0.38);
+}
+.launch-theme .launch-glance-grid { display: grid; gap: 16px; align-items: start; grid-template-areas: "step" "energy" "summary" "vision"; }
+.launch-theme .launch-glance-strip {
+  background: hsl(var(--launch-ivory) / 0.9);
+  border: 1px solid hsl(var(--launch-gold) / 0.3);
+  overflow: hidden;
+}
+.launch-theme .launch-glance-summary { background: hsl(var(--accent-c) / 0.07); }
+.launch-theme .launch-glance-summary + .launch-glance-summary { border-left: 1px solid hsl(var(--launch-gold) / 0.25); }
+.launch-theme .launch-glance-summary:is(:hover, [aria-expanded="true"]) { background: hsl(var(--accent-c) / 0.15); }
+.launch-theme .launch-home-energy {
+  background: linear-gradient(150deg, hsl(var(--launch-gold) / 0.2), hsl(var(--launch-ivory)) 85%);
+  border-color: hsl(var(--launch-gold) / 0.38);
+}
+.launch-theme .launch-home-briefing .launch-card-vision {
+  background: radial-gradient(ellipse at 100% 0%, hsl(var(--launch-ink) / 0.75), transparent 75%), hsl(var(--launch-ink-deep));
+}
+@media (min-width: 768px) {
+  .launch-theme .launch-glance-grid { grid-template-columns: minmax(0, 1.7fr) minmax(250px, 1fr); grid-template-areas: "step energy" "summary energy" "vision energy"; }
+}
 .launch-theme .launch-badge {
   display: inline-flex; align-items: center; justify-content: center;
   flex-shrink: 0; width: 40px; height: 40px; border-radius: 14px;

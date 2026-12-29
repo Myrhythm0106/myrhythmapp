@@ -30,9 +30,9 @@ export function HomeEnergyCheckIn({ state, update, now, error }: ReturnType<type
   const savedLabel = choices.find(choice => choice.value === saved)?.label;
 
   return (
-    <section aria-label="Energy check-in" className="launch-card launch-accent-people rounded-2xl p-6">
+    <section aria-label="Energy check-in" className="launch-card launch-accent-people launch-home-energy rounded-2xl p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-launch-ink-deep"><span className="launch-badge"><Sun className="h-5 w-5" aria-hidden /></span>Energy check-in</h2>
+        <h2 className="flex items-center gap-3 text-xl font-semibold tracking-tight text-launch-ink-deep"><span className="launch-badge"><Sun className="h-5 w-5" aria-hidden /></span>Energy check-in</h2>
         <span className="rounded-full bg-launch-cream px-3 py-1 text-sm font-semibold text-launch-ink">Optional</span>
       </div>
       {!open && (

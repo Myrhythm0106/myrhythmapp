@@ -26,6 +26,7 @@ import { HomeWeekStrip } from '../home/HomeWeekStrip';
 import { HomeDayReview } from '../home/HomeDayReview';
 import { HomeMoreToday, type MoreItem } from '../home/HomeMoreToday';
 import { HomeNextStep } from '../home/HomeNextStep';
+import { HomeGlance } from '../home/HomeGlance';
 import { HomeRhythm } from '../home/HomeRhythm';
 import { HomeEnergyCheckIn } from '../home/HomeEnergyCheckIn';
 import { PriorityDetailSheet } from '../home/PriorityDetailSheet';
@@ -133,61 +134,55 @@ export function QuietHome() {
     .sort((a, b) => (a.time || '23:59').localeCompare(b.time || '23:59'));
   const paceLabel = dailySupport.pace === 'one' ? 'Just one thing' : dailySupport.pace === 'lighter' ? 'Lighter' : 'Full';
 
+  const visionCard = (
+    <section aria-label="My Vision in ACTion" className={cn(card, 'launch-accent-vision launch-card-vision')}>
+              <h2 className={label}><Compass className="h-5 w-5" aria-hidden />My Vision in ACTion</h2>
+              {vision ? (
+                <button type="button" onClick={() => navigate('/launch/vision-statement')} className="mt-3 block text-left text-base text-launch-ink-deep hover:underline">
+                  {vision.length > 140 ? `${vision.slice(0, 140)}…` : vision}
+                </button>
+              ) : user?.id && shouldOfferVision(firstSession.recorded, vision, false) ? (
+                <div className="mt-3"><VisionInvitation userId={user.id} /></div>
+              ) : (
+                <button type="button" onClick={() => navigate('/launch/vision-statement')} className="mt-3 min-h-[56px] text-left text-base text-launch-ink hover:underline">
+                  Shape the life I am building, one step at a time.
+                </button>
+              )}
+            </section>
+  );
+
   return (
     <div className="launch-home-briefing mx-auto max-w-[1420px] space-y-6 px-0 py-2 sm:px-2 sm:py-4">
-      <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-launch-gold/35 pb-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-launch-ink-deep">My daily rhythm</p>
+      <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.12em] text-launch-ink">My daily rhythm</p>
+            <h1 className="text-3xl font-semibold leading-tight tracking-[-0.035em] text-launch-ink-deep sm:text-4xl">
+              {offset === 0 ? mode === 'dashboard' ? 'Today, at a glance' : 'Today, in detail' : offset === -1 ? 'Yesterday, at a glance' : 'Tomorrow, at a glance'}
+            </h1>
+          </div>
           <div className="flex items-center gap-1">
             <button type="button" aria-label="Yesterday" disabled={offset === -1} onClick={() => setOffset(offset === 1 ? 0 : -1)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-launch-ink-deep/75 hover:bg-launch-teal/10 disabled:opacity-30"><ChevronLeft className="h-5 w-5" /></button>
-            <p className="min-w-[10rem] text-center text-sm font-semibold text-launch-ink-deep sm:text-base">
-              {offset === 0 ? format(today, 'EEEE d MMMM') : offset === -1 ? `Yesterday · ${format(focusDate, 'EEE d MMM')}` : `Tomorrow · ${format(focusDate, 'EEE d MMM')}`}
-            </p>
+              className="flex h-14 w-14 items-center justify-center rounded-full text-launch-ink-deep hover:bg-launch-teal/10 disabled:opacity-30"><ChevronLeft className="h-5 w-5" /></button>
+            <p className="text-center text-base font-medium text-launch-ink-deep">{format(focusDate, 'EEE d MMM')}</p>
             <button type="button" aria-label="Tomorrow" disabled={offset === 1} onClick={() => setOffset(offset === -1 ? 0 : 1)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-launch-ink-deep/75 hover:bg-launch-teal/10 disabled:opacity-30"><ChevronRight className="h-5 w-5" /></button>
+              className="flex h-14 w-14 items-center justify-center rounded-full text-launch-ink-deep hover:bg-launch-teal/10 disabled:opacity-30"><ChevronRight className="h-5 w-5" /></button>
           </div>
         </div>
-
-        <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-          <div>
-            <h1 className="text-4xl font-semibold leading-tight tracking-[-0.04em] text-launch-ink-deep sm:text-5xl lg:text-6xl">
-              {offset === 0 ? 'Today, at a glance' : offset === -1 ? 'Yesterday, at a glance' : 'Tomorrow, at a glance'}
-            </h1>
-            <p className="mt-2 text-lg text-launch-ink-deep/75">
-              {offset === 0 ? "Here's what needs your attention. The rest can wait." : offset === -1 ? 'Remember what matters. Carry anything forward only if you choose.' : 'See what is coming and prepare at your own pace.'}
-            </p>
-          </div>
-          {offset === 0 && (
-            <button type="button" onClick={() => navigate('/launch/memory?record=1')}
-              className="inline-flex min-h-[56px] shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-orange-500 px-6 font-semibold text-primary-foreground shadow-sm hover:bg-brand-orange-600">
-              <Plus className="h-5 w-5" aria-hidden /> Quick capture
-            </button>
-          )}
-        </div>
-
-        {offset !== 0 ? (
-          <button type="button" onClick={() => setOffset(0)} className="min-h-[56px] rounded-xl border border-launch-teal/40 px-5 font-semibold text-launch-ink hover:bg-launch-cream">Back to today</button>
-        ) : (
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <div role="group" aria-label="How I see my priorities" className="grid grid-cols-2 rounded-xl border border-launch-teal/30 bg-launch-ivory p-1 sm:inline-flex">
-              {(['dashboard', 'list'] as HomeMode[]).map(m => (
-                <button key={m} type="button" aria-pressed={mode === m} onClick={() => chooseMode(m)}
-                  className={cn('min-h-[56px] rounded-lg px-5 text-base font-semibold transition', mode === m ? 'bg-launch-ink text-primary-foreground' : 'text-launch-ink-deep/75 hover:bg-launch-cream')}>
-                  {m === 'dashboard' ? 'At a glance' : 'Detailed view'}
-                </button>
-              ))}
+        {offset === 0 ? <>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div role="group" aria-label="How I see my priorities" className="grid grid-cols-2 rounded-xl border border-launch-teal/25 bg-launch-ivory p-1">
+              {(['dashboard', 'list'] as HomeMode[]).map(m => <button key={m} type="button" aria-pressed={mode === m} onClick={() => chooseMode(m)}
+                className={cn('min-h-[56px] rounded-lg px-4 text-base font-semibold transition', mode === m ? 'bg-launch-teal/15 text-launch-ink-deep ring-1 ring-inset ring-launch-teal/30' : 'text-launch-ink-deep/75 hover:bg-launch-cream')}>
+                {m === 'dashboard' ? 'At a glance' : 'Detailed view'}
+              </button>)}
             </div>
-            <p className="text-base font-medium text-launch-ink-deep/75">{standing}</p>
+            <button type="button" onClick={() => navigate('/launch/memory?record=1')}
+              className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl px-3 font-semibold text-launch-ink hover:bg-launch-teal/10"><Plus className="h-5 w-5" aria-hidden /> Quick capture</button>
           </div>
-        )}
+          <p className="text-base leading-relaxed text-launch-ink-deep/75">{standing}</p>
+        </> : <button type="button" onClick={() => setOffset(0)} className="min-h-[56px] rounded-xl border border-launch-teal/40 px-5 font-semibold text-launch-ink hover:bg-launch-cream">Back to today</button>}
       </motion.header>
-
-      {/* The briefing always comes first. Setup guidance follows it, never
-          above it, so the day is never pushed off screen. */}
-      {offset === 0 && <LaunchInduction />}
-      {offset === 0 && (induction.finished || !induction.visible) && <FirstLoopCard />}
-      {resumeStep && firstSession.recorded && !induction.visible && <ResumeSetupCard step={resumeStep} />}
 
       {offset !== 0 && (
         <div className={card}>
@@ -203,10 +198,28 @@ export function QuietHome() {
         </div>
       )}
 
-      {offset === 0 && (
+      {offset === 0 && mode === 'dashboard' && <HomeGlance
+        nextStep={<HomeNextStep event={nextStep} allDone={todayLive.length > 0 && todayOpen === 0}
+          onToggle={e => void toggle(e)} onReschedule={setOpenItem}
+          onConversation={e => navigate(`/launch/memory?open=${e.sourceRecordingId}`)}
+          onRecord={() => navigate('/launch/memory?record=1')} onPlan={() => navigate('/launch/calendar?view=day')} />}
+        energy={user?.id && <div className="space-y-3">
+          <HomeEnergyCheckIn key={`energy-${user.id}`} {...dailySupport} />
+          <details className="rounded-xl border border-launch-gold/30 px-4">
+            <summary className="flex min-h-[56px] cursor-pointer items-center justify-between gap-2 text-base font-semibold text-launch-ink-deep">My day, my way <span className="text-sm text-launch-ink">{paceLabel}</span></summary>
+            <div className="pb-4"><HomePaceControls key={user.id} {...dailySupport} compact /></div>
+          </details>
+        </div>}
+        vision={visionCard} laterCount={laterToday.length} waitingCount={waiting} doneCount={weekDone}
+        later={laterToday.length ? <HomePriorities items={laterToday} mode="list" onToggle={e => void toggle(e)} onOpen={setOpenItem} /> : <p className="text-base text-launch-ink-deep">Nothing else later today.</p>}
+        waiting={<div className="space-y-3 text-base text-launch-ink-deep"><p>Your saved steps wait until you choose a time.</p>{waiting > 0 && <button type="button" onClick={() => navigate('/launch/commit')} className="min-h-[56px] rounded-xl border border-launch-teal/40 px-4 font-semibold">Choose times</button>}</div>}
+        followThrough={<div className="space-y-4 text-base text-launch-ink-deep"><p>{weekDone} of {weekLive.length} done this week</p><StillOpenList /><button type="button" onClick={() => navigate('/launch/support')} className="flex min-h-[56px] items-center gap-2 rounded-xl px-2 font-semibold text-launch-ink"><Users className="h-5 w-5" aria-hidden />My Support Circle</button></div>}
+      />}
+
+      {offset === 0 && mode === 'list' && (
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(18rem,1fr)]">
           <div className="space-y-4">
-            {mode === 'dashboard' || visibleTop.length === 0 ? (
+            {visibleTop.length === 0 ? (
               <HomeNextStep event={nextStep} allDone={todayLive.length > 0 && todayOpen === 0}
                 onToggle={e => void toggle(e)} onReschedule={setOpenItem}
                 onConversation={e => navigate(`/launch/memory?open=${e.sourceRecordingId}`)}
@@ -259,7 +272,7 @@ export function QuietHome() {
         </div>
       )}
 
-      {offset === 0 && (
+      {offset === 0 && mode === 'list' && (
         <HomePaceDetails pace={dailySupport.pace} label="Follow-through, Circle and Vision">
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             <section aria-label="My follow-through this week" className={cn(card, 'launch-accent-done')}>
@@ -283,20 +296,7 @@ export function QuietHome() {
               </button>
             </section>
 
-            <section aria-label="My Vision in ACTion" className={cn(card, 'launch-accent-vision launch-card-vision')}>
-              <h2 className={label}><Compass className="h-5 w-5" aria-hidden />My Vision in ACTion</h2>
-              {vision ? (
-                <button type="button" onClick={() => navigate('/launch/vision-statement')} className="mt-3 block text-left text-base text-launch-ink-deep hover:underline">
-                  {vision.length > 140 ? `${vision.slice(0, 140)}…` : vision}
-                </button>
-              ) : user?.id && shouldOfferVision(firstSession.recorded, vision, false) ? (
-                <div className="mt-3"><VisionInvitation userId={user.id} /></div>
-              ) : (
-                <button type="button" onClick={() => navigate('/launch/vision-statement')} className="mt-3 min-h-[48px] text-left text-base text-launch-ink hover:underline">
-                  Shape the life I am building, one step at a time.
-                </button>
-              )}
-            </section>
+            {visionCard}
 
             <section aria-label="Still open" className={cn(card, 'launch-accent-time')}>
               <h2 className={label}><Inbox className="h-5 w-5" aria-hidden />Still open</h2>
@@ -307,11 +307,15 @@ export function QuietHome() {
         </HomePaceDetails>
       )}
 
-      <HomePaceDetails pace={offset === 0 ? dailySupport.pace : 'full'} label="See my week">
+      {(offset !== 0 || mode === 'list') && <HomePaceDetails pace={offset === 0 ? dailySupport.pace : 'full'} label="See my week">
         <div className={cn(card, 'launch-accent-time')}><HomeWeekStrip events={events} onOpen={setOpenItem} /></div>
-      </HomePaceDetails>
+      </HomePaceDetails>}
 
-      {user?.id && !(isCaregiver && subject === 'supporting') && <LaunchDailySupport {...dailySupport} />}
+      {/* Guidance follows the actual day, never pushes it off screen. */}
+      {offset === 0 && <LaunchInduction />}
+      {offset === 0 && (induction.finished || !induction.visible) && <FirstLoopCard />}
+      {resumeStep && firstSession.recorded && !induction.visible && <ResumeSetupCard step={resumeStep} />}
+      {mode === 'list' && user?.id && !(isCaregiver && subject === 'supporting') && <LaunchDailySupport {...dailySupport} />}
       {offset === 0 && <p className="pt-2 text-center text-sm text-launch-ink-deep/65">Step by step, you're building the life you choose. Every change saves as you go.</p>}
       <PriorityDetailSheet event={openItem} onClose={() => setOpenItem(null)} onSaved={() => void fetchEvents()} />
       <p className="pb-8 pt-2 text-center text-xs text-launch-ink/50">Today is mine. #IChoose</p>
