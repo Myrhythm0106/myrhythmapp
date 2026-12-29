@@ -21,8 +21,15 @@ Seeing notes during the discussion is a core requirement, not a later enhancemen
 
 Chosen in-session view: both. Short notes of the key points come first, with the full live words available on tap.
 
+Success standard: during a meeting, the person can see what was just said and respond straight away, without waiting for the recording to end or for notes to be processed.
+
+- One “Catch me up” control, always within thumb reach while recording. A tap shows the key points up to that moment within a few seconds; recording never stops or pauses for it.
+- The catch-up covers everything said since the last one, with “the last few minutes” first, because that is what the person is about to respond to.
+- If the short notes are not ready in time, show the live words for the last few minutes straight away rather than a waiting screen.
+- State how recent it is, for example “Up to 30 seconds ago”, so the person knows what it does and does not include.
+- Measure on a real iPhone how long a tap takes to show useful text. Do not describe it as immediate until that time is recorded.
 - Open on “Key points so far”: a short list, newest at the bottom, written in plain words and readable at a glance during a conversation.
-- Add points at sensible intervals (roughly each minute or at a natural pause). Never rewrite or reorder points already shown, so the person does not lose their place.
+- Between taps, add points quietly at sensible intervals (roughly each minute or at a natural pause). Never rewrite or reorder points already shown, so the person does not lose their place.
 - Each point opens the words it came from. A point with no clear source is not shown.
 - Label the list as provisional: “Notes so far. Checked again when you stop.” Points are never called agreed, and never become actions, diary entries or reminders without the existing review.
 - “Show full words” opens the live words beneath or beside the notes; closing it returns to the notes. The choice is remembered on the device.
