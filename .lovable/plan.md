@@ -14,6 +14,25 @@ Granola documents enhanced notes combining rough notes and conversation capture,
 
 ## Recommended priorities
 
+### 0. Refer back while the conversation continues
+First establish feasibility on a real iPhone, then make this the first user-facing addition.
+
+The current recorder captures microphone audio while showing recording status and optional personal notes. It does not display a live transcript. Add an optional “Show live words” view within the same recording workspace, not another recording flow.
+
+- Let the person read earlier words while recording continues, without stopping or restarting capture.
+- Keep the view closed unless requested. No requirement to watch a moving transcript throughout an appointment.
+- Separate words still being recognised from completed text segments. Explain that live text may contain errors and the saved transcript may differ after checking.
+- Let the person scroll back without being pulled to the newest words. Provide “Back to live” when they want to return.
+- Keep recording status and Pause/Stop accessible on a phone. Do not read every changing word aloud to screen readers.
+- Offer a simple mark for a passage to return to, without labelling it as agreed or creating an action.
+- If live text disconnects, preserve the original recording where capture remains active, keep earlier text visible, and clearly distinguish “Recording continues” from “Live words unavailable”. Never claim recording continues if the microphone has stopped.
+- After Stop, reconcile the live text with the saved transcript and preserve valid passage references. Do not retain a separate contradictory transcript as the authoritative source.
+- Honour transcript-only, actions-only and save-only output choices. Live text must not silently become a permanently retained transcript when the person chose otherwise.
+
+Practical value: someone can check what was just said while the conversation is still happening, rather than holding it in memory until the appointment ends.
+
+Privacy and cost gate: live transcription sends audio for processing before the recording ends, unlike a save-first workflow. Explain this before enabling it and preserve consent for recording other people. Before implementation, verify the selected service's published handling of audio, workspace availability and mobile behaviour. Do not enable new live transmission silently. Establish expected additional transcription cost before enabling this for everyone.
+
 ### 1. One clear conversation write-up
 Highest priority: improve the value of the saved conversation without adding another screen to learn.
 
@@ -65,6 +84,9 @@ Do not replace the existing review, assessment-informed time suggestions, option
 Direct Apple Watch capture, desktop system-audio capture, team workspaces, CRM integrations and custom template builders are not part of this plan. They add effort without first proving the memory-support value of the core phone journey.
 
 ## Technical details and effort
+- For live words, inspect the supported transcription SDK contract and available workspace models first. Streaming a result from a completed file is not proof of live microphone-input support. Build a feasibility check that exercises concurrent recording and incremental transcription on iPhone before committing to a transport or promising real-time delivery.
+- Reuse the existing microphone capture where supported; do not launch two competing recorders. Keep recoverable audio capture independent of live-text failures. Verify foreground, lock-screen, app-switch, incoming-call, pause/resume and network-loss behaviour. Do not promise background recording or simultaneous phone-call capture until tested.
+- If the supported service cannot accept incremental microphone audio, report that specific gap and present alternatives for approval. Do not silently substitute batch-after-save transcription or a new external service.
 - First verify the existing save, reopen, extraction and permission paths before changing the write-up.
 - Reuse the current recording, review and scheduling structure. Preserve source records and accepted commitments.
 - Persist new saved write-ups in the connected project service, not browser storage. Decide the smallest schema change after inspecting the existing saved-summary fields and live access policies in Build mode.
@@ -74,13 +96,14 @@ Direct Apple Watch capture, desktop system-audio capture, team workspaces, CRM i
 - Literal search is the lower-complexity starting point. AI questions and semantic search add runtime cost and verification effort; no cost estimate is claimed until usage and model choices are known.
 
 ## Verification and release gates
+0. Live reference: confirm words arrive before Stop, older text remains readable while new words arrive, marks resolve to the saved transcript, Pause/Continue stay aligned, and network loss does not silently stop or misrepresent recording. Check consent, output-mode retention and live-versus-final text handling. Run actual iPhone interruption tests, not just desktop microphone simulation.
 1. Test source distinctions, missing/removed transcripts, reformatting without changing commitments, search permissions and relevant retained results.
 2. Check real controls at phone widths, with readable labels, 56px primary targets, no sideways scrolling, optional details and recovery from errors.
 3. Complete a signed-in iPhone recording → save → reopen → review → diary → reminder → Done/Undo journey. Confirm real reminder delivery rather than treating a saved reminder as delivery proof.
 4. Check sharing and removal of access with two consenting accounts before claiming Support Circle continuity works end to end.
 5. Observe intended users, with consent, locating an instruction, finding its source and preparing for another appointment. Record task success, assistance required and their reported experience. Do not infer clinical benefit from automated tests.
 
-Build priorities 1 and 2 first. Add priority 3 after the underlying saved write-up and retrieval paths pass their checks. Keep conversation questions as a later decision rather than expanding the first release.
+Start with the live-reference feasibility and privacy/cost gates. If they pass, build priority 0, then priorities 1 and 2. Add priority 3 after the underlying saved write-up and retrieval paths pass their checks. Keep conversation questions as a later decision rather than expanding the first release. If live reference is blocked, continue only the independent approved work and state the blocker plainly.
 
 ## Sources
 - Granola enhanced notes: https://www.granola.ai/ai-note-taker
