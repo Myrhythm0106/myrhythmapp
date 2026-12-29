@@ -1,5 +1,12 @@
 # MyRhythm — task roadmap
 
+## Post-discharge evidence pack (29 Dec 2026)
+- [x] Source-backed candidate inventory and conservative proof levels, with both denominators visible.
+- [x] Reviewer sheet and four-week feasibility pilot pack with consent, baseline and honest outcome definitions.
+- [x] Coverage calculation and denominator safeguards: all 242 tests pass, build OK; document figures cross-checked against the module.
+- [ ] Independent panel and pilot results: require consenting survivors, caregivers and rehabilitation professional review.
+- [ ] Real iPhone, email delivery and two-account Circle checks remain prerequisites, not completed by documents.
+
 ## Reliable practice reminders and daily-use checks (29 Dec 2026)
 - [x] Save practice actions and Undo across refresh/Privacy, with one shared example state.
 - [x] Explicit day/time choice, Move to tomorrow, separate day sections and short source line.
