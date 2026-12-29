@@ -18,8 +18,80 @@ import { EditionBadge } from '@/components/launch/EditionBadge';
 import { MVPOnboardingModal } from './MVPOnboardingModal';
 import { useAuth } from '@/hooks/useAuth';
 import heroExecutiveImg from '@/assets/hero-composed-executive.jpg';
+import recordImg from '@/assets/step-record-consultation.jpg';
+import confirmImg from '@/assets/step-confirm-review.jpg';
+import scheduleImg from '@/assets/step-schedule-balance.jpg';
+import communityImg from '@/assets/step-community-circle.jpg';
 import { LANDING_AUDIENCES } from '@/launch/persona/journeyCopy';
-import { LaunchConnectedPreview } from '@/components/launch/LaunchConnectedPreview';
+
+const photoChapters = [
+  {
+    title: 'Record a conversation or upload a report',
+    image: recordImg,
+    alt: 'A Black man speaking with a specialist, with a phone on the table',
+    accent: 'act',
+    description: 'MyRhythm brings what was discussed, and what you were asked or agreed to do, into a clear write-up for you to check.',
+    details: ['Record with everyone’s permission, or upload a report.', 'Check the summary and next steps before choosing what to do.', 'Choose whether to keep the audio, the write-up, the actions, or all three.'],
+  },
+  {
+    title: 'Confirm next steps',
+    image: confirmImg,
+    alt: 'A Black woman professional reviewing her next steps on a tablet in a bright office',
+    accent: 'act',
+    description: 'See what you were asked or agreed to do, with guidance and suggestions kept separate. You choose which steps to accept.',
+    details: ['Edit the wording, owner and dates before accepting a step.', 'Leave out a suggestion that does not fit.', 'Open the original wording when it is available, if you need the context.'],
+  },
+  {
+    title: 'Place it into your schedule',
+    image: scheduleImg,
+    alt: 'A Black professional planning his day at a desk, with his phone beside him',
+    accent: 'time',
+    description: 'MyRhythm suggests a time based on your answers, such as your best time of day. You can keep it, change it or leave the step out of your diary.',
+    details: ['Choose when to be reminded.', 'See the step in your diary, with its conversation linked.', 'When reminded, tick it off or choose another day. You stay in control.'],
+  },
+  {
+    title: 'Loop in someone you trust',
+    image: communityImg,
+    alt: 'Trusted people of different ages sharing a warm conversation around a table',
+    accent: 'people',
+    description: 'Invite a family member, friend or professional to support your follow-through, only if you want to.',
+    details: ['Choose who you invite and what each person can see.', 'Share a step or update without sharing your whole account.', 'Keep it private, or switch sharing off whenever you choose.'],
+  },
+];
+
+function PhotoJourney() {
+  return (
+    <section aria-label="What you can expect from MyRhythm" className="border-b border-launch-gold/30 bg-launch-paper py-10 md:py-16">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <h2 className="font-instrument text-3xl text-launch-ink-deep sm:text-4xl">What you can expect</h2>
+        <p className="mt-3 font-worksans text-base leading-7 text-launch-ink">From the conversation to a completed step, with your choices at every stage. Tap to read more.</p>
+        <div className="mt-8 space-y-8 md:space-y-12">
+          {photoChapters.map((chapter, index) => (
+            <article key={chapter.title} aria-labelledby={`photo-chapter-${index}`} className={`launch-card launch-accent-${chapter.accent} overflow-hidden md:grid md:grid-cols-2 md:items-center`}>
+              <img src={chapter.image} alt={chapter.alt} loading="lazy" width={1280} height={1024} className={`aspect-[4/3] w-full object-cover md:aspect-[5/4] ${index % 2 ? 'md:order-2' : ''}`} />
+              <div className="p-5 sm:p-8">
+                <h3 id={`photo-chapter-${index}`} className="font-instrument text-2xl leading-tight text-launch-ink-deep sm:text-3xl">{chapter.title}</h3>
+                {index === 3 && <p className="mt-3 font-worksans text-base font-semibold text-launch-teal">No one walks alone.</p>}
+                <Collapsible className="mt-4 border-t border-launch-gold/30">
+                  <CollapsibleTrigger className="group flex min-h-14 w-full items-center justify-between gap-3 py-3 text-left font-worksans text-base font-semibold text-launch-teal">
+                    What you can expect
+                    <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="font-worksans text-base leading-7 text-launch-ink">
+                    <p className="pt-2">{chapter.description}</p>
+                    <ul className="mt-4 list-disc space-y-2 pb-2 pl-5">
+                      {chapter.details.map(detail => <li key={detail}>{detail}</li>)}
+                    </ul>
+                  </CollapsibleContent>
+                </Collapsible>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function MVPCore4C() {
   const navigate = useNavigate();
@@ -234,9 +306,7 @@ export function MVPCore4C() {
           </div>
         </section>
 
-        <div className="border-b border-launch-gold/30 bg-launch-paper px-5 py-10 md:px-8 md:py-16">
-          <div className="mx-auto max-w-3xl"><LaunchConnectedPreview /></div>
-        </div>
+        <PhotoJourney />
 
         <section aria-labelledby="audience-heading" className="border-b border-launch-gold/30 bg-launch-ivory py-14 md:py-18">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
