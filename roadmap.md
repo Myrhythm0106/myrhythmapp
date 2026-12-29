@@ -1,5 +1,13 @@
 # MyRhythm — task roadmap
 
+## Notes while the conversation continues (29 Dec 2026)
+- [x] Opt-in "Notes while recording": Catch me up, key points with their source words, full live words on tap, Mark this moment. Uses the recorder's own microphone; nothing on screen is saved.
+- [x] Short-notes service answered a fictional four-line conversation in about 3 seconds with sourced points only.
+- [x] Simulated conversation passed at 320, 390 and 1280px: off by default, pause/continue, lost connection, failed notes, retry, no sideways scrolling, 56px buttons.
+- [ ] Real conversation on the owner's iPhone, signed in: confirm live words arrive, time a Catch me up tap, test lock screen, app switch and an incoming call. Needs owner phone.
+- [ ] Owner to confirm the transcription provider's training opt-out and live pricing in their AssemblyAI account before switching this on for everyone.
+- [ ] Next from the approved plan, after the phone check: fuller write-up per format, search inside transcripts and summaries, short briefing before the next conversation.
+
 ## Phone-first Memory Bridge (29 Dec 2026)
 - [x] Follow through to done wording on landing and relevant welcome/payment/recording copy.
 - [x] Optional rough notes and three review formats, saved in existing recording metadata, separate from transcript extraction.

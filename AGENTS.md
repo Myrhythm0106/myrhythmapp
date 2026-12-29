@@ -45,3 +45,4 @@
 - Home shows the four-step welcome at the top only on first entry until finished or skipped; once finished or skipped, Today, at a glance comes first and any resume pill or first-loop guidance follows below it; why: new users get clear orientation first, and returning users always meet their day straight away.
 
 - Scheduled reminder callbacks use a private Vault-held scheduler token verified by a service-only RPC, never a public key or service-role caller credential; why: only the scheduler may trigger cross-user delivery.
+- Live words during recording (`useLiveReference`) listen to the existing recorder's microphone stream and never open a second recorder; live words and key points stay in memory only and are opt-in per device; why: a live-text failure must never affect the recording, and the saved transcript stays the single authoritative source.

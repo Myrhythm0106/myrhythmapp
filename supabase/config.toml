@@ -104,3 +104,6 @@ verify_jwt = false
 [functions.calendar-feed]
 verify_jwt = false
 
+
+[functions.live-key-points]
+verify_jwt = true

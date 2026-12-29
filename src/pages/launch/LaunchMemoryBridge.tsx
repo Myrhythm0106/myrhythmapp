@@ -43,6 +43,9 @@ import { NEXT_TIER, RECORDING_LIMITS, formatClock, formatMinutes } from '@/confi
 import { uploadRecordingFile, isSupportedRecordingFile, friendlyUploadTitle } from '@/utils/uploadRecordingFile';
 import { CaptureHub } from '@/components/memoryBridge/CaptureHub';
 import { ConversationNotes } from '@/components/memoryBridge/ConversationNotes';
+import { LiveReference, LiveReferenceChoice } from '@/components/memoryBridge/LiveReference';
+import { useLiveReference } from '@/hooks/memoryBridge/useLiveReference';
+import { clock } from '@/lib/memoryBridge/liveWords';
 import { conversationFormat, readReviewMetadata, CONVERSATION_FORMATS, type ConversationFormat } from '@/components/memoryBridge/conversationFormat';
 import { OutputModeChooser } from '@/components/memoryBridge/OutputModeChooser';
 import { TranscriptView } from '@/components/memoryBridge/TranscriptView';
@@ -174,6 +177,30 @@ export default function LaunchMemoryBridge() {
 
   const { prefs: capturePrefs } = useCapturePreferences();
   const micLevel = useMicLevel(mediaStream, isRecording && !isPaused);
+  // Notes while recording: off until the person turns it on, remembered on this device.
+  const liveKey = `myrhythm:live-reference:${user?.id ?? 'anon'}`;
+  const [liveEnabled, setLiveEnabledState] = useState(false);
+  const [liveFullWords, setLiveFullWordsState] = useState(false);
+  useEffect(() => {
+    try {
+      setLiveEnabledState(localStorage.getItem(liveKey) === 'on');
+      setLiveFullWordsState(localStorage.getItem(`${liveKey}:full`) === 'open');
+    } catch { /* storage unavailable: stays off */ }
+  }, [liveKey]);
+  const setLiveEnabled = (value: boolean) => {
+    setLiveEnabledState(value);
+    try { localStorage.setItem(liveKey, value ? 'on' : 'off'); } catch { /* not remembered */ }
+  };
+  const setLiveFullWords = (open: boolean) => {
+    setLiveFullWordsState(open);
+    try { localStorage.setItem(`${liveKey}:full`, open ? 'open' : 'closed'); } catch { /* not remembered */ }
+  };
+  const liveSecondsRef = useRef(0);
+  liveSecondsRef.current = duration;
+  const live = useLiveReference({
+    stream: mediaStream, recording: isRecording, paused: isPaused, enabled: liveEnabled,
+    getSeconds: () => liveSecondsRef.current,
+  });
   const allowance = useRecordingAllowance();
   const sessionCapSeconds = allowance.limits.perRecordingMinutes * 60;
   const remainingSessionSeconds = Math.max(0, sessionCapSeconds - duration);
@@ -1097,6 +1124,23 @@ export default function LaunchMemoryBridge() {
                   )}
                 </>
               )}
+              {(state === 'recording' || state === 'paused' || (state === 'reviewing' && live.segments.length > 0)) && liveEnabled && (
+                <LiveReference
+                  recording={isRecording}
+                  status={live.status}
+                  segments={live.segments}
+                  interim={live.interim}
+                  points={live.points}
+                  notesStatus={live.notesStatus}
+                  seconds={duration}
+                  fullWordsOpen={liveFullWords}
+                  onFullWordsOpenChange={setLiveFullWords}
+                  onCatchUp={() => void live.catchUp()}
+                  onRetry={live.retry}
+                  onMark={(at) => setRoughNotes(prev => `${prev}${prev && !prev.endsWith('\n') ? '\n' : ''}Come back to ${clock(at)}\n`)}
+                />
+              )}
+              {state !== 'reviewing' && <LiveReferenceChoice enabled={liveEnabled} onChange={setLiveEnabled} />}
               <ConversationNotes notes={roughNotes} format={reviewFormat} onNotesChange={setRoughNotes} onFormatChange={setReviewFormat} disabled={isProcessing || isExtracting} />
             </div>
           </LaunchCard>
