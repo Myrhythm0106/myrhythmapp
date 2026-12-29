@@ -373,3 +373,9 @@
 - [ ] Owner: verify the sending domain so reminder emails can go out
 - [ ] Owner: real iPhone check that a reminder pops up with Done and Later, and that "what was said" shows on a step
 - [ ] Remove `backfill-source-quotes` once no more old steps need filling
+
+## Security warnings (29 Dec 2026)
+- [x] 90 database warnings reduced to 49: 26 internal routines tightened, two lookup paths fixed
+- [ ] Owner: turn on leaked password protection in Supabase (Authentication settings)
+- [ ] Owner: upgrade the database version in Supabase (Settings, Infrastructure)
+- Left on purpose: routines needed before sign-in or by access rules; three tables with no rules are locked to everyone except internal routines
