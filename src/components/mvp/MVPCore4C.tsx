@@ -368,7 +368,7 @@ export function MVPCore4C() {
           <div className="mx-auto max-w-3xl px-5 md:px-8">
             <EditionBadge variant="inline" />
             <h2 className="mt-6 font-instrument text-4xl leading-tight text-launch-ink-deep md:text-6xl">
-              You do not need to hold the whole plan in your head.
+              You do not need to hold the whole day in your head.
             </h2>
             <p className="mx-auto mt-6 max-w-2xl font-worksans text-lg leading-8 text-launch-ink-deep/70">
               Founding Members help shape a simpler way to follow through to done, from the moment something is said.
