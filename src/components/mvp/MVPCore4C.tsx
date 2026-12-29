@@ -171,7 +171,7 @@ export function MVPCore4C() {
                 You don’t have to remember it all.
               </h1>
               <p className="mt-4 max-w-2xl font-instrument text-xl leading-snug text-launch-ink-deep md:mt-6 md:text-2xl">
-                MyRhythm helps you keep track of appointments and follow through on what you agreed to do at work, with family and for yourself. Whether you’re rebuilding after a brain injury, living with a long-term condition, or simply have a full life, it’s more than a reminder. It stays with you from the moment something is agreed until it’s done.
+                MyRhythm captures what was discussed, picks out what you were asked or agreed to do with a doctor, at work, with family or for yourself, and helps you follow it through. Whether you’re rebuilding after a brain injury, living with a long-term condition, or simply have a full life, it stays with you from the moment something is said until it’s done.
               </p>
               <p className="mt-3 font-worksans text-base font-bold italic leading-7 text-launch-ink-deep/85 md:mt-5 md:text-lg md:leading-8">
                 Captures it. Plans it. Keeps it. Follows it through.{" "}
