@@ -9,4 +9,9 @@ describe('Quick Start matches the promise', () => {
     expect(quick.map((q) => q.id)).not.toContain('energyDip');
     expect(quick.find((q) => q.id === 'planningRhythm')?.kind).toBe('day-strip');
   });
+  it('uses plain wording for appointment recall rather than cryptic phrasing', () => {
+    const recall = quick.find((q) => q.id === 'memoryRecall');
+    expect(recall?.title).toContain('remember');
+    expect(recall?.title).not.toContain('what’s left');
+  });
 });

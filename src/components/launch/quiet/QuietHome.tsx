@@ -153,6 +153,7 @@ export function QuietHome() {
 
   return (
     <div className="launch-home-briefing mx-auto max-w-[1420px] space-y-6 px-0 py-2 sm:px-2 sm:py-4">
+      {offset === 0 && induction.visible && <LaunchInduction />}
       <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -308,8 +309,8 @@ export function QuietHome() {
         <div className={cn(card, 'launch-accent-time')}><HomeWeekStrip events={events} onOpen={setOpenItem} /></div>
       </HomePaceDetails>}
 
-      {/* Guidance follows the actual day, never pushes it off screen. */}
-      {offset === 0 && <LaunchInduction />}
+      {/* Once skipped or finished, any resume pill and follow-on guidance sit below Today. */}
+      {offset === 0 && !induction.visible && <LaunchInduction />}
       {offset === 0 && (induction.finished || !induction.visible) && <FirstLoopCard />}
       {resumeStep && firstSession.recorded && !induction.visible && <ResumeSetupCard step={resumeStep} />}
       {mode === 'list' && user?.id && !(isCaregiver && subject === 'supporting') && <LaunchDailySupport {...dailySupport} />}

@@ -24,11 +24,11 @@ interface Props {
 
 const picked = (a: AssessmentAnswer) => [a.primary, ...a.alsoFits].filter(Boolean);
 
-/** One screen for both: when I'm sharp, and when I'm running on empty. */
+/** One screen for both: when my mind is clearest, and when my energy dips. */
 export function DayStripStep({ sharp, empty, onToggle }: Props) {
   const rows = [
-    { id: 'planningRhythm' as const, label: 'I’m sharpest…', opts: SHARP, chosen: picked(sharp), tone: 'teal' },
-    { id: 'energyDip' as const, label: 'I’m running on empty…', opts: EMPTY, chosen: picked(empty), tone: 'ember' },
+    { id: 'planningRhythm' as const, label: 'My mind is clearest…', opts: SHARP, chosen: picked(sharp), tone: 'teal' },
+    { id: 'energyDip' as const, label: 'My energy usually dips…', opts: EMPTY, chosen: picked(empty), tone: 'ember' },
   ];
   return (
     <div className="space-y-5 pb-4">

@@ -105,7 +105,7 @@ const QUESTIONS: AssessmentQuestion[] = [
   {
     id: 'memorySlips', yes: 'Y', tier: 'quick', promise: 'Captures it', letter: 'R', word: 'Remember what matters', slot: 'rhythm', pillar: 'psychological',
     brainHealthLens: 'What I most want help remembering', // ref BH-09
-    title: 'Which of these has caught me out lately?',
+    title: 'Which of these has been hardest to keep track of lately?',
     subtitle: 'This is what I most want help remembering.',
     multiSelect: true, section: 'planning', scored: false,
     options: [
@@ -118,7 +118,7 @@ const QUESTIONS: AssessmentQuestion[] = [
   {
     id: 'memoryRecall', yes: 'Y', tier: 'quick', promise: 'Captures it', letter: 'R', word: 'Remember what matters', slot: 'rhythm', pillar: 'psychological',
     brainHealthLens: 'Remembering what was agreed', // ref BH-09
-    title: 'I’ve just left an important appointment. By the time I’m home, what’s left?',
+    title: 'After an important appointment, how much do I usually remember once I get home?',
     section: 'planning', scored: false,
     options: [
       { value: 'most', label: 'Most of it. I’m fine for now.', score: 0, reply: "Good. I'll still keep a copy, so nothing fades by next week." },
@@ -132,8 +132,8 @@ const QUESTIONS: AssessmentQuestion[] = [
   {
     id: 'planningRhythm', yes: 'S', tier: 'quick', promise: 'Plans it', kind: 'day-strip', letter: 'Y', word: 'Your brain, your starting point', slot: 'yesReality', pillar: 'biological',
     brainHealthLens: 'When my thinking is clearest and when energy drops',
-    title: 'Tap when I’m sharp, and when I’m running on empty.',
-    subtitle: 'Important things go in my sharp times. My empty times stay light.',
+    title: 'When is my mind clearest, and when does my energy dip?',
+    subtitle: 'Important steps go in my clearer times. Low-energy times stay light.',
     multiSelect: true, section: 'planning', scored: false,
     options: [
       { value: 'morning', label: 'Morning', score: 0, reply: "I'll put important things in your mornings." },
@@ -145,7 +145,7 @@ const QUESTIONS: AssessmentQuestion[] = [
   {
     id: 'energyDip', yes: 'S', tier: 'quick', hidden: true, letter: 'Y', word: 'Your pace, your capacity', slot: 'yourVictories', pillar: 'biological',
     brainHealthLens: 'When energy usually drops',
-    title: 'And when am I running on empty?',
+    title: 'And when does my energy usually dip?',
     multiSelect: true, section: 'planning', scored: false,
     options: [
       { value: 'mid-morning', label: 'Mid-morning', score: 0, reply: 'Mid-mornings stay light.' },
@@ -234,7 +234,7 @@ const QUESTIONS: AssessmentQuestion[] = [
   {
     id: 'mindsetSlip', yes: 'E', tier: 'quick', promise: 'Resilient', letter: 'T', word: 'Turn intention into follow-through', slot: 'transform', pillar: 'psychological',
     brainHealthLens: 'How I talk to myself after a slip', // ref BH-10
-    title: 'Honestly, when I forget something, the voice in my head says…',
+    title: 'When I forget something, what do I usually say to myself?',
     section: 'planning', scored: false,
     options: [
       { value: 'kind', label: '“No harm done. I’ll sort it.”', score: 0, reply: "That kindness is a strength. I'll build on it." },
