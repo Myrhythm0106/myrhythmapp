@@ -1,5 +1,10 @@
 # MyRhythm — task roadmap
 
+## Phone and watch (29 Dec 2026)
+- [x] Help watch guide now says what actually happens: record on the watch, then upload it in MyRhythm. Removed the "one tap on my wrist" promise.
+- [ ] Dedicated watch app (Apple Watch / Wear OS): needs native apps, not a web page. Future phase, not launch.
+- [ ] Real iPhone check: watch Voice Memos → Save to Files → Memory Bridge Upload → written up. Needs owner phone.
+
 ## Notes while the conversation continues (29 Dec 2026)
 - [x] Opt-in "Notes while recording": Catch me up, key points with their source words, full live words on tap, Mark this moment. Uses the recorder's own microphone; nothing on screen is saved.
 - [x] Short-notes service answered a fictional four-line conversation in about 3 seconds with sourced points only.

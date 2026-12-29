@@ -190,7 +190,7 @@ export default function LaunchHelp() {
       {/* Use MyRhythm from my watch */}
       <LaunchCard className="mb-6">
         <h3 className="font-semibold text-launch-ink mb-1">Use MyRhythm from my watch</h3>
-        <p className="text-sm text-launch-ink/70 mb-3">One tap to record on my wrist. MyRhythm does the thinking.</p>
+        <p className="text-sm text-launch-ink/70 mb-3">Record on my watch, then upload it in MyRhythm.</p>
         <div className="space-y-3 text-sm text-launch-ink/85">
           <div>
             <p className="font-medium text-launch-ink">Apple Watch</p>
@@ -207,6 +207,7 @@ export default function LaunchHelp() {
               <li>On my phone, open Memory Bridge and choose <strong>Upload</strong>, then pick the recording.</li>
             </ol>
           </div>
+          <p className="text-launch-ink/60">Live notes and Catch me up work while I record on my phone.</p>
           <p className="text-launch-ink/60">Nothing goes into my diary until I say yes.</p>
         </div>
       </LaunchCard>
