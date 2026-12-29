@@ -1,104 +1,81 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+// In-app reminders for conversation steps. Only the private scheduler may call this.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { decide, openDiaryId, whenLine, type DiaryState } from './reminderRules.ts';
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-    );
+    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
-    const nowIso = new Date().toISOString();
+    const token = req.headers.get('x-reminder-scheduler') ?? '';
+    const { data: allowed } = token
+      ? await supabase.rpc('verify_reminder_scheduler', { p_token: token })
+      : { data: false };
+    if (allowed !== true) return json({ error: 'Unauthorised' }, 401);
 
+    const now = new Date();
     const { data: due, error } = await supabase
-      .from("action_reminders")
-      .select("id, user_id, action_id, due_at, offset_days, tone")
-      .is("sent_at", null)
-      .lte("due_at", nowIso)
+      .from('action_reminders')
+      .select('id, user_id, action_id, due_at, offset_days')
+      .is('sent_at', null)
+      .lte('due_at', now.toISOString())
+      .order('due_at', { ascending: true })
       .limit(200);
-
     if (error) throw error;
 
-    let sent = 0;
+    let sent = 0, retired = 0, failed = 0;
 
     for (const reminder of due ?? []) {
       const { data: action } = await supabase
-        .from("extracted_actions")
-        .select("id, action_text, status, archived_at, completion_date, end_date")
-        .eq("id", reminder.action_id)
+        .from('extracted_actions')
+        .select('id, action_text, status, archived_at')
+        .eq('id', reminder.action_id)
         .maybeSingle();
+      const { data: diaryRows } = await supabase
+        .from('calendar_events')
+        .select('id, status, reminder_status')
+        .eq('extracted_action_id', reminder.action_id);
+      const diary = (diaryRows ?? []) as DiaryState[];
 
-      // Its diary item answered Done / Let it go anywhere in the app also counts as finished.
-      const { data: diary } = await supabase
-        .from("calendar_events")
-        .select("status, reminder_status")
-        .eq("extracted_action_id", reminder.action_id);
-      const diaryClosed = (diary ?? []).some(
-        (e: { status: string | null; reminder_status: string | null }) =>
-          ["done", "completed", "cancelled"].includes(e.status ?? "") ||
-          ["done", "let_go", "cancelled"].includes(e.reminder_status ?? ""),
-      );
-
-      // Skip anything already finished or archived, no nagging on done work.
-      const finished =
-        !action ||
-        action.archived_at ||
-        diaryClosed ||
-        ["done", "completed", "cancelled"].includes(action.status ?? "");
-
-      if (!finished) {
-        const offset = reminder.offset_days ?? 0;
-        const when =
-          offset < 0
-            ? `in ${Math.abs(offset)} day${Math.abs(offset) === 1 ? "" : "s"}`
-            : offset === 0
-            ? "today"
-            : `${offset} day${offset === 1 ? "" : "s"} ago`;
-
-        const body =
-          offset > 0
-            ? `Still open: "${action.action_text}" was due ${when}. Want to move it or close it?`
-            : `"${action.action_text}" is due ${when}.`;
-
-        await supabase.from("cross_device_notifications").insert({
+      if (decide(reminder.due_at, action, diary, now) === 'send' && action) {
+        // Shown only inside the signed-in app; same shape as a diary reminder so Done and Later work.
+        const { error: noticeError } = await supabase.from('cross_device_notifications').insert({
           user_id: reminder.user_id,
-          notification_type: "action_reminder",
-          device_source: "server",
+          notification_type: 'reminder',
+          device_source: 'server',
           data: {
-            action_id: reminder.action_id,
-            title: "My next step",
-            body,
-            tone: reminder.tone ?? "steady",
-            offset_days: offset,
+            event_id: openDiaryId(diary),
+            event_title: action.action_text,
+            reminder_time: whenLine(reminder.offset_days ?? 0),
+            extracted_action_id: reminder.action_id,
           },
-          expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+          expires_at: new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString(),
         });
-
+        if (noticeError) {
+          // Not delivered, so not marked: the next run tries again.
+          console.error('send-action-reminders notice failed', reminder.id, noticeError.message);
+          failed++;
+          continue;
+        }
         sent++;
+      } else {
+        retired++;
       }
 
-      await supabase
-        .from("action_reminders")
-        .update({ sent_at: nowIso })
-        .eq("id", reminder.id);
+      const { error: markError } = await supabase
+        .from('action_reminders').update({ sent_at: now.toISOString() }).eq('id', reminder.id);
+      if (markError) console.error('send-action-reminders mark failed', reminder.id, markError.message);
     }
 
-    return new Response(JSON.stringify({ processed: due?.length ?? 0, sent }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    console.log(`send-action-reminders: ${due?.length ?? 0} due, ${sent} sent, ${retired} retired, ${failed} to retry`);
+    return json({ processed: due?.length ?? 0, sent, retired, failed });
   } catch (e) {
-    console.error("send-action-reminders error", e);
-    return new Response(JSON.stringify({ error: String(e) }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    console.error('send-action-reminders error', e);
+    return json({ error: 'Reminders could not be checked' }, 500);
   }
 });

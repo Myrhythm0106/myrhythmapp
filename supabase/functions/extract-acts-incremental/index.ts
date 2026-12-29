@@ -2,6 +2,7 @@ import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.8';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { verifiedQuote } from './sourceQuote.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -224,6 +225,7 @@ Many recordings are talks, sermons, lectures, appointments or family conversatio
 📋 KEY RULES:
 - Start with VERB (CALL, EMAIL, SCHEDULE, BOOK, CREATE, COMPLETE, etc.)
 - Include WHO + WHAT + WHY
+- For every item, copy into source_quote the exact words from the transcript it came from, word for word, at most two sentences. Never paraphrase or tidy them. Leave it empty if it was not said in one passage
 - Infer dates: "by Friday" → actual date, "soon" → tomorrow
 - Break complex tasks into 2-3 micro-tasks
 - Include emotional stakes for motivation
@@ -265,6 +267,7 @@ Be encouraging and supportive - remember these users may have memory challenges.
                         type: 'object',
                         properties: {
                           action_text: { type: 'string' },
+                          source_quote: { type: 'string', description: 'The exact words from the transcript this item came from, copied word for word, at most two sentences. Empty string if it was not said in one passage.' },
                           category: { type: 'string', enum: ['action', 'watch_out', 'depends_on', 'note'] },
                           assigned_to: { type: 'string' },
                           due_context: { type: 'string' },
@@ -426,6 +429,8 @@ Be encouraging and supportive - remember these users may have memory challenges.
       meeting_recording_id: meetingId,
       user_id: userId,
       action_text: action.action_text || action.action || 'DEFINE next step needed',
+      // Kept only when the words are found in the transcript exactly; otherwise left empty, never guessed.
+      source_quote: verifiedQuote(action.source_quote, transcript),
       extraction_method: ALLOWED_METHODS.includes(action.extraction_method || extractionMethod)
         ? (action.extraction_method || extractionMethod)
         : 'lovable-ai',
