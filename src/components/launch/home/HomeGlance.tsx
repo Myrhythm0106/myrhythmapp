@@ -27,13 +27,13 @@ export function HomeGlance(props: Props) {
       <div className="min-w-0" style={{ gridArea: 'step' }}>{props.nextStep}</div>
       <aside aria-label="My energy today" className="min-w-0" style={{ gridArea: 'energy' }}>{props.energy}</aside>
         <section aria-label="The rest of my day" className="launch-glance-strip rounded-2xl" style={{ gridArea: 'summary' }}>
-          <div className="grid grid-cols-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3">
             {rows.map(({ id, label, value, icon: Icon, accent }) => (
               <button key={id} type="button" aria-expanded={open === id} aria-controls={`home-glance-${id}`}
                 onClick={() => setOpen(open === id ? null : id)}
-                className={cn('launch-glance-summary flex min-h-[96px] min-w-0 flex-col items-start justify-center gap-2 px-3 py-4 text-left sm:px-5', accent)}>
-                <span className="flex w-full items-center justify-between gap-1"><Icon className="h-5 w-5 launch-accent-text" aria-hidden /><span className="text-xl font-semibold tabular-nums text-launch-ink-deep">{value}</span></span>
-                <span className="flex w-full items-center justify-between gap-1 text-base font-medium leading-snug text-launch-ink-deep">{label}<ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open === id && 'rotate-180')} aria-hidden /></span>
+                className={cn('launch-glance-summary flex min-h-[64px] min-w-0 items-center gap-3 px-5 py-4 text-left sm:min-h-[96px] sm:flex-col sm:items-start sm:justify-center sm:gap-2', accent)}>
+                <span className="flex shrink-0 items-center justify-between gap-3 sm:w-full"><Icon className="h-5 w-5 launch-accent-text" aria-hidden /><span className="text-xl font-semibold tabular-nums text-launch-ink-deep">{value}</span></span>
+                <span className="flex w-full items-center justify-between gap-3 text-base font-medium leading-snug text-launch-ink-deep">{label}<ChevronDown className={cn('h-4 w-4 shrink-0 transition-transform', open === id && 'rotate-180')} aria-hidden /></span>
               </button>
             ))}
           </div>

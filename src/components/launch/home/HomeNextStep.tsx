@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CalendarPlus, Check, Clock, MessageSquareText, Mic } from 'lucide-react';
+import { ArrowRight, CalendarPlus, Check, Clock, MessageSquareText } from 'lucide-react';
 import { format } from 'date-fns';
 import type { LaunchCalendarEvent } from '@/hooks/useLaunchCalendarEvents';
 
@@ -16,11 +16,10 @@ interface Props {
   onReschedule: (event: LaunchCalendarEvent) => void;
   onConversation: (event: LaunchCalendarEvent) => void;
   onPlan: () => void;
-  onRecord?: () => void;
 }
 
 /** The single current commitment. Secondary items stay outside this card. */
-export function HomeNextStep({ event, allDone, onToggle, onReschedule, onConversation, onPlan, onRecord }: Props) {
+export function HomeNextStep({ event, allDone, onToggle, onReschedule, onConversation, onPlan }: Props) {
   return (
     <section aria-label="Your next step" className={`launch-card launch-card-hero ${allDone && !event ? 'launch-accent-done' : 'launch-accent-act'} rounded-2xl p-6 sm:p-8`}>
       <h2 className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-launch-ink-deep sm:text-3xl"><span className="launch-badge">{allDone && !event ? <Check className="h-5 w-5" aria-hidden /> : <ArrowRight className="h-5 w-5" aria-hidden />}</span>Your next step</h2>
@@ -57,8 +56,6 @@ export function HomeNextStep({ event, allDone, onToggle, onReschedule, onConvers
             {allDone ? 'Everything in your diary is done. The rest of the day is yours.' : 'Nothing needs your attention right now. Your day is open.'}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-          {!allDone && onRecord && <button type="button" onClick={onRecord}
-            className="mt-5 inline-flex min-h-[56px] items-center gap-2 rounded-xl bg-brand-orange-500 px-5 font-semibold text-primary-foreground hover:bg-brand-orange-600"><Mic className="h-5 w-5" aria-hidden /> Record</button>}
           <button type="button" onClick={onPlan}
             className="mt-5 inline-flex min-h-[56px] items-center gap-2 rounded-xl border border-launch-teal/45 px-5 font-semibold text-launch-ink hover:bg-launch-cream">
             <CalendarPlus className="h-5 w-5" aria-hidden /> {allDone ? 'Open my day' : 'Plan my day'}

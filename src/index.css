@@ -941,8 +941,11 @@ html, body {
   overflow: hidden;
 }
 .launch-theme .launch-glance-summary { background: hsl(var(--accent-c) / 0.07); }
-.launch-theme .launch-glance-summary + .launch-glance-summary { border-left: 1px solid hsl(var(--launch-gold) / 0.25); }
+.launch-theme .launch-glance-summary + .launch-glance-summary { border-top: 1px solid hsl(var(--launch-gold) / 0.25); }
 .launch-theme .launch-glance-summary:is(:hover, [aria-expanded="true"]) { background: hsl(var(--accent-c) / 0.15); }
+@media (min-width: 640px) {
+  .launch-theme .launch-glance-summary + .launch-glance-summary { border-top: 0; border-left: 1px solid hsl(var(--launch-gold) / 0.25); }
+}
 .launch-theme .launch-home-energy {
   background: linear-gradient(150deg, hsl(var(--launch-gold) / 0.2), hsl(var(--launch-ivory)) 85%);
   border-color: hsl(var(--launch-gold) / 0.38);

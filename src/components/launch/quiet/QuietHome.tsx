@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { addDays, format, isSameDay, startOfWeek, endOfWeek, min as minDate, max as maxDate } from 'date-fns';
-import { ChevronDown, ChevronLeft, ChevronRight, Compass, Inbox, ListChecks, Plus, TrendingUp, Users } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Compass, Inbox, ListChecks, TrendingUp, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { useFirstSession } from '@/launch/onboarding/useFirstSession';
 import { TierSwitcherPill } from './TierSwitcherPill';
@@ -156,7 +156,7 @@ export function QuietHome() {
       <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="mb-1 text-sm font-semibold uppercase tracking-[0.12em] text-launch-ink">My daily rhythm</p>
+            <p className="mb-1 text-sm font-semibold text-launch-ink">My daily rhythm</p>
             <h1 className="text-3xl font-semibold leading-tight tracking-[-0.035em] text-launch-ink-deep sm:text-4xl">
               {offset === 0 ? mode === 'dashboard' ? 'Today, at a glance' : 'Today, in detail' : offset === -1 ? 'Yesterday, at a glance' : 'Tomorrow, at a glance'}
             </h1>
@@ -177,8 +177,6 @@ export function QuietHome() {
                 {m === 'dashboard' ? 'At a glance' : 'Detailed view'}
               </button>)}
             </div>
-            <button type="button" onClick={() => navigate('/launch/memory?record=1')}
-              className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl px-3 font-semibold text-launch-ink hover:bg-launch-teal/10"><Plus className="h-5 w-5" aria-hidden /> Quick capture</button>
           </div>
           <p className="text-base leading-relaxed text-launch-ink-deep/75">{standing}</p>
         </> : <button type="button" onClick={() => setOffset(0)} className="min-h-[56px] rounded-xl border border-launch-teal/40 px-5 font-semibold text-launch-ink hover:bg-launch-cream">Back to today</button>}
@@ -202,7 +200,7 @@ export function QuietHome() {
         nextStep={<HomeNextStep event={nextStep} allDone={todayLive.length > 0 && todayOpen === 0}
           onToggle={e => void toggle(e)} onReschedule={setOpenItem}
           onConversation={e => navigate(`/launch/memory?open=${e.sourceRecordingId}`)}
-          onRecord={() => navigate('/launch/memory?record=1')} onPlan={() => navigate('/launch/calendar?view=day')} />}
+          onPlan={() => navigate('/launch/calendar?view=day')} />}
         energy={user?.id && <div className="space-y-3">
           <HomeEnergyCheckIn key={`energy-${user.id}`} {...dailySupport} />
           <details className="rounded-xl border border-launch-gold/30 px-4">
@@ -223,7 +221,6 @@ export function QuietHome() {
               <HomeNextStep event={nextStep} allDone={todayLive.length > 0 && todayOpen === 0}
                 onToggle={e => void toggle(e)} onReschedule={setOpenItem}
                 onConversation={e => navigate(`/launch/memory?open=${e.sourceRecordingId}`)}
-                onRecord={() => navigate('/launch/memory?record=1')}
                 onPlan={() => navigate('/launch/calendar?view=day')} />
             ) : (
               <section aria-label="Your priorities in detail" className={cn(card, 'launch-accent-act')}>
