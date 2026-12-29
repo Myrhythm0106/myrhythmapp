@@ -32,10 +32,30 @@ Add focused tests for:
 
 Check the actual public journey on an iPhone-sized screen and desktop: questions → preview → change to 15:00 → refresh → Done → Privacy → return → Undo → choose another date → Start over. Check source lines, folded full wording, button labels and no sideways scrolling. Read the build check after the final edits.
 
+## Testing and practical daily-use readiness
+
+Approval authorises implementation and verification, not a claim that the whole app is already dependable for daily use.
+
+**Practice testing gate:** complete the fixes above, pass the focused tests and public browser walkthrough, and confirm a clean build. This makes the fictional preview ready for the owner's iPhone review, not a substitute for real reminders.
+
+**Daily-use pilot gate:** check the real signed-in journey on an iPhone:
+1. Sign in, finish or skip the welcome, and reach Home without overlapping or repeated guidance.
+2. Record a short consenting test conversation, save it, reopen it after refresh, and check the summary, agreed/asked steps and optional source wording against the recording.
+3. Accept one step, schedule it, and verify that the conversation and diary show the same saved date/time after refresh. Move it and use Undo; both views must remain consistent.
+4. Receive the scheduled reminder on the iPhone, including an actual email from the verified domain when email is chosen. Confirm the provider's result and ask the owner to confirm inbox arrival; an accepted send alone is not proof of inbox delivery.
+5. Mark the step Done from the relevant surfaces; confirm it closes in the diary and conversation, no longer prompts as open, and reverses correctly with Undo.
+6. With two consenting accounts, verify Support Circle sharing off/on, private-item masking and removal of access.
+
+Record pass, fail or not checked for each gate in the roadmap in Build mode. Fix failures within the approved scope; report additional work needed for any separate real-app defect rather than claiming the practice fixes repaired it.
+
+Until these checks pass, use the app for a small, low-stakes pilot alongside existing reminders. Do not rely on it alone for medication, medical instructions or time-critical commitments. These checks do not certify clinical suitability or organisational endorsement.
+
+**Paid-launch gate:** separately verify registration → card → account access and cancellation before inviting paying users. That is not a prerequisite for testing a practice reminder, but it is a prerequisite for claiming the paid journey is ready.
+
 ## Technical details
 Extend the existing discovery storage helpers or add a small practice-state helper beside them. Store fictional practice state locally, not in the app's real calendar or user records. Lift discovery practice state into `LaunchDiscover` and pass it to the two preview surfaces; retain independent browser-only state for landing examples. Validate stored values and match them to the active example. No schema, authentication, real reminder timing or delivery changes are needed for these fixes.
 
 ## Other task still open
 Reminder emails remain a separate unfinished task. The current sender uses Resend and `noreply@myrhythmapp.com`; its key is configured. The website domain is connected, but that does not verify it for email. The Resend connection request was cancelled before execution, so provider verification and delivery have not been checked in this turn. Resume that connection and inspect the sending domain before changing any email setup; externally hosted DNS records need the domain owner's action where required.
 
-In Build mode, add these practice fixes and the email-access dependency to the current roadmap before implementation. No app files or roadmap were changed in Plan mode.
+In Build mode, add the practice fixes, email-access dependency and daily-use readiness checks to the current roadmap before implementation. No app files or roadmap were changed in Plan mode.
