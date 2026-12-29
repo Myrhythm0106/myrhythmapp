@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { verifiedQuote } from '../../../supabase/functions/extract-acts-incremental/sourceQuote';
+import { verifiedQuote } from '../../../supabase/functions/_shared/sourceQuote';
 
 const transcript = 'Nurse: Please ring the surgery on Friday morning to book your blood test. You said that\u2019s fine.';
 

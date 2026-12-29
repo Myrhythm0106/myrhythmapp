@@ -5,7 +5,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3.23.8';
 import { streamResponse } from 'npm:@lovable.dev/ai-gateway@0.4.1';
 import type {} from '../_shared/ai-gateway/models.d.ts';
-import { verifiedQuote } from '../extract-acts-incremental/sourceQuote.ts';
+import { verifiedQuote } from '../_shared/sourceQuote.ts';
 
 const bodySchema = z.object({ limit: z.number().int().min(1).max(5).default(3), offset: z.number().int().min(0).default(0) });
 const json = (body: unknown, status = 200) =>
