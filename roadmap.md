@@ -379,3 +379,8 @@
 - [ ] Owner: turn on leaked password protection in Supabase (Authentication settings)
 - [ ] Owner: upgrade the database version in Supabase (Settings, Infrastructure)
 - Left on purpose: routines needed before sign-in or by access rules; three tables with no rules are locked to everyone except internal routines
+
+## Reminder emails: waiting on the owner's domain records (checked 29 Dec 2026)
+- Resend reports myrhythmapp.com as failed. At GoDaddy the three records sit under the wrong names: the DKIM key is on the root instead of `resend._domainkey` (which holds an empty key), and the `send` MX and TXT records do not exist.
+- Stray MX records on the root (welcome, hi, enquiries, noreply, feedback-smtp) compete with Google mail and should be removed by the owner.
+- Recheck with the private `email-domain-status` function once the owner has corrected them, then send one test reminder.
