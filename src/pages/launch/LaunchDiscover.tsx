@@ -5,7 +5,6 @@ import { ArrowLeft, CalendarDays, Bell, Check } from 'lucide-react';
 import {
   buildBaseline,
   buildDiscoveryExample,
-  laterTimes,
   DISCOVERY_PATHS,
   DISCOVERY_FOCUS,
   DISCOVERY_SLIPS,
@@ -18,6 +17,7 @@ import {
 } from '@/launch/onboarding/discovery';
 import { planFromSearch, saveStartPlan, firstChargeLabel, type StartPlan } from '@/launch/onboarding/startPlan';
 import { LaunchConnectedPreview } from '@/components/launch/LaunchConnectedPreview';
+import { usePractice, PRACTICE_TODAY, nextPracticeDay, practiceDayLabel, practiceDateLabel, practiceSource, type PracticeController } from '@/launch/onboarding/discoveryPractice';
 
 const QUESTIONS = ['What brings you to MyRhythm?', 'When do you usually have most energy?', 'What slips most often?'];
 const WHY = [
@@ -35,18 +35,21 @@ function Choice({ label, onClick }: { label: string; onClick: () => void }) {
 }
 
 type Example = ReturnType<typeof buildDiscoveryExample>;
-interface Sample { status: 'open' | 'done' | 'notToday'; time: string }
-
-/** A made-up reminder the visitor can answer. Device-only: nothing is saved, added or sent. */
-function SampleReminder({ example }: { example: Example }) {
-  const [sample, setSample] = useState<Sample>({ status: 'open', time: example.time });
-  const [before, setBefore] = useState<Sample | null>(null);
+/** Fictional reminder, saved in this browser only, shared with the connected preview. */
+function SampleReminder({ example, practice }: { example: Example; practice: PracticeController }) {
+  const { state: { task, before }, change, undo } = practice;
+  const { done, time, date, owner } = task;
   const [picking, setPicking] = useState(false);
-  const [owner, setOwner] = useState(0);
-  const change = (next: Sample) => { setBefore(sample); setSample(next); setPicking(false); };
-  const undo = () => { if (before) setSample(before); setBefore(null); };
-  const { status, time } = sample;
-  const message = !before ? '' : status === 'done' ? 'Done. That one is closed.' : status === 'notToday' ? 'Moved to tomorrow. Nothing is lost.' : `Moved to Friday ${time}.`;
+  const [chosenDate, setChosenDate] = useState(date);
+  const [chosenTime, setChosenTime] = useState(time);
+  const [notice, setNotice] = useState('');
+  const openPicker = () => { setChosenDate(date); setChosenTime(time); setPicking(true); };
+  const saveTime = (event: React.FormEvent) => {
+    event.preventDefault();
+    change({ date: chosenDate, time: chosenTime });
+    setPicking(false);
+    setNotice(`Moved to ${practiceDateLabel(chosenDate)} at ${chosenTime}.`);
+  };
   const secondary = 'flex min-h-14 items-center rounded-md border px-4 text-launch-ink-deep';
 
   return (
@@ -55,7 +58,7 @@ function SampleReminder({ example }: { example: Example }) {
       <div className="grid gap-4 sm:grid-cols-[0.8fr_1.2fr]">
         <div className="rounded-xl border border-border bg-muted/60 p-3 font-worksans text-muted-foreground sm:p-5">
           <h2 className="text-base font-semibold">A calendar alert</h2>
-          <p className="mt-2 flex items-center gap-2 sm:mt-5"><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />Friday, {example.time}</p>
+          <p className="mt-2 flex items-center gap-2 sm:mt-5"><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true" />{practiceDateLabel(date)}, {time}</p>
           <p className="mt-2 text-lg font-medium">{example.calendarTitle}</p>
         </div>
         <div className="launch-card launch-accent-time p-5 font-worksans">
@@ -69,15 +72,16 @@ function SampleReminder({ example }: { example: Example }) {
             </figcaption>
           </figure>
           <p className="mt-2 text-base text-launch-ink">
-            {status === 'done' ? 'Done' : status === 'notToday' ? `Tomorrow · ${time}` : `${example.started ? 'Pick up where you left off' : "It's time"} · Friday ${time}`}
+            {done ? 'Done' : `${date === PRACTICE_TODAY || date === nextPracticeDay(PRACTICE_TODAY) ? `${practiceDayLabel(date)} · ` : ''}${practiceDateLabel(date)} · ${time}`}
           </p>
-          <p className={`mt-2 text-xl font-semibold leading-snug text-launch-ink-deep ${status === 'done' ? 'line-through opacity-70' : ''}`}>{example.purpose}</p>
+          <p className={`mt-2 text-xl font-semibold leading-snug text-launch-ink-deep ${done ? 'line-through opacity-70' : ''}`}>{example.purpose}</p>
+          <p className="mt-1 text-base text-launch-ink">{practiceSource(example.spokeWith)}</p>
           {example.detail && <p className="mt-2 text-base leading-relaxed text-launch-ink">{example.detail}</p>}
-          {example.youPickTime && status === 'open' && <p className="mt-2 text-base leading-relaxed text-launch-ink">A sample time. You pick the time that suits the day.</p>}
+          {example.youPickTime && !done && <p className="mt-2 text-base leading-relaxed text-launch-ink">A sample time. You pick the time that suits the day.</p>}
           {example.owners && (
             <p className="mt-2 flex flex-wrap items-center gap-x-3 text-base text-launch-ink">
               <span>Owner: <span className="font-semibold text-launch-ink-deep">{example.owners[owner]}</span></span>
-              <button type="button" onClick={() => setOwner(owner ? 0 : 1)} className="min-h-11 font-semibold text-launch-teal underline underline-offset-4">Change owner</button>
+              <button type="button" onClick={() => change({ owner: owner ? 0 : 1 })} className="min-h-11 font-semibold text-launch-teal underline underline-offset-4">Change owner</button>
             </p>
           )}
           {example.canWait && (
@@ -105,44 +109,60 @@ function SampleReminder({ example }: { example: Example }) {
             </details>
           )}
 
-          {status === 'open' && !picking && (
+          {!done && !picking && (
             <div role="group" aria-label="Answer the example reminder" className="mt-4 flex flex-wrap gap-2 text-base font-semibold">
-              <button type="button" onClick={() => change({ status: 'done', time })} className="flex min-h-14 items-center gap-1 rounded-md bg-launch-ink px-4 text-primary-foreground"><Check className="h-4 w-4" aria-hidden="true" />Done</button>
-              <button type="button" onClick={() => setPicking(true)} className={`${secondary} border-launch-teal/30`}>Later</button>
-              <button type="button" onClick={() => change({ status: 'notToday', time })} className={`${secondary} border-border`}>Not today</button>
+              <button type="button" onClick={() => { change({ done: true }); setNotice('Done. That step is closed.'); }} className="flex min-h-14 items-center gap-1 rounded-md bg-launch-ink px-4 text-primary-foreground"><Check className="h-4 w-4" aria-hidden="true" />Done</button>
+              <button type="button" onClick={openPicker} className={`${secondary} border-launch-teal/30`}>Choose day and time</button>
+              <button type="button" onClick={() => { const next = nextPracticeDay(date); change({ date: next }); setNotice(`Moved to ${practiceDateLabel(next)} at ${time}.`); }} className={`${secondary} border-border`}>{date === PRACTICE_TODAY ? 'Move to tomorrow' : 'Move a day ahead'}</button>
+              <p className="w-full text-base font-normal text-launch-ink">Next day: {practiceDateLabel(nextPracticeDay(date))} at {time}.</p>
             </div>
           )}
           {picking && (
-            <div role="group" aria-label="Choose a later time" className="mt-4 flex flex-wrap gap-2 text-base font-semibold">
-              {laterTimes(time).map(t => <button key={t} type="button" onClick={() => change({ status: 'open', time: t })} className={`${secondary} border-launch-teal/30`}>Friday {t}</button>)}
-              <button type="button" onClick={() => setPicking(false)} className="min-h-14 px-2 text-launch-ink underline underline-offset-4">Keep {time}</button>
-            </div>
+            <form aria-label="Choose day and time" onSubmit={saveTime} className="mt-4 space-y-3">
+              <label className="block text-base font-semibold text-launch-ink-deep">Practice date
+                <input type="date" required value={chosenDate} onChange={e => setChosenDate(e.target.value)} className="mt-1 min-h-14 w-full min-w-0 rounded-md border px-3" />
+              </label>
+              <label className="block text-base font-semibold text-launch-ink-deep">Practice time
+                <input type="time" required value={chosenTime} onChange={e => setChosenTime(e.target.value)} className="mt-1 min-h-14 w-full min-w-0 rounded-md border px-3" />
+              </label>
+              <div className="flex flex-wrap gap-2">
+                <button type="submit" className={`${secondary} border-launch-teal/30`}>Save time</button>
+                <button type="button" onClick={() => setPicking(false)} className={`${secondary} border-border`}>Cancel</button>
+              </div>
+            </form>
           )}
           <p role="status" className="mt-3 flex min-h-11 flex-wrap items-center gap-x-3 text-base leading-relaxed text-launch-ink">
-            {message || 'Done, later or not today. You choose.'}
-            {before && <button type="button" onClick={undo} className="min-h-11 font-semibold text-launch-teal underline underline-offset-4">Undo</button>}
+            {notice || (done ? 'Done. That step is closed.' : 'You choose when to take this step.')}
+            {before && <button type="button" onClick={() => { undo(); setNotice('Your previous choice is restored.'); }} className="min-h-14 font-semibold text-launch-teal underline underline-offset-4">Undo</button>}
           </p>
         </div>
       </div>
 
       <div aria-label="Example Today" className="launch-card launch-accent-done mt-4 p-4 font-worksans">
-        <h2 className="text-base font-semibold text-launch-ink-deep">Your Today</h2>
-        {status === 'notToday' ? (
-          <>
-            <p className="mt-2 text-base text-launch-ink">Nothing needs you now.</p>
-            <p className="mt-1 text-base text-launch-ink">Tomorrow · {time} · {example.purpose}</p>
-          </>
-        ) : (
-          <p className="mt-2 flex items-start gap-2 text-base text-launch-ink-deep">
-            {status === 'done' && <Check className="mt-1 h-4 w-4 shrink-0 text-launch-teal" aria-hidden="true" />}
-            <span className={status === 'done' ? 'line-through opacity-70' : ''}>{time} · {example.purpose}</span>
-            {status === 'done' && <span className="sr-only">Done</span>}
-          </p>
-        )}
+        <h2 className="text-base font-semibold text-launch-ink-deep">Today</h2>
+        <p className="mt-1 text-base text-launch-ink">Practice day: {practiceDateLabel(PRACTICE_TODAY)}.</p>
+        {date === PRACTICE_TODAY ? <p className={`mt-2 text-base text-launch-ink-deep ${done ? 'line-through opacity-70' : ''}`}>{done ? 'Done · ' : ''}{time} · {example.purpose}</p> : <p className="mt-2 text-base text-launch-ink">No practice task for today.</p>}
       </div>
+      {date !== PRACTICE_TODAY && <div aria-label="Example chosen day" className="launch-card launch-accent-time mt-3 p-4 font-worksans">
+        <h2 className="text-base font-semibold text-launch-ink-deep">{practiceDayLabel(date)}</h2>
+        <p className="mt-1 text-base text-launch-ink">{practiceDateLabel(date)}</p>
+        <p className={`mt-2 text-base text-launch-ink-deep ${done ? 'line-through opacity-70' : ''}`}>{done ? 'Done · ' : ''}{time} · {example.purpose}</p>
+      </div>}
       <p className="mt-3 font-worksans text-sm leading-relaxed text-launch-ink">Made-up example. Nothing is added or sent.</p>
     </section>
   );
+}
+
+function DiscoveryPractice({ example, exampleKey }: { example: Example; exampleKey: string }) {
+  const practice = usePractice(`discover:${exampleKey}`, example.time);
+  return <>
+    <div className="mt-6"><LaunchConnectedPreview example={example} practice={practice} /></div>
+    <details open={practice.state.task.reminderOpen} onToggle={e => practice.showReminder(e.currentTarget.open)} className="mt-4 rounded-lg border border-launch-gold/30 bg-white px-4">
+      <summary className="flex min-h-14 cursor-pointer items-center font-worksans text-base font-semibold text-launch-teal">Try your reminder</summary>
+      <SampleReminder example={example} practice={practice} />
+    </details>
+    <p role="status" className="mt-3 font-worksans text-base text-launch-ink">{practice.saved === false ? 'Practice saving is unavailable in this browser. Keep this page open to keep your changes. Nothing is added to your diary or sent.' : practice.saved === true ? 'Saved in this browser for practice only. Nothing is added to your diary or sent.' : 'Practice only. Nothing is added to your diary or sent.'}</p>
+  </>;
 }
 
 export default function LaunchDiscover() {
@@ -227,13 +247,7 @@ export default function LaunchDiscover() {
           <>
             <h1 className="font-serif text-3xl text-launch-ink-deep">See what you agreed to do and why.</h1>
             <p className="mt-2 font-worksans text-base leading-relaxed text-launch-ink">Less to hold in mind. Your next step is here when you need it.</p>
-            {example && <>
-              <div className="mt-6"><LaunchConnectedPreview example={example} /></div>
-              <details className="mt-4 rounded-lg border border-launch-gold/30 bg-white px-4">
-                <summary className="flex min-h-14 cursor-pointer items-center font-worksans text-base font-semibold text-launch-teal">Try your reminder</summary>
-                <SampleReminder key={`${path}-${focus}-${slip}`} example={example} />
-              </details>
-            </>}
+            {example && <DiscoveryPractice key={`${path}-${focus}-${slip}`} example={example} exampleKey={`${path}-${focus}-${slip}`} />}
 
             <fieldset className="mt-6">
               <legend className="mb-2 font-worksans text-base font-semibold text-launch-ink-deep">How you start</legend>

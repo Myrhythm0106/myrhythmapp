@@ -1,5 +1,14 @@
 # MyRhythm — task roadmap
 
+## Reliable practice reminders and daily-use checks (29 Dec 2026)
+- [x] Save practice actions and Undo across refresh/Privacy, with one shared example state.
+- [x] Explicit day/time choice, Move to tomorrow, separate day sections and short source line.
+- [x] 237 tests pass; public walkthrough passes at 320×740, 390×844 and 1280×1800 for refresh, Privacy, Done, Undo, Cancel, shared task, another date and reset. Clean build.
+- [ ] Email domain verification and delivery: awaiting Resend connection access.
+- [ ] Real iPhone signed-in capture → review → diary → reminder → Done/Undo: needs owner session and phone.
+- [ ] Two-account Circle checks and paid-journey check: needs consenting accounts and working payment setup.
+
+
 ## Calm, distinctive Home (29 Dec 2026)
 - [x] Compact heading and genuine At a glance / Detailed view separation; day before setup guidance.
 - [x] Warm focal step, one compact summary strip, visible Energy check-in and emerald Vision.

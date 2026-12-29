@@ -1,3 +1,4 @@
+import { clearDiscoveryPractice } from './discoveryPractice';
 import type { PathId } from './assessmentPaths';
 import type { FocusWindow } from './welcomeSettings';
 
@@ -68,6 +69,7 @@ export function saveDiscoveryDraft(draft: DiscoveryDraft) {
 
 /** Start over removes both the interrupted journey and any completed registration handoff. */
 export function clearDiscovery() {
+  clearDiscoveryPractice();
   try { localStorage.removeItem(DRAFT_KEY); } catch { /* storage unavailable */ }
   try { localStorage.removeItem(KEY); } catch { /* storage unavailable */ }
 }
