@@ -18,7 +18,7 @@ import { Button } from '@/components/ui/button';
 
 type Step = { title: string; text: string; primary: string; to?: string; secondary?: string };
 const STEPS: Record<InductionStep, Step> = {
-  welcome: { title: 'Welcome. Here is how MyRhythm helps you.', text: 'MyRhythm remembers, so you can follow through. Record what matters, choose your next steps, and find them waiting in your diary. This takes under a minute, and you can close it any time.', primary: 'Show me' },
+  welcome: { title: 'Welcome. Here is how MyRhythm helps you.', text: 'Record a conversation, check the next steps and choose a time. MyRhythm helps you follow through to done. This short welcome is optional. You can close it any time.', primary: 'Show me' },
   who: { title: 'Who are you using MyRhythm for?', text: 'One tap tailors the wording and first suggestions for you. Optional.', primary: 'Choose who it is for', to: '/launch/user-type?after=home', secondary: 'Not now' },
   rhythm: { title: 'Two quick settings, so MyRhythm fits you.', text: 'Choose when your mind feels clearest and where gentle reminders go.', primary: 'Save' },
   style: { title: 'How would you like to start?', text: 'Take a short tour of the four main places, or explore in your own time.', primary: 'Take the walkthrough', secondary: 'Discover in my own time' },

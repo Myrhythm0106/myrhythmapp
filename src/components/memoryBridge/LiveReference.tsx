@@ -12,15 +12,15 @@ export function LiveReferenceChoice({ enabled, onChange, disabled = false }: {
   enabled: boolean; onChange: (value: boolean) => void; disabled?: boolean;
 }) {
   return <div className="mx-auto my-5 max-w-xl rounded-xl border border-launch-teal/30 bg-card p-4 text-left">
-    <label htmlFor="live-reference" className="flex min-h-14 cursor-pointer items-center justify-between gap-4 text-base font-semibold text-launch-ink">
-      Notes while recording
-      <Switch id="live-reference" checked={enabled} onCheckedChange={onChange} disabled={disabled} />
+    <label htmlFor="live-reference" className="flex min-h-14 flex-wrap cursor-pointer items-center justify-between gap-3 text-base font-semibold text-launch-ink">
+      <span className="min-w-0 flex-1 basis-[150px]">Notes while recording</span>
+      <Switch id="live-reference" className="shrink-0" checked={enabled} onCheckedChange={onChange} disabled={disabled} />
     </label>
     <p className="text-base leading-relaxed text-launch-ink">
-      See key points and the words so far, while the conversation is still going. To do this, the sound is sent for processing as you record, not only after you save.
+      See what was said without stopping. When this is on, sound is sent for processing as you record.
     </p>
     <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-      Notes on screen are for you in the moment and are not saved. Only record people who have agreed to it.
+      Live notes are not saved. Record only with everyone’s permission.
     </p>
   </div>;
 }
@@ -61,26 +61,26 @@ export function LiveReference({ recording, status, segments, interim, points, no
       <Button variant="outline" className={`${outline} mt-3 w-full`} onClick={onRetry}>Try live words again</Button>
     )}
 
-    {recording && <Button variant="outline" className={`${outline} mt-3 w-full border-2 font-semibold`} onClick={() => { setCaughtUpAt(seconds); onCatchUp(); }}>
+    {recording && <Button variant="outline" disabled={notesStatus === 'loading'} className={`${outline} mt-3 w-full border-2 font-semibold`} onClick={() => { setCaughtUpAt(seconds); onCatchUp(); }}>
       {notesStatus === 'loading' ? <Loader2 className="h-5 w-5 animate-spin" /> : <ListChecks className="h-5 w-5" />}
       Catch me up
     </Button>}
     <p className="mt-2 text-base text-muted-foreground">{freshnessLabel(seconds, last ? last.atSeconds : null)}</p>
 
     {caughtUpAt !== null && recording && <div className="mt-4 rounded-lg bg-launch-teal/5 p-3">
-      <h3 className="text-base font-semibold text-launch-ink">The last few minutes</h3>
+      <h2 className="text-base font-semibold text-launch-ink">The last few minutes</h2>
       {recent.length
-        ? <div className="mt-2 space-y-2">{recent.map(s => <p key={s.id} className="text-base leading-relaxed text-launch-ink"><span className="text-muted-foreground">{clock(s.atSeconds)} </span>{s.text}</p>)}</div>
+        ? <div tabIndex={0} aria-label="Recent words" className="mt-2 max-h-56 overflow-y-auto space-y-2">{recent.map(s => <p key={s.id} className="text-base leading-relaxed text-launch-ink"><span className="text-muted-foreground">{clock(s.atSeconds)} </span>{s.text}</p>)}</div>
         : <p className="mt-2 text-base text-muted-foreground">No finished words in the last few minutes yet.</p>}
       <Button variant="ghost" className="mt-2 min-h-14 text-base underline underline-offset-4" onClick={() => setCaughtUpAt(null)}>Close</Button>
     </div>}
 
-    <h3 className="mt-5 text-base font-semibold text-launch-ink">Key points so far</h3>
-    <p className="text-base text-muted-foreground">Notes so far, taken from live words that may contain mistakes. Checked again when you stop.</p>
+    <h2 className="mt-5 text-base font-semibold text-launch-ink">Key points so far</h2>
+    <p className="text-base text-muted-foreground">Live notes may contain mistakes. They are not saved.</p>
     {notesStatus === 'paused' && <p className="mt-2 text-base font-medium text-launch-ink" role="status">Notes paused. {recording ? 'Recording continues. ' : ''}Tap Catch me up to try again.</p>}
     {points.length === 0
       ? <p className="mt-2 text-base text-muted-foreground">{notesStatus === 'loading' ? 'Writing the first points…' : 'Points appear here as the conversation goes on, or when you tap Catch me up.'}</p>
-      : <ul className="mt-3 space-y-2">{points.map(point => {
+      : <ul className="mt-3 space-y-2">{points.slice(-3).map(point => {
         const open = openPoint === point.id;
         return <li key={point.id} className="rounded-lg border border-launch-gold/30">
           <button type="button" aria-expanded={open} onClick={() => setOpenPoint(open ? null : point.id)} className="flex min-h-14 w-full items-center justify-between gap-3 p-3 text-left text-base leading-relaxed text-launch-ink">
@@ -93,6 +93,13 @@ export function LiveReference({ recording, status, segments, interim, points, no
           </div>}
         </li>;
       })}</ul>}
+    {points.length > 3 && <details className="mt-3 border-t border-launch-gold/30">
+      <summary className="flex min-h-14 cursor-pointer items-center text-base font-semibold text-launch-ink">Earlier key points ({points.length - 3})</summary>
+      <ul className="space-y-3 pb-3">{points.slice(0, -3).map(point => <li key={point.id} className="rounded-lg border border-launch-gold/30 p-3 text-base leading-relaxed text-launch-ink">
+        <p>{point.text}</p>
+        <details><summary className="flex min-h-14 cursor-pointer items-center font-semibold">Words this came from</summary>{point.sourceIds.map(id => byId.get(id)).filter(Boolean).map(s => <p key={s!.id} className="mt-2"><span className="text-muted-foreground">{clock(s!.atSeconds)} </span>{s!.text}</p>)}</details>
+      </li>)}</ul>
+    </details>}
 
     <div className="mt-5 flex flex-wrap gap-3">
       <Button variant="outline" className={`${outline} flex-1`} aria-expanded={fullWordsOpen} onClick={() => onFullWordsOpenChange(!fullWordsOpen)}>

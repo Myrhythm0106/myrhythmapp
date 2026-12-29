@@ -1,5 +1,13 @@
 # MyRhythm — task roadmap
 
+## Phone-first simplicity before watch support (29 Dec 2026)
+- [x] Smaller discovery choice batches, compact fictional preview and everyday core labels; all seven paths, answers, offers and practice changes preserved.
+- [x] Calm recording/live notes with earlier points folded, readable instructions, 56px actions, focus and reduced-motion support; capture, diary and sharing handlers unchanged.
+- [x] First-use task script and honest check results saved in docs; 270 tests pass. Public discovery and isolated actual Home/live-note controls pass at 320, 390, 837 and 1280px, including keyboard, 200% text zoom and recovery.
+- [ ] Full signed-in Home/Record → saved summary → Diary → reminder → Done/Undo and Circle checks: user-managed authentication cannot supply a sandbox session; needs owner-controlled accounts.
+- [ ] Real iPhone recording, Catch me up and interruption checks: needs owner's phone.
+- [ ] First-use observations with 5–8 consenting testers aged 13–17: needs owner-arranged participants and adult consent; not a claim that under-18 accounts are supported.
+
 ## Phone and watch (29 Dec 2026)
 - [x] Help watch guide now says what actually happens: record on the watch, then upload it in MyRhythm. Removed the "one tap on my wrist" promise.
 - [ ] Dedicated watch app (Apple Watch / Wear OS): needs native apps, not a web page. Future phase, not launch.

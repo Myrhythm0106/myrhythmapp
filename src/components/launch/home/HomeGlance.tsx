@@ -19,8 +19,8 @@ export function HomeGlance(props: Props) {
   const [open, setOpen] = React.useState<string | null>(null);
   const rows = [
     { id: 'later', label: 'Later today', value: props.laterCount, icon: Clock, accent: 'launch-accent-time', content: props.later },
-    { id: 'waiting', label: 'Waiting for a time', value: props.waitingCount, icon: ListChecks, accent: 'launch-accent-act', content: props.waiting },
-    { id: 'follow', label: 'Follow-through', value: props.doneCount, icon: TrendingUp, accent: 'launch-accent-done', content: props.followThrough },
+    { id: 'waiting', label: 'Not scheduled yet', value: props.waitingCount, icon: ListChecks, accent: 'launch-accent-act', content: props.waiting },
+    { id: 'follow', label: 'Done this week', value: props.doneCount, icon: TrendingUp, accent: 'launch-accent-done', content: props.followThrough },
   ];
   return (
     <div className="launch-glance-grid">

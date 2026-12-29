@@ -28,6 +28,13 @@ const PATHS: PathId[] = ['brain-injury', 'return-to-work', 'executive', 'adhd', 
 const FOCUSES: DiscoveryFocus[] = ['morning', 'afternoon', 'evening', 'varies', 'later'];
 const SLIPS: Slip[] = ['what-was-said', 'appointments', 'half-done'];
 
+/** Smaller presentation batches, without merging or removing any answers. */
+export function discoveryChoicePage<T>(choices: readonly T[], requestedPage: number) {
+  const total = Math.max(1, Math.ceil(choices.length / 3));
+  const page = Number.isFinite(requestedPage) ? Math.min(total - 1, Math.max(0, Math.floor(requestedPage))) : 0;
+  return { choices: choices.slice(page * 3, page * 3 + 3), page, total };
+}
+
 export const FOCUS_LABEL: Record<FocusWindow, string> = {
   morning: '09:00 to 12:00', afternoon: '13:00 to 16:00', evening: '16:00 to 19:00',
 };

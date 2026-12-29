@@ -40,7 +40,7 @@ export function HomeNextStep({ event, allDone, onToggle, onReschedule, onConvers
             )}
             <button type="button" onClick={() => onReschedule(event)}
               className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-xl border border-launch-teal/45 bg-launch-ivory px-5 font-semibold text-launch-ink-deep hover:bg-launch-cream">
-              <CalendarPlus className="h-5 w-5" aria-hidden /> Reschedule
+              <CalendarPlus className="h-5 w-5" aria-hidden /> Change the time
             </button>
             {event.sourceRecordingId && (
               <button type="button" onClick={() => onConversation(event)}

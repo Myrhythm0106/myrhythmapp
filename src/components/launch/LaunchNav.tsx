@@ -29,7 +29,7 @@ export function LaunchNav() {
             {({ isActive }) => (
               <>
                 <item.icon className="h-5 w-5" strokeWidth={1.75} />
-                <span className={cn("text-xs", isActive ? "font-semibold" : "font-medium")}>
+                <span className={cn("text-sm", isActive ? "font-semibold" : "font-medium")}>
                   {item.title}
                 </span>
                 {isActive && (

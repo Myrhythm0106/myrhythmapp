@@ -871,7 +871,7 @@ export default function LaunchMemoryBridge() {
     <LaunchLayout>
       
 
-      <div className="max-w-5xl mx-auto py-4 md:py-8 pb-24 font-worksans text-launch-ink-deep">
+      <div className="launch-first-use max-w-5xl mx-auto py-4 md:py-8 pb-24 font-worksans text-launch-ink-deep">
         {/* Import from a document (schedule, discharge letter, care plan, notes) */}
         {recoverableCapture && (
           <LaunchCard className="mb-6 border-launch-gold/40 bg-launch-gold/10 p-5">
@@ -1068,7 +1068,7 @@ export default function LaunchMemoryBridge() {
                   {supportOptionsOpen && <div className="max-w-xs mx-auto mb-4 text-left">
                     <label className="flex items-center gap-3 min-h-14 text-base"><input type="checkbox" checked={notifySupport} onChange={e => setNotifySupport(e.target.checked)} />Notify my Support Circle</label>
                     <p className="text-base font-medium text-launch-ink/60 mb-1.5 text-center">
-                      Loop someone in on the actions from this recording
+                      Share the next steps with someone you trust
                     </p>
                     <div className="flex justify-center">
                       <LoopInPicker
@@ -1078,7 +1078,7 @@ export default function LaunchMemoryBridge() {
                           setLoopCircleIds(next.circleMemberIds);
                           setLoopAdhoc(next.adhocLoopIns);
                         }}
-                        triggerLabel="Loop someone in"
+                        triggerLabel="Choose who to share"
                       />
                     </div>
                   </div>}

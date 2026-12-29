@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import rhythmIllustration from '@/assets/rhythm-follow-through.png.asset.json';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CalendarDays, Bell, Check } from 'lucide-react';
@@ -14,6 +14,7 @@ import {
   saveDiscovery,
   saveDiscoveryDraft,
   type DiscoveryDraft,
+  discoveryChoicePage,
 } from '@/launch/onboarding/discovery';
 import { planFromSearch, saveStartPlan, firstChargeLabel, type StartPlan } from '@/launch/onboarding/startPlan';
 import { LaunchConnectedPreview } from '@/components/launch/LaunchConnectedPreview';
@@ -26,10 +27,11 @@ const WHY = [
   'So the example shows the help that matters most to you.',
 ];
 
-function Choice({ label, onClick }: { label: string; onClick: () => void }) {
+function Choice({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="launch-card flex min-h-14 w-full items-center justify-between px-5 py-3 text-left font-worksans text-base font-semibold text-launch-ink-deep transition hover:border-brand-orange-500">
+    <button onClick={onClick} aria-pressed={selected} className="launch-card flex min-h-14 w-full items-center justify-between px-5 py-3 text-left font-worksans text-base font-semibold text-launch-ink-deep transition hover:border-brand-orange-500">
       <span>{label}</span>
+      {selected && <Check className="h-5 w-5 shrink-0" aria-hidden="true" />}
     </button>
   );
 }
@@ -156,7 +158,7 @@ function SampleReminder({ example, practice }: { example: Example; practice: Pra
 function DiscoveryPractice({ example, exampleKey }: { example: Example; exampleKey: string }) {
   const practice = usePractice(`discover:${exampleKey}`, example.time);
   return <>
-    <div className="mt-6"><LaunchConnectedPreview example={example} practice={practice} /></div>
+    <div className="mt-5"><LaunchConnectedPreview example={example} practice={practice} compact /></div>
     <details open={practice.state.task.reminderOpen} onToggle={e => practice.showReminder(e.currentTarget.open)} className="mt-4 rounded-lg border border-launch-gold/30 bg-white px-4">
       <summary className="flex min-h-14 cursor-pointer items-center font-worksans text-base font-semibold text-launch-teal">Try your reminder</summary>
       <SampleReminder example={example} practice={practice} />
@@ -173,17 +175,36 @@ export default function LaunchDiscover() {
   const [draft, setDraft] = useState<DiscoveryDraft>(() => readDiscoveryDraft());
   const [notice, setNotice] = useState('');
   const { step, path, focus, slip } = draft;
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const choices = step === 0 ? DISCOVERY_PATHS : step === 1 ? DISCOVERY_FOCUS : DISCOVERY_SLIPS;
+  const batch = discoveryChoicePage<{ id: string; label: string }>(choices, Number(searchParams.get('choices') || 0));
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }, [step, batch.page]);
+  const setChoicePage = (page: number) => setSearchParams(prev => {
+    const next = new URLSearchParams(prev);
+    if (page === 0) next.delete('choices'); else next.set('choices', String(page));
+    return next;
+  }, { replace: true });
 
   const updateDraft = (next: DiscoveryDraft) => {
+    setChoicePage(0);
     saveDiscoveryDraft(next);
     setDraft(next);
     setNotice('');
   };
   const goBack = () => {
     if (step === 0) navigate('/launch/landingpage');
-    else updateDraft({ ...draft, step: (step - 1) as DiscoveryDraft['step'] });
+    else {
+      updateDraft({ ...draft, step: (step - 1) as DiscoveryDraft['step'] });
+      const previousChoices = step === 1 ? DISCOVERY_PATHS : step === 2 ? DISCOVERY_FOCUS : DISCOVERY_SLIPS;
+      const chosen = step === 1 ? path : step === 2 ? focus : slip;
+      setChoicePage(Math.floor(Math.max(0, previousChoices.findIndex(choice => choice.id === chosen)) / 3));
+    }
   };
   const startOver = () => {
+    setChoicePage(0);
     clearDiscovery();
     setDraft(emptyDiscoveryDraft());
     setNotice('Started again. Your answers are cleared.');
@@ -211,7 +232,7 @@ export default function LaunchDiscover() {
   ];
 
   return (
-    <main className="launch-theme min-h-[100dvh] bg-launch-paper px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <main className="launch-theme launch-first-use min-h-[100dvh] bg-launch-paper px-5 py-8 pb-[max(2rem,env(safe-area-inset-bottom))]">
       <div className={`mx-auto ${done ? 'max-w-2xl' : 'max-w-md'}`}>
         <div className="mb-6 flex items-center justify-between gap-3">
           <button onClick={goBack} className="flex min-h-11 items-center gap-1 font-worksans text-sm font-semibold text-launch-ink" aria-label="Back">
@@ -229,12 +250,21 @@ export default function LaunchDiscover() {
             {step === 0 && (
               <p className="mb-4 font-worksans text-base leading-relaxed text-launch-ink">Three quick questions, about a minute. Then a made-up example shows how MyRhythm helps with what you chose. No account, card or private details needed.</p>
             )}
-            <h1 className="font-serif text-3xl text-launch-ink-deep">{QUESTIONS[step]}</h1>
-            <div className="mt-6 space-y-3">
-              {step === 0 && DISCOVERY_PATHS.map(p => <Choice key={p.id} label={p.label} onClick={() => updateDraft({ ...draft, path: p.id, step: 1 })} />)}
-              {step === 1 && DISCOVERY_FOCUS.map(f => <Choice key={f.id} label={f.label} onClick={() => updateDraft({ ...draft, focus: f.id, step: 2 })} />)}
-              {step === 2 && DISCOVERY_SLIPS.map(s => <Choice key={s.id} label={s.label} onClick={() => updateDraft({ ...draft, slip: s.id, step: 3 })} />)}
+            <h1 ref={headingRef} tabIndex={-1} className="font-serif text-3xl text-launch-ink-deep">{QUESTIONS[step]}</h1>
+            {batch.total > 1 && <p className="mt-3 text-base leading-relaxed text-launch-ink">Choose what fits, or see more choices below.</p>}
+            <div className="mt-5 space-y-3" role="group" aria-label="Your answer">
+              {batch.choices.map(choice => <Choice key={choice.id} label={choice.label} selected={choice.id === (step === 0 ? path : step === 1 ? focus : slip)} onClick={() => {
+                const field = step === 0 ? 'path' : step === 1 ? 'focus' : 'slip';
+                updateDraft({ ...draft, [field]: choice.id, step: (step + 1) as DiscoveryDraft['step'] });
+              }} />)}
             </div>
+            {batch.total > 1 && <div className="mt-3 flex flex-wrap items-center justify-between gap-2" aria-label="More answer choices">
+              <p role="status" className="text-base text-launch-ink">Choices {batch.page * 3 + 1} to {Math.min(choices.length, batch.page * 3 + 3)} of {choices.length}</p>
+              <div className="flex flex-wrap gap-3">
+                {batch.page > 0 && <button type="button" onClick={() => setChoicePage(batch.page - 1)} className="min-h-11 text-base font-semibold text-launch-ink underline">Previous choices</button>}
+                {batch.page < batch.total - 1 && <button type="button" onClick={() => setChoicePage(batch.page + 1)} className="min-h-11 text-base font-semibold text-launch-ink underline">More choices</button>}
+              </div>
+            </div>}
             <details key={step} className="mt-4">
               <summary className="flex min-h-14 cursor-pointer items-center font-worksans text-base font-semibold text-launch-teal underline underline-offset-4">Why we ask</summary>
               <p className="pb-2 font-worksans text-base leading-relaxed text-launch-ink">{WHY[step]}</p>
@@ -245,8 +275,8 @@ export default function LaunchDiscover() {
 
         {baseline && (
           <>
-            <h1 className="font-serif text-3xl text-launch-ink-deep">See what you agreed to do and why.</h1>
-            <p className="mt-2 font-worksans text-base leading-relaxed text-launch-ink">Less to hold in mind. Your next step is here when you need it.</p>
+            <h1 ref={headingRef} tabIndex={-1} className="font-serif text-3xl text-launch-ink-deep">Try one conversation</h1>
+            <p className="mt-2 font-worksans text-base leading-relaxed text-launch-ink">See what was said, choose a next step and follow through to done. This is a made-up example, not a real recording.</p>
             {example && <DiscoveryPractice key={`${path}-${focus}-${slip}`} example={example} exampleKey={`${path}-${focus}-${slip}`} />}
 
             <fieldset className="mt-6">
@@ -279,7 +309,7 @@ export default function LaunchDiscover() {
             </button>
             <p className="mt-2 text-center font-worksans text-sm text-launch-ink">Next: create your account, then add your card.</p>
             <details className="launch-card launch-accent-done mt-4 px-5">
-              <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 font-worksans text-base font-semibold text-launch-ink-deep">Read your blueprint <span aria-hidden="true">＋</span></summary>
+              <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 font-worksans text-base font-semibold text-launch-ink-deep">What your answers mean <span aria-hidden="true">＋</span></summary>
               <section aria-label="How MyRhythm helps you" className="pb-5">
               <h2 className="font-worksans text-lg font-semibold text-launch-ink-deep">How MyRhythm helps you</h2>
               <dl className="mt-4 divide-y divide-launch-teal/15">

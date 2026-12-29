@@ -13,6 +13,7 @@ import {
   readDiscoveryDraft,
   saveDiscovery,
   saveDiscoveryDraft,
+  discoveryChoicePage,
 } from './discovery';
 
 const store: Record<string, string> = {};
@@ -25,6 +26,25 @@ const store: Record<string, string> = {};
 
 describe('discovery before an account', () => {
   beforeEach(() => localStorage.clear());
+
+  it('reveals at most three distinct paths at once, with all seven still available', () => {
+    const batches = [0, 1, 2].map(page => discoveryChoicePage(DISCOVERY_PATHS, page));
+    expect(batches.map(b => b.choices.length)).toEqual([3, 3, 1]);
+    expect(batches.flatMap(b => b.choices.map(p => p.id))).toEqual(DISCOVERY_PATHS.map(p => p.id));
+    expect(new Set(batches.flatMap(b => b.choices.map(p => p.id))).size).toBe(7);
+  });
+
+  it('keeps all five energy answers in batches of at most three', () => {
+    expect([0, 1].flatMap(page => discoveryChoicePage(DISCOVERY_FOCUS, page).choices)).toEqual(DISCOVERY_FOCUS);
+    expect(discoveryChoicePage(DISCOVERY_FOCUS, 0).choices).toHaveLength(3);
+    expect(discoveryChoicePage(DISCOVERY_FOCUS, 1).choices).toHaveLength(2);
+  });
+
+  it('clamps invalid batch numbers without hiding all the choices', () => {
+    expect(discoveryChoicePage(DISCOVERY_PATHS, NaN).page).toBe(0);
+    expect(discoveryChoicePage(DISCOVERY_PATHS, -2).page).toBe(0);
+    expect(discoveryChoicePage(DISCOVERY_PATHS, 99).page).toBe(2);
+  });
 
   it('answers are kept on the device until the account is made', () => {
     saveDiscovery({ path: 'caregiver', focus: 'morning', slip: 'appointments' });

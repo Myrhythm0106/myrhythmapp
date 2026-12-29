@@ -719,8 +719,10 @@ html, body {
 .launch-theme input:focus-visible,
 .launch-theme textarea:focus-visible,
 .launch-theme select:focus-visible,
+.launch-theme summary:focus-visible,
+.launch-theme [tabindex]:not([tabindex="-1"]):focus-visible,
 .launch-theme [role="button"]:focus-visible {
-  outline: 2px solid hsl(var(--launch-ember) / 0.6);
+  outline: 3px solid hsl(var(--launch-ink-deep));
   outline-offset: 2px;
 }
 
@@ -893,7 +895,27 @@ html, body {
 
 @media (prefers-reduced-motion: reduce) {
   .prestige * { animation: none !important; transition-duration: 1ms !important; }
+  .launch-theme *, .launch-theme *::before, .launch-theme *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }
+
+/* Core first-use surfaces: readable instructions and wrap-safe controls. */
+.launch-first-use :is(p, label, summary, input, textarea, select) { font-size: 1rem; line-height: 1.5; }
+.launch-first-use :is(button, a) { white-space: normal; overflow-wrap: break-word; }
+.launch-first-use :is(p, h1, h2, h3, label) { overflow-wrap: break-word; }
+.launch-first-use :is(input, textarea, select) { min-width: 0; max-width: 100%; }
+.launch-theme.launch-first-use :is(.text-launch-teal, .text-launch-moss, .text-launch-gold, .text-launch-ember),
+.launch-theme .launch-first-use :is(.text-launch-teal, .text-launch-moss, .text-launch-gold, .text-launch-ember) { color: hsl(var(--launch-ink-deep)); }
+.launch-first-use p { color: hsl(var(--launch-ink-deep)); }
+.launch-first-use button.bg-brand-orange-500 { color: hsl(var(--launch-ink-deep)); }
+.launch-first-use .text-muted-foreground { color: hsl(var(--launch-ink-deep) / 0.8); }
+.launch-first-use .text-sm, .launch-first-use .text-xs { font-size: 1rem; }
+.launch-first-use h1[tabindex="-1"]:focus { outline: none; }
+.launch-first-use :is(button, a, summary):not([role="switch"]) { min-height: 56px; }
+.launch-first-use .launch-card-vision :is(button, a):focus-visible { outline-color: hsl(var(--launch-ivory)); }
 
 /* Home accents */
 .launch-theme .text-launch-gold { color: hsl(var(--launch-gold)); }
@@ -934,7 +956,7 @@ html, body {
   border-color: hsl(var(--launch-orange) / 0.28);
   box-shadow: 0 12px 32px -20px hsl(var(--launch-orange) / 0.38);
 }
-.launch-theme .launch-glance-grid { display: grid; gap: 16px; align-items: start; grid-template-areas: "step" "energy" "summary" "vision"; }
+.launch-theme .launch-glance-grid { display: grid; gap: 16px; align-items: start; grid-template-areas: "step" "summary" "energy" "vision"; }
 .launch-theme .launch-glance-strip {
   background: hsl(var(--launch-ivory) / 0.9);
   border: 1px solid hsl(var(--launch-gold) / 0.3);

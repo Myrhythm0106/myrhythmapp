@@ -74,12 +74,12 @@ export default function LaunchSupportCircle() {
       <LaunchHeroBand
         eyebrow="Reconnect"
         title="Support Circle"
-        subtitle="The people who can be in the loop when you need them."
+        subtitle="Invite someone you trust, if you want. You choose what they see and can stop sharing any time."
       />
 
-      <div className="max-w-3xl mx-auto px-4 md:px-8 py-6 md:py-10 pb-24">
+      <div className="launch-first-use max-w-3xl mx-auto px-4 md:px-8 py-6 md:py-10 pb-24">
       <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as 'team' | 'invite')} className="mb-24">
-        <TabsList className="grid grid-cols-2 mb-6 h-12 p-1 bg-launch-ink/5 rounded-2xl">
+        <TabsList className="grid grid-cols-2 mb-6 h-auto p-1 bg-launch-ink/5 rounded-2xl">
           <TabsTrigger value="team" className="rounded-xl data-[state=active]:bg-launch-ivory data-[state=active]:text-launch-ink data-[state=active]:shadow-sm">
             <Users className="h-4 w-4 mr-2" />
             My circle {supportCircle.length > 0 && `(${supportCircle.length})`}
@@ -103,13 +103,13 @@ export default function LaunchSupportCircle() {
           ) : supportCircle.length === 0 ? (
             <LaunchCard variant="glass" className="p-8 text-center">
               <Users className="h-10 w-10 mx-auto text-muted-foreground/60 mb-3" />
-              <h3 className="font-semibold text-muted-foreground mb-1">No one in your circle yet</h3>
+              <h2 className="text-xl font-semibold text-muted-foreground mb-1">Your circle is optional</h2>
               <p className="text-sm text-muted-foreground mb-4">
                 Invite a family member, friend, carer or clinician. You decide what they can see.
               </p>
               <Button onClick={() => setActiveTab('invite')}>
                 <UserPlus className="h-4 w-4 mr-2" />
-                Invite your first person
+                Invite someone
               </Button>
             </LaunchCard>
           ) : (
@@ -144,7 +144,7 @@ export default function LaunchSupportCircle() {
                                   <PillIcon className="h-3 w-3" /> {pill.label}
                                 </span>
                                 {m.relationship && (
-                                  <span className="text-[10px] text-muted-foreground">· {m.relationship}</span>
+                                  <span className="text-base text-muted-foreground">· {m.relationship}</span>
                                 )}
                               </div>
                             </div>
@@ -195,10 +195,10 @@ export default function LaunchSupportCircle() {
                                   <RoleIcon className="h-3 w-3" /> {meta.label}
                                 </span>
                                 {m.relationship && (
-                                  <span className="text-[10px] text-muted-foreground">· {m.relationship}</span>
+                                  <span className="text-base text-muted-foreground">· {m.relationship}</span>
                                 )}
                                 {perms.length > 0 && (
-                                  <span className="text-[10px] text-muted-foreground">
+                                  <span className="text-base text-muted-foreground">
                                     · Access: {perms.join(', ')}
                                   </span>
                                 )}

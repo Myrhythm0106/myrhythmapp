@@ -213,12 +213,12 @@ export default function LaunchCalendar() {
   return (
     <LaunchLayout>
       <LaunchHeroBand
-        eyebrow="Commit"
-        title="Calendar"
-        subtitle="Your day, week, month and year, planned around your energy, not the clock."
+        eyebrow="My day"
+        title="Diary"
+        subtitle="See your plans, change a time or mark a step done."
       />
 
-      <div className="max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-10 pb-24">
+      <div className="launch-first-use max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-10 pb-24">
         <RhythmDayBands date={selectedDate} />
         {/* Controls */}
         <LaunchCard className="bg-launch-ivory border-launch-gold/30 mb-4 p-4">

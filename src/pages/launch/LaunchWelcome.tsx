@@ -260,7 +260,7 @@ export default function LaunchWelcome() {
             <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
               <div className="md:max-w-xs">
                 <p className="text-[10px] uppercase tracking-[0.3em] font-bold mb-3" style={{ color: GOLD }}>
-                  My MYRHYTHM snapshot
+                  What my answers show
                 </p>
                 <div className="flex items-baseline gap-2">
                   <span
@@ -577,7 +577,7 @@ export default function LaunchWelcome() {
         {bhs && (
           <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <p className="text-xs" style={{ color: `${INK}99` }}>
-              This is my MYRHYTHM snapshot. I can come back to it any time from Home.
+              My answers and suggested rhythm are saved here. I can come back any time from Home.
             </p>
             <div className="flex items-center gap-4">
               <Button variant="ghost" onClick={() => document.querySelector('[aria-label="How would I like to begin?"]')?.scrollIntoView({ behavior: 'auto', block: 'center' })}

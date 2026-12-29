@@ -69,11 +69,11 @@ export default function LaunchVisionStatement() {
 
   return (
     <LaunchLayout>
-      <div className="max-w-3xl mx-auto space-y-8">
+      <div className="launch-first-use max-w-3xl mx-auto space-y-8">
         <CapabilityHero
           eyebrow="Vision"
-          title="Your ultimate vision, in your own words."
-          lede="One short paragraph. Five gentle prompts. No right answer, just the one that feels true today."
+          title="What are you working towards?"
+          lede="Write what matters to you. These optional prompts help you put it into words, and you can change it any time."
           icon={Compass}
           tone="teal"
           meta={[

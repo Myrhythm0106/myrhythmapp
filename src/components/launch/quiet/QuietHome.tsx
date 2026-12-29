@@ -135,10 +135,10 @@ export function QuietHome() {
   const paceLabel = dailySupport.pace === 'one' ? 'Just one thing' : dailySupport.pace === 'lighter' ? 'Lighter' : 'Full';
 
   const visionCard = (
-    <section aria-label="My Vision in ACTion" className={cn(card, 'launch-accent-vision launch-card-vision')}>
-              <h2 className={label}><Compass className="h-5 w-5" aria-hidden />My Vision in ACTion</h2>
+    <section aria-label="What I am working towards" className={cn(card, 'launch-accent-vision launch-card-vision')}>
+              <h2 className={label}><Compass className="h-5 w-5" aria-hidden />What I am working towards</h2>
               {vision ? (
-                <button type="button" onClick={() => navigate('/launch/vision-statement')} className="mt-3 block text-left text-base text-launch-ink-deep hover:underline">
+                <button type="button" onClick={() => navigate('/launch/vision-statement')} className="mt-3 block min-h-14 text-left text-base text-launch-ink-deep hover:underline">
                   {vision.length > 140 ? `${vision.slice(0, 140)}…` : vision}
                 </button>
               ) : user?.id && shouldOfferVision(firstSession.recorded, vision, false) ? (
@@ -152,7 +152,7 @@ export function QuietHome() {
   );
 
   return (
-    <div className="launch-home-briefing mx-auto max-w-[1420px] space-y-6 px-0 py-2 sm:px-2 sm:py-4">
+    <div className="launch-first-use launch-home-briefing mx-auto max-w-[1420px] space-y-6 px-0 py-2 sm:px-2 sm:py-4">
       {offset === 0 && induction.visible && <LaunchInduction />}
       <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -243,7 +243,7 @@ export function QuietHome() {
 
             <details className="group launch-card launch-accent-act rounded-2xl px-6">
               <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-3 text-lg font-semibold text-launch-ink-deep">
-                <span className="launch-folded-label">Waiting for a time <span className="launch-count-chip">{waiting}</span></span>
+                <span className="launch-folded-label">Not scheduled yet <span className="launch-count-chip">{waiting}</span></span>
                 <ChevronDown className="h-5 w-5 shrink-0 text-launch-ink transition-transform group-open:rotate-180" aria-hidden />
               </summary>
               <div className="border-t border-launch-gold/20 py-4">
@@ -271,11 +271,11 @@ export function QuietHome() {
       )}
 
       {offset === 0 && mode === 'list' && (
-        <HomePaceDetails pace={dailySupport.pace} label="Follow-through, Circle and Vision">
+        <HomePaceDetails pace={dailySupport.pace} label="Done, Circle and Vision">
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             <section aria-label="My follow-through this week" className={cn(card, 'launch-accent-done')}>
               <div className="flex items-baseline justify-between gap-3">
-                <h2 className={label}><TrendingUp className="h-5 w-5" aria-hidden />Follow-through</h2>
+                <h2 className={label}><TrendingUp className="h-5 w-5" aria-hidden />Done this week</h2>
                 <span className={cn('font-instrument text-3xl', weekDone ? 'text-launch-ink' : 'text-launch-ink/50')}>{followPct}%</span>
               </div>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-launch-gold/20" role="progressbar" aria-valuenow={followPct} aria-valuemin={0} aria-valuemax={100}>
