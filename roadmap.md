@@ -363,3 +363,13 @@
 - [x] Give the illustration purpose: label its conversation, next-step and follow-through stages, directly above the personal example.
 
 - [ ] Four-group usability observations: wait on owner-arranged participants and consent; no claim of cognitive or clinical suitability.
+
+## Memory Bridge repairs (29 Dec 2026)
+- [x] Step reminder sender repaired, private scheduler only, hourly; 92 late reminders retired without sending
+- [x] Diary reminder proven with a fresh item; 18 expired diary reminders closed
+- [x] Reminder notices can appear live in the open app
+- [x] Original words asked for at extraction and kept only when found word for word; 80 of 97 existing steps filled, 17 left empty
+- [ ] Owner: remove the leftover `send-scheduled-reminders` schedule (public key) in Supabase, it cannot be removed from here
+- [ ] Owner: verify the sending domain so reminder emails can go out
+- [ ] Owner: real iPhone check that a reminder pops up with Done and Later, and that "what was said" shows on a step
+- [ ] Remove `backfill-source-quotes` once no more old steps need filling
