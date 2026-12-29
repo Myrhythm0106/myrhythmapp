@@ -17,6 +17,8 @@ Granola documents enhanced notes combining rough notes and conversation capture,
 ### 0. Refer back while the conversation continues
 First establish feasibility on a real iPhone, then make this the first user-facing addition.
 
+Seeing notes during the discussion is a core requirement, not a later enhancement. Confirm whether the person wants concise automatically generated notes, the full live transcript, or both before settling the in-session view. Personal typed notes alone do not meet this requirement. If concise live notes are chosen, keep them provisional, source-linked and separate from confirmed actions; update at sensible intervals rather than rewriting the screen continuously. Include the extra processing and source checks in feasibility and cost verification.
+
 The current recorder captures microphone audio while showing recording status and optional personal notes. It does not display a live transcript. Add an optional “Show live words” view within the same recording workspace, not another recording flow.
 
 - Let the person read earlier words while recording continues, without stopping or restarting capture.
