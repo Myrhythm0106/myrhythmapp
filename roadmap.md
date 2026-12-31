@@ -1,5 +1,17 @@
 # MyRhythm — task roadmap
 
+## Record with Granola-style basics, and a simpler structure (31 Dec 2026)
+- [x] One write-up per saved conversation: summary, what I was asked or agreed to do, key points, with lines from my own notes labelled. Made on tap and saved.
+- [x] Ask about this conversation: three ready questions or my own; answers only from that conversation, with the words they come from; refused once the words are removed.
+- [x] Prepare me for next time: still open and done, from saved steps, so it works without the transcript.
+- [x] Copy write-up and Send by email (own mail app), full words left out unless chosen.
+- [x] Record page has two views, Record and My conversations; page map uses the same four names as the bottom tabs plus four helpers.
+- [x] Checked: all 280 tests pass, made-up nurse conversation written up in about 5 seconds and answered in about 2, "not said" and "words removed" answered plainly.
+- [ ] Signed-in check of the new write-up, questions and two views on the owner's phone: needs owner sign-in.
+- [ ] Prepare me on a Diary item linked to a conversation: not built yet, only on the saved conversation.
+- [ ] My next steps, Daily check-in and My wins pages still exist as their own pages, opened from Home; folding their contents into Diary and Home needs the owner's go-ahead because each holds working features.
+- [ ] Same page shape on every page (title, one line, one main action): Record and the page map done; other pages not yet reviewed.
+
 ## Phone-first simplicity before watch support (29 Dec 2026)
 - [x] Smaller discovery choice batches, compact fictional preview and everyday core labels; all seven paths, answers, offers and practice changes preserved.
 - [x] Calm recording/live notes with earlier points folded, readable instructions, 56px actions, focus and reduced-motion support; capture, diary and sharing handlers unchanged.

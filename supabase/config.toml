@@ -108,6 +108,9 @@ verify_jwt = false
 [functions.live-key-points]
 verify_jwt = true
 
+[functions.conversation-assist]
+verify_jwt = true
+
 [functions.backfill-source-quotes]
 verify_jwt = false
 

@@ -28,7 +28,6 @@ import { Badge } from '@/components/ui/badge';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { scheduleExtractedActions, MeetingScheduleSummary, ActionOverride } from '@/components/memoryBridge/capture-brief/model/scheduleFromMeeting';
 import { CommitSummarySheet } from '@/components/memoryBridge/CommitSummarySheet';
-import { OutputActions } from '@/components/shared/OutputActions';
 import { LoopInPicker, AdhocLoopIn } from '@/components/shared/LoopInPicker';
 import { DocumentImportCard, DocumentImportResult } from '@/components/memoryBridge/DocumentImportCard';
 import {
@@ -47,6 +46,7 @@ import { ConversationNotes } from '@/components/memoryBridge/ConversationNotes';
 import { LiveReference, LiveReferenceChoice } from '@/components/memoryBridge/LiveReference';
 import { useLiveReference } from '@/hooks/memoryBridge/useLiveReference';
 import { clock } from '@/lib/memoryBridge/liveWords';
+import { ConversationWriteUp } from '@/components/memoryBridge/ConversationWriteUp';
 import { conversationFormat, readReviewMetadata, CONVERSATION_FORMATS, type ConversationFormat } from '@/components/memoryBridge/conversationFormat';
 import { OutputModeChooser } from '@/components/memoryBridge/OutputModeChooser';
 import { TranscriptView } from '@/components/memoryBridge/TranscriptView';
@@ -356,6 +356,13 @@ export default function LaunchMemoryBridge() {
   const routeLocation = useLocation();
   const recorderCardRef = useRef<HTMLDivElement | null>(null);
   const recordsRef = useRef<HTMLDivElement | null>(null);
+  // Record and My conversations are two views of this page, kept in the address so Back and refresh hold my place.
+  const view: 'record' | 'saved' = searchParams.get('view') === 'saved' ? 'saved' : 'record';
+  const setView = (next: 'record' | 'saved') => setSearchParams(previous => {
+    const params = new URLSearchParams(previous);
+    if (next === 'saved') params.set('view', 'saved'); else params.delete('view');
+    return params;
+  }, { replace: true });
   const [requestedConversationId, setRequestedConversationId] = useState<string | null>(null);
   useEffect(() => {
     const wants = searchParams.get('record') === '1' || searchParams.get('quick') === '1';
@@ -385,6 +392,7 @@ export default function LaunchMemoryBridge() {
     const match = recordings.find(r => r.id === openId);
     const next = new URLSearchParams(searchParams);
     next.delete('open');
+    next.set('view', 'saved');
     setSearchParams(next, { replace: true });
     if (!match) { toast.info('This conversation is not in the loaded library.'); return; }
     setRequestedConversationId(match.id);
@@ -927,10 +935,22 @@ export default function LaunchMemoryBridge() {
         </AlertDialog>
 
         {/* Recording Interface */}
+        {state === 'idle' && (
+          <div role="tablist" aria-label="Record or my conversations" className="mb-5 grid grid-cols-2 gap-2 rounded-xl border border-launch-gold/40 bg-launch-ivory p-1">
+            {([['record', 'Record'], ['saved', recordings.length > 0 ? `My conversations (${recordings.length})` : 'My conversations']] as const).map(([id, label]) => (
+              <button key={id} type="button" role="tab" aria-selected={view === id} onClick={() => setView(id)}
+                className={cn('min-h-14 rounded-lg px-3 text-base font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange-500',
+                  view === id ? 'bg-card text-launch-ink-deep shadow-sm border border-launch-gold/50' : 'text-launch-ink hover:bg-launch-cream')}>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         {state === 'idle' ? (
+          <div className={view === 'saved' ? 'hidden' : undefined}>
           <CaptureHub
             onStartCapture={handleStartRecording}
-            onOpenMyRecords={() => recordsRef.current?.scrollIntoView({ behavior: 'smooth' })}
+            onOpenMyRecords={() => setView('saved')}
             onUploadClick={() => uploadInputRef.current?.click()}
             isStarting={isStarting}
             isUploading={isUploading}
@@ -965,6 +985,7 @@ export default function LaunchMemoryBridge() {
           }}
         />
           </CaptureHub>
+          </div>
         ) : (
           <LaunchCard className="relative overflow-hidden rounded-md bg-launch-ivory border-launch-gold/30 mb-8 text-center py-8 px-4 md:px-8">
 
@@ -1159,7 +1180,7 @@ export default function LaunchMemoryBridge() {
         />
 
 
-        <div ref={recordsRef} className="scroll-mt-28">
+        <div ref={recordsRef} className={cn('scroll-mt-28', (state !== 'idle' || view !== 'saved') && 'hidden')}>
           <LaunchConversationLibrary
             recordings={recordings}
             loading={recordingsLoading}
@@ -1180,10 +1201,11 @@ export default function LaunchMemoryBridge() {
               const actionsCount = actionsCountMap[recording.id] || 0;
               const savedNotes = readReviewMetadata((recording as { metadata?: unknown }).metadata);
               return <>
+                <ConversationWriteUp recordingId={recording.id} title={recording.title} dateLabel={`Saved ${formatRecordingDate(recording.created_at)}`} notes={savedNotes.notes} />
                 {savedNotes.notes && <section aria-label="My saved notes" className="rounded-xl border border-launch-gold/30 bg-card p-4">
                   <h3 className="text-base font-semibold">My notes</h3>
                   <p className="mt-2 whitespace-pre-wrap break-words text-base leading-relaxed">{savedNotes.notes}</p>
-                  <p className="mt-2 text-base text-muted-foreground">Personal notes, not transcript evidence or agreed actions.</p>
+                  <p className="mt-2 text-base text-muted-foreground">My own notes, as I wrote them. They are not what was said or agreed.</p>
                 </section>}
                 <p className="text-base text-launch-ink">Review format: {CONVERSATION_FORMATS[savedNotes.format].label}</p>
                 {'reference_code' in recording && typeof recording.reference_code === 'string' && <SourceRefLine referenceCode={recording.reference_code} className="text-base text-launch-ink" />}
@@ -1242,7 +1264,7 @@ export default function LaunchMemoryBridge() {
                       )}
                     </div>
 
-                    <details><summary className="min-h-14 flex items-center text-base font-medium cursor-pointer">Share, download or remove</summary>
+                    <details><summary className="min-h-14 flex items-center text-base font-medium cursor-pointer">Remove this conversation</summary>
                     <div className="flex justify-end">
                       {!Boolean((recording as { legal_retention_required?: boolean }).legal_retention_required) && (
                         <Button variant="ghost"
@@ -1256,20 +1278,6 @@ export default function LaunchMemoryBridge() {
                       )}
                     </div>
 
-                    {/* Output toolbar: Copy / Email / Download, cognitive-load-safe takeaway */}
-                    <OutputActions
-                      text={[
-                        `Recording: ${recording.title}`,
-                        `Saved: ${formatRecordingDate(recording.created_at)}`,
-                        recording.duration_seconds ? `Length: ${formatDuration(recording.duration_seconds)}` : '',
-                        actionsCount > 0 ? `Actions found: ${actionsCount}` : '',
-                        recording.transcription ? `\nTranscript:\n${recording.transcription}` : '',
-                        '\nSent from MyRhythm (Founding Edition · v0.1)',
-                      ].filter(Boolean).join('\n')}
-                      subject={`MyRhythm, ${recording.title}`}
-                      size="compact"
-                      className="pt-1"
-                    />
                     </details>
               </>;
             }}

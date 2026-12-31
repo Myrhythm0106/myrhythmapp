@@ -22,8 +22,8 @@ type Role = 'brain-injury' | 'caregiver' | 'everyday' | 'executive' | 'student' 
 interface StepCopy { label: string; next: string; to: string }
 const BASE: Record<LoopStep, StepCopy> = {
   capture: { label: 'Capture', next: 'Record my first conversation', to: '/launch/memory?record=1' },
-  confirm: { label: 'Confirm', next: 'Choose the next steps I want to keep', to: '/launch/memory' },
-  diary: { label: 'Diary', next: 'Give one next step a time in my diary', to: '/launch/memory' },
+  confirm: { label: 'Confirm', next: 'Choose the next steps I want to keep', to: '/launch/memory?view=saved' },
+  diary: { label: 'Diary', next: 'Give one next step a time in my diary', to: '/launch/memory?view=saved' },
   done: { label: 'Follow through', next: 'Tick my first step as done', to: '/launch/calendar' },
   circle: { label: 'Loop someone in', next: 'Invite someone I trust, if I choose', to: '/launch/support' },
 };

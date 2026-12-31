@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
-  MapPin, X, Home, Brain, Calendar, BookOpen,
-  Compass, ClipboardList, Users, Settings, HelpCircle, Sparkles, Plus, Minus,
+  MapPin, X, Home, Brain, Calendar,
+  Compass, ClipboardList, Users, Settings, HelpCircle, User, Plus, Minus,
   type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -14,7 +14,7 @@ import { useLaunchStartingStyle } from '@/launch/onboarding/useLaunchStartingSty
 
 /**
  * LaunchYouAreHereDial, the "Wayfinder".
- * A quiet circular trigger opens a structured path of four familiar landmarks.
+ * A quiet circular trigger opens the same four places as the bottom tabs.
  * The ordered path keeps every destination easy to scan while secondary places
  * stay behind "More places".
  */
@@ -29,19 +29,19 @@ interface Place {
 }
 
 // Ring order: top, right, bottom, left.
+// The same four places as the bottom tabs, with the same names. Home has its own button above them.
 const RING_PLACES: Place[] = [
-  { path: '/launch/memory', label: 'Memory Bridge', purpose: 'Record a conversation or upload a report', hint: 'Record or upload', icon: Brain },
-  { path: '/launch/compass', label: 'My Compass', purpose: 'My focus and next action', hint: 'My focus', icon: Compass },
-  { path: '/launch/calendar', label: 'My Calendar', purpose: 'My commitments and plans', hint: 'My plans', icon: Calendar },
-  { path: '/launch/diary', label: 'My Diary', purpose: "Everything I've captured, in date order", hint: 'In date order', icon: BookOpen },
+  { path: '/launch/memory', label: 'Record', purpose: 'Record a conversation and find past ones', hint: 'Record or find', icon: Brain },
+  { path: '/launch/calendar', label: 'Diary', purpose: 'What is happening and when', hint: 'My plans', icon: Calendar },
+  { path: '/launch/support', label: 'Circle', purpose: 'People I choose to involve', hint: 'Optional', icon: Users },
+  { path: '/launch/vision-statement', label: 'Vision', purpose: 'Where I am heading', hint: 'My direction', icon: Compass },
 ];
 
 const SECONDARY: Place[] = [
   { path: '/launch/assessment?mode=retake', label: 'My questions and snapshot', purpose: 'Review or answer again', icon: ClipboardList },
-  { path: '/launch/support', label: 'Support Circle', purpose: 'The people with me', icon: Users },
-  { path: '/launch/settings', label: 'Settings', purpose: 'Preferences and profile', icon: Settings },
+  { path: '/launch/profile', label: 'Profile', purpose: 'My details and membership', icon: User },
+  { path: '/launch/settings', label: 'Settings', purpose: 'Preferences and reminders', icon: Settings },
   { path: '/launch/help', label: 'Help', purpose: 'Guidance when you need it', icon: HelpCircle },
-  { path: '/launch/whats-new', label: "What's New", purpose: 'Recent improvements', icon: Sparkles },
 ];
 
 const PLAIN_LABELS: Record<string, string> = {
