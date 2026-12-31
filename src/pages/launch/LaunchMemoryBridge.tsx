@@ -9,6 +9,7 @@ import { Mic, Square, Play, Pause, Save, Users, Clock, Loader2, Brain, Eye, Volu
 import { cn } from '@/lib/utils';
 import { useConversationDisclosure } from '@/hooks/memoryBridge/useConversationDisclosure';
 import { LaunchConversationLibrary } from '@/components/memoryBridge/LaunchConversationLibrary';
+import { useConversationSearch } from '@/hooks/useConversationSearch';
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder';
 import { useAuth } from '@/hooks/useAuth';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -266,6 +267,8 @@ export default function LaunchMemoryBridge() {
     return () => window.clearInterval(id);
   }, [isRecording]);
 
+
+  const conversationSearch = useConversationSearch(user?.id, recordings);
 
   useEffect(() => {
     if (!user || recordings.length === 0) return;
@@ -1163,6 +1166,10 @@ export default function LaunchMemoryBridge() {
             failed={recordingsFailed}
             onRetry={() => void fetchRecordings()}
             requestedId={requestedConversationId}
+            searchSections={conversationSearch.sections}
+            searchLoading={conversationSearch.loading}
+            searchFailed={conversationSearch.failed}
+            onSearchIntent={conversationSearch.start}
             isOpen={conversationDetails.isOpen}
             setOpen={conversationDetails.setOpen}
             formatDuration={formatDuration}

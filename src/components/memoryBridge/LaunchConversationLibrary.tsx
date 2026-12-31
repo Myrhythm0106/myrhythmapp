@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, History, Loader2, Search, SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { CONVERSATIONS_PER_PAGE, conversationMonth, filterConversations, LibraryConversation } from '@/lib/memoryBridge/conversationLibrary';
+import { CONVERSATIONS_PER_PAGE, conversationMonth, filterConversations, LibraryConversation, matchConversation, SearchSections } from '@/lib/memoryBridge/conversationLibrary';
 
 interface Props<T extends LibraryConversation> {
   recordings: T[];
@@ -15,9 +15,14 @@ interface Props<T extends LibraryConversation> {
   renderDetails: (record: T) => React.ReactNode;
   getStatus: (record: T) => string;
   formatDuration: (seconds: number) => string;
+  /** Words inside each conversation (notes, next steps, what was said), loaded once search is used. */
+  searchSections?: SearchSections;
+  searchLoading?: boolean;
+  searchFailed?: boolean;
+  onSearchIntent?: () => void;
 }
 
-export function LaunchConversationLibrary<T extends LibraryConversation>({ recordings, loading, failed, onRetry, requestedId, isOpen, setOpen, renderDetails, getStatus, formatDuration }: Props<T>) {
+export function LaunchConversationLibrary<T extends LibraryConversation>({ recordings, loading, failed, onRetry, requestedId, isOpen, setOpen, renderDetails, getStatus, formatDuration, searchSections, searchLoading = false, searchFailed = false, onSearchIntent }: Props<T>) {
   const [search, setSearch] = useState('');
   const [from, setFrom] = useState('');
   const [until, setUntil] = useState('');
@@ -27,7 +32,7 @@ export function LaunchConversationLibrary<T extends LibraryConversation>({ recor
   const lastRequest = useRef<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const ordered = useMemo(() => filterConversations(recordings, '', '', ''), [recordings]);
-  const filtered = useMemo(() => filterConversations(recordings, search, from, until), [recordings, search, from, until]);
+  const filtered = useMemo(() => filterConversations(recordings, search, from, until, searchSections), [recordings, search, from, until, searchSections]);
   const pages = Math.max(1, Math.ceil(filtered.length / CONVERSATIONS_PER_PAGE));
   const currentPage = Math.min(page, pages - 1);
   const visible = filtered.slice(currentPage * CONVERSATIONS_PER_PAGE, (currentPage + 1) * CONVERSATIONS_PER_PAGE);
@@ -68,9 +73,10 @@ export function LaunchConversationLibrary<T extends LibraryConversation>({ recor
     {(recordings.length > 0 || activeFilters) && <div className="mb-5 space-y-3">
       <label htmlFor="conversation-search" className="block text-base font-semibold">Find a conversation</label>
       <div className="flex gap-2 items-center">
-        <div className="relative min-w-0 flex-1"><Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-launch-ink" /><Input id="conversation-search" type="search" placeholder="Title or reference code" value={search} onChange={event => { setSearch(event.target.value); setPage(0); }} className="h-14 pl-12 text-base bg-launch-ivory border-launch-gold/40" /></div>
+        <div className="relative min-w-0 flex-1"><Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-launch-ink" /><Input id="conversation-search" type="search" placeholder="A word, title or reference" aria-describedby="conversation-search-hint" value={search} onFocus={onSearchIntent} onChange={event => { onSearchIntent?.(); setSearch(event.target.value); setPage(0); }} className="h-14 pl-12 text-base bg-launch-ivory border-launch-gold/40" /></div>
         <Button variant="outline" aria-expanded={filtersOpen} aria-controls="conversation-date-filters" onClick={() => setFiltersOpen(!filtersOpen)} className="min-h-14 text-base text-launch-ink-deep hover:text-launch-ink-deep hover:bg-launch-gold/10 border-launch-gold/40 bg-launch-ivory"><SlidersHorizontal className="h-5 w-5" /><span className="hidden sm:inline">Filter</span><span className="sm:hidden sr-only">Filter</span>{(from || until) && <span aria-label="Date filter active" className="h-2 w-2 rounded-full bg-launch-teal" />}</Button>
       </div>
+      <p id="conversation-search-hint" className="text-base text-launch-ink">{search && searchLoading ? 'Looking through my conversations…' : search && searchFailed ? 'Searching titles and references only for now. The words inside my conversations could not be opened.' : 'Type any word I remember. It looks in titles, my notes, next steps and what was said.'}</p>
       {filtersOpen && <div id="conversation-date-filters" className="flex flex-wrap gap-3 items-end py-3">
         <label className="text-base space-y-2 min-w-0 flex-1"><span className="block">From</span><Input aria-label="From date" type="date" value={from} onChange={event => { setFrom(event.target.value); setPage(0); }} className="h-14 w-full min-w-0 text-base bg-launch-ivory border-launch-gold/40" /></label>
         <label className="text-base space-y-2 min-w-0 flex-1"><span className="block">Until</span><Input aria-label="Until date" type="date" min={from || undefined} value={until} onChange={event => { setUntil(event.target.value); setPage(0); }} className="h-14 w-full min-w-0 text-base bg-launch-ivory border-launch-gold/40" /></label>
@@ -84,11 +90,12 @@ export function LaunchConversationLibrary<T extends LibraryConversation>({ recor
         const showMonth = index === 0 || month !== conversationMonth(visible[index - 1].created_at);
         const open = isOpen(record.id);
         const date = new Date(record.created_at);
+        const found = search ? matchConversation(record, searchSections?.[record.id] ?? [], search).snippet : null;
         return <React.Fragment key={record.id}>
           {showMonth && <h3 className="text-base font-semibold text-launch-teal border-b border-launch-gold/40 pt-5 pb-3">{month}</h3>}
           <article id={`conversation-row-${record.id}`} tabIndex={-1} className="scroll-mt-28 border-b border-launch-gold/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-launch-teal">
             <Button variant="ghost" aria-expanded={open} aria-controls={`conversation-${record.id}`} aria-label={`${open ? 'Hide' : 'Show'} details for ${record.title}`} onClick={() => setOpen(record.id, !open)} className="w-full min-h-14 h-auto px-2 sm:px-4 py-4 rounded-none text-left justify-between gap-4 whitespace-normal hover:bg-launch-teal/5">
-              <span className="min-w-0 flex-1 space-y-2"><span className="block text-lg font-semibold leading-relaxed break-words text-launch-ink-deep">{record.title}</span><span className="flex flex-wrap gap-x-3 gap-y-1 text-base font-normal text-launch-ink"><span>{Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>{typeof record.duration_seconds === 'number' && record.duration_seconds > 0 && <span>{formatDuration(record.duration_seconds)}</span>}<span className="font-medium">{getStatus(record)}</span></span></span>
+              <span className="min-w-0 flex-1 space-y-2"><span className="block text-lg font-semibold leading-relaxed break-words text-launch-ink-deep">{record.title}</span><span className="flex flex-wrap gap-x-3 gap-y-1 text-base font-normal text-launch-ink"><span>{Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>{typeof record.duration_seconds === 'number' && record.duration_seconds > 0 && <span>{formatDuration(record.duration_seconds)}</span>}<span className="font-medium">{getStatus(record)}</span></span>{found && <span className="block text-base font-normal leading-relaxed break-words text-launch-ink"><span className="font-semibold text-launch-teal">{found.label}: </span>{found.before}<mark className="rounded bg-launch-gold/30 px-0.5 text-launch-ink-deep">{found.match}</mark>{found.after}</span>}</span>
               {open ? <ChevronUp className="h-5 w-5 shrink-0 text-launch-teal" /> : <ChevronDown className="h-5 w-5 shrink-0 text-launch-teal" />}
             </Button>
             {open && <div id={`conversation-${record.id}`} role="region" aria-label={`Details for ${record.title}`} className="px-2 sm:px-4 pb-5 pt-2 space-y-4">{renderDetails(record)}</div>}
